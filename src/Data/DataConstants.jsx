@@ -9,14 +9,14 @@ import certificate from "../assets/CERTIFICATE_LANDING_PAGE~NR3WED8V1EZP-Picsart
 
 
 export const Bio = {
-    name: "Rishav Mishra",
+    name: "Digital Transformation Consultant for Individuals & Small Businesses",
     roles: [
         "Project Manager",
         "Strategic Planner",
         "Client Relationship",
         "Growth Specialist",
     ],
-    description: "I’m your friendly neighborhood Project Manager who’s passionate about helping ideas turn into reality. I work with businesses and founders to simplify tech, automate processes, and deliver real results—whether you need custom software, no-code solutions, or workflow magic. With 6+ years spent leading diverse teams and building strong client partnerships, I’m all about finding what works for you—and getting it done, without the jargon. If you’re looking for someone who cares as much about your goals as you do, let’s connect!",
+    description: "I help individuals and small businesses simplify operations, adopt the right digital tools, automate workflows, and grow — without enterprise complexity or cost.",
     resume: "",
     linkedin: "https://www.linkedin.com",
     twitter: "https://twitter.com",
