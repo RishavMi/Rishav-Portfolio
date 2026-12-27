@@ -18,6 +18,8 @@ npm run build
 npm run preview
 ```
 
+`npm run build` creates the Vite production bundle, then pre-renders the React app into static HTML in `dist/index.html` so crawlers can read the page without executing JavaScript.
+
 ## Configuration
 
 Copy `.env.example` to `.env` if you need to override defaults.

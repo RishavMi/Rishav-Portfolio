@@ -12,6 +12,7 @@
     <meta name="author" content="Rishav Mishra" />
     <meta name="theme-color" content="#14202C" />
     <link rel="canonical" href="https://rishavmishra.com/" />
+    <link rel="describedby" href="/llms.txt" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rishavmishra.com/" />
     <meta property="og:site_name" content="Rishav Mishra" />
@@ -40,19 +41,174 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Rishav Mishra",
-        "url": "https://rishavmishra.com",
-        "description": "AI adoption and workflow automation services for individuals and small businesses.",
-        "areaServed": "Worldwide",
-        "founder": {
-          "@type": "Person",
-          "name": "Rishav Mishra",
-          "jobTitle": "AI Adoption & Workflow Automation Consultant",
-          "url": "https://rishavmishra.com",
-          "sameAs": ["https://www.linkedin.com/in/rishav-mishra-06a242164"]
-        },
-        "sameAs": ["https://www.linkedin.com/in/rishav-mishra-06a242164"]
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://rishavmishra.com/#person",
+            "name": "Rishav Mishra",
+            "jobTitle": "AI Adoption & Digital Transformation Consultant",
+            "url": "https://rishavmishra.com",
+            "email": "rishavmishra1@gmail.com",
+            "sameAs": ["https://www.linkedin.com/in/rishav-mishra-06a242164"]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://rishavmishra.com/#business",
+            "name": "Rishav Mishra",
+            "url": "https://rishavmishra.com",
+            "description": "AI adoption and workflow automation services for individuals, founders, and small businesses worldwide.",
+            "areaServed": "Worldwide",
+            "founder": { "@id": "https://rishavmishra.com/#person" },
+            "provider": { "@id": "https://rishavmishra.com/#person" },
+            "sameAs": ["https://www.linkedin.com/in/rishav-mishra-06a242164"],
+            "potentialAction": {
+              "@type": "ReserveAction",
+              "name": "Book a 30-Min Discovery Call",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://calendly.com/rishavmishra1/discovery-call-with-rishav",
+                "actionPlatform": [
+                  "https://schema.org/DesktopWebPlatform",
+                  "https://schema.org/MobileWebPlatform"
+                ]
+              }
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "AI adoption and automation services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "AI Workflow & Ops Automation",
+                    "description": "Map the repetitive steps in sales, operations, and client delivery, then automate them with the tools you already use.",
+                    "provider": { "@id": "https://rishavmishra.com/#person" },
+                    "url": "https://rishavmishra.com/#services",
+                    "potentialAction": {
+                      "@type": "ReserveAction",
+                      "target": "https://calendly.com/rishavmishra1/discovery-call-with-rishav"
+                    }
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Personal & Team AI Adoption Setup",
+                    "description": "Set up practical AI for an individual or a small team: prompts, routines, and tool choices tied to real daily work.",
+                    "provider": { "@id": "https://rishavmishra.com/#person" },
+                    "url": "https://rishavmishra.com/#services",
+                    "potentialAction": {
+                      "@type": "ReserveAction",
+                      "target": "https://calendly.com/rishavmishra1/discovery-call-with-rishav"
+                    }
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Custom AI Assistants & Internal Tools",
+                    "description": "Build focused assistants, dashboards, and internal tools for support, operations, and decision-making—without enterprise lock-in.",
+                    "provider": { "@id": "https://rishavmishra.com/#person" },
+                    "url": "https://rishavmishra.com/#services",
+                    "potentialAction": {
+                      "@type": "ReserveAction",
+                      "target": "https://calendly.com/rishavmishra1/discovery-call-with-rishav"
+                    }
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Rapid Web Apps & MVPs",
+                    "description": "Ship websites, client portals, dashboards, and MVPs quickly, with a stack that can grow after the first release.",
+                    "provider": { "@id": "https://rishavmishra.com/#person" },
+                    "url": "https://rishavmishra.com/#services",
+                    "potentialAction": {
+                      "@type": "ReserveAction",
+                      "target": "https://calendly.com/rishavmishra1/discovery-call-with-rishav"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://rishavmishra.com/#website",
+            "name": "Rishav Mishra",
+            "url": "https://rishavmishra.com",
+            "description": "Practical AI adoption, workflow automation, and digital systems for individuals, founders, and small businesses worldwide.",
+            "publisher": { "@id": "https://rishavmishra.com/#person" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://rishavmishra.com/#faq",
+            "url": "https://rishavmishra.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What does AI workflow automation look like for a small business?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For a small business, AI workflow automation starts with the repetitive steps in sales, operations, and client delivery. I map the current bottleneck, automate handoffs across the CRM, inbox, and ops tools you already use, and leave a documented process the team can run without constant chasing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does a discovery call work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A discovery call is a focused 30-minute conversation about the bottleneck, the tools already in use, and the outcome that would save time. You can book a time that works in your time zone on Calendly, or send a project inquiry first if you would rather start in writing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do non-technical founders and teams need existing tools or a technical hire?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The work is built for individuals, founders, and small teams who need AI and automation without hiring a technical team. If you already use everyday tools such as email, a CRM, or operations software, we start there. If you do not, we choose practical tools that fit the work you already do and leave a simple operating guide for daily use."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does a typical engagement look like?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each engagement starts with a discovery call, then a written scope for an AI setup, automation sprint, or ongoing support retainer. Progress lives in writing with async-first updates, and the work closes with a measurable deliverable: an adopted AI workflow, an automation, or a live tool."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does remote collaboration work across time zones?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Collaboration is remote and async-first, with overlap across time zones so decisions do not wait on a meeting. You can share your time zone and a preferred morning, midday, or afternoon window when you send an inquiry, and discovery calls are booked in a time that works for you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who owns the automations, and how is data handled?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The engagement is scoped around your workflow and the tools you use. Deliverables include a documented process, handoff notes, and a working setup your team can run. Access stays tied to the accounts and systems involved in the work, and the goal is a setup you can maintain after delivery."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get started?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Book a 30-minute discovery call, or send a project inquiry with a short note about the bottleneck. I follow up by email. Career history and credentials are on LinkedIn."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>

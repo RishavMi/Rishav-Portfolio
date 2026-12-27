@@ -1,0 +1,36 @@
+# Rishav Mishra
+
+> Rishav Mishra is an AI Adoption & Digital Transformation Consultant who helps individuals, founders, and small businesses worldwide adopt practical AI, automate workflows, and put digital systems in place without enterprise complexity or cost.
+
+Base URL: https://rishavmishra.com/
+
+Rishav works remotely with clients across time zones. Career history, roles, and credentials live on LinkedIn. Engagements start with a 30-minute discovery call, then a written scope for an AI setup, automation sprint, or ongoing support retainer.
+
+## Services
+
+- AI Workflow & Ops Automation: Map the repetitive steps in sales, operations, and client delivery, then automate them with the tools already in use. Deliverables include a workflow map of the current bottleneck, automated handoffs across CRM, inbox, and ops tools, and a documented process the team can run.
+- Personal & Team AI Adoption Setup: Set up practical AI for an individual or a small team, including prompts, routines, and tool choices tied to real daily work. Deliverables include a use-case shortlist, a configured AI workspace with working prompts, and a simple operating guide.
+- Custom AI Assistants & Internal Tools: Build focused assistants, dashboards, and internal tools for support, operations, and decision-making without enterprise lock-in. Deliverables include a scoped assistant or internal tool, a connected data and support workflow, and handoff notes.
+- Rapid Web Apps & MVPs: Ship websites, client portals, dashboards, and MVPs quickly, with a stack that can grow after the first release. Deliverables include an MVP scoped to a first customer outcome, a live web app, portal, or dashboard, and a clear next-step plan.
+
+## Case studies
+
+- AgroSpace AI Analytics: Problem. Analytics only help if people can read the result. The product needed AI-backed insight presented as a clear narrative, not a raw model output. Solution. An AI-powered analytics platform with narrative data visualizations. Outcome. Insight is presented as a readable narrative, so the analytics can be used in day-to-day decisions.
+- OceanQ Operations Portal: Problem. Marine and offshore teams needed a clearer way to run operations and stay connected across the industry. Solution. A web portal built to streamline marine and offshore operations and industry connectivity. Outcome. Operations and industry connectivity sit in one portal, with a clearer path for day-to-day marine work.
+- Idurar CRM Dashboard: Problem. Customer pipelines stall when relationship data lives in too many places and the sales team cannot see the next step. Solution. A user-centric CRM suite designed to streamline customer pipelines and drive sales growth. Outcome. Customer relationships and pipeline stages are easier to manage, with a clearer view of the next sales step.
+- Wellness E-Commerce & Admin Platform: Problem. A direct-to-consumer brand needs both a customer storefront and an operations console for products, orders, and customers. Solution. A full-stack wellness e-commerce platform with an admin panel for day-to-day catalog, order, and customer management. Outcome. Customers can shop the storefront while the team manages products, orders, and customers from one operations console.
+- Dheodha Vikas Samiti: Problem. A community development organization needed a public home for social welfare work and village development initiatives. Solution. A web platform that showcases social welfare programs, development initiatives, and community empowerment activities. Outcome. The organization has a public home for its welfare work, development initiatives, and community updates.
+
+## Ideal clients
+
+- Individuals and solopreneurs who need AI and automation that save personal operating time, without hiring a technical team.
+- Small business owners who need cleaner workflows, fewer manual handoffs, and tools that fit a lean operation.
+- Founders who need a practical partner who can set up AI, automate the busywork, and ship the internal tool or MVP.
+- Individuals, founders, and small businesses worldwide.
+
+## Contact
+
+- [Website](https://rishavmishra.com/): Consulting site for services, case studies, FAQ, and booking.
+- [LinkedIn](https://www.linkedin.com/in/rishav-mishra-06a242164): Career history, roles, and credentials.
+- [Book a 30-minute discovery call](https://calendly.com/rishavmishra1/discovery-call-with-rishav): Calendly booking for a focused conversation on the bottleneck, current tools, and the outcome that would save time.
+- Email: rishavmishra1@gmail.com
