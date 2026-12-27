@@ -1,0 +1,36 @@
+import { CONTACT_EMAIL, LINKEDIN_URL } from '../config'
+import BookingLink from './BookingLink'
+import { LinkedInIcon } from './Icons'
+
+export default function Footer() {
+  return (
+    <footer className="bg-[var(--color-navy)] text-[#f4f1ea]">
+      <div className="container-site grid gap-8 py-12 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+        <div>
+          <p className="font-serif text-3xl tracking-tight">Rishav Mishra</p>
+          <p className="mt-3 max-w-xl text-white/70">
+            Practical AI adoption, workflow automation, and digital systems for individuals, founders, and small businesses worldwide.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <BookingLink className="btn btn-light">Book a 30-Min Discovery Call</BookingLink>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn border-white/20 text-white hover:border-white"
+            >
+              <LinkedInIcon />
+              View full background on LinkedIn
+            </a>
+          </div>
+        </div>
+        <div className="text-sm text-white/70 md:text-right">
+          <a className="text-white no-underline" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+          <p className="mt-3">© 2026 Rishav Mishra. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
