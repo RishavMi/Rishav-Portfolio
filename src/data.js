@@ -166,9 +166,48 @@ export const projects = [
   },
 ]
 
+export const faqs = [
+  {
+    question: 'What does AI workflow automation look like for a small business?',
+    answer:
+      'For a small business, AI workflow automation starts with the repetitive steps in sales, operations, and client delivery. I map the current bottleneck, automate handoffs across the CRM, inbox, and ops tools you already use, and leave a documented process the team can run without constant chasing.',
+  },
+  {
+    question: 'How does a discovery call work?',
+    answer:
+      'A discovery call is a focused 30-minute conversation about the bottleneck, the tools already in use, and the outcome that would save time. You can book a time that works in your time zone on Calendly, or send a project inquiry first if you would rather start in writing.',
+  },
+  {
+    question: 'Do non-technical founders and teams need existing tools or a technical hire?',
+    answer:
+      'No. The work is built for individuals, founders, and small teams who need AI and automation without hiring a technical team. If you already use everyday tools such as email, a CRM, or operations software, we start there. If you do not, we choose practical tools that fit the work you already do and leave a simple operating guide for daily use.',
+  },
+  {
+    question: 'What does a typical engagement look like?',
+    answer:
+      'Each engagement starts with a discovery call, then a written scope for an AI setup, automation sprint, or ongoing support retainer. Progress lives in writing with async-first updates, and the work closes with a measurable deliverable: an adopted AI workflow, an automation, or a live tool.',
+  },
+  {
+    question: 'How does remote collaboration work across time zones?',
+    answer:
+      'Collaboration is remote and async-first, with overlap across time zones so decisions do not wait on a meeting. You can share your time zone and a preferred morning, midday, or afternoon window when you send an inquiry, and discovery calls are booked in a time that works for you.',
+  },
+  {
+    question: 'Who owns the automations, and how is data handled?',
+    answer:
+      'The engagement is scoped around your workflow and the tools you use. Deliverables include a documented process, handoff notes, and a working setup your team can run. Access stays tied to the accounts and systems involved in the work, and the goal is a setup you can maintain after delivery.',
+  },
+  {
+    question: 'How do I get started?',
+    answer:
+      'Book a 30-minute discovery call, or send a project inquiry with a short note about the bottleneck. I follow up by email. Career history and credentials are on LinkedIn.',
+  },
+]
+
 export const navLinks = [
   { href: '#services', label: 'Services' },
   { href: '#work', label: 'Case studies' },
   { href: '#process', label: 'Process' },
+  { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
 ]

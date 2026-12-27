@@ -7,6 +7,15 @@ import { LinkedInIcon, MenuIcon } from './Icons'
 export default function Header() {
   const [open, setOpen] = useState(false)
 
+  function closeMenuAndScroll(event, href) {
+    event.preventDefault()
+    setOpen(false)
+    window.requestAnimationFrame(() => {
+      document.querySelector(href)?.scrollIntoView()
+      window.history.replaceState(null, '', href)
+    })
+  }
+
   return (
     <header className="nav-blur sticky top-0 z-50 border-b border-[var(--color-line)]">
       <div className="container-site flex items-center justify-between gap-4 py-3.5">
@@ -61,7 +70,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className="rounded-lg px-2 py-2.5 font-medium text-[var(--color-ink)] no-underline"
-                onClick={() => setOpen(false)}
+                onClick={(event) => closeMenuAndScroll(event, link.href)}
               >
                 {link.label}
               </a>

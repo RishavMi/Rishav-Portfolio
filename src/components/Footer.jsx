@@ -25,7 +25,10 @@ export default function Footer() {
           </div>
         </div>
         <div className="text-sm text-white/70 md:text-right">
-          <a className="text-white no-underline" href={`mailto:${CONTACT_EMAIL}`}>
+          <a className="text-white no-underline" href="#faq">
+            FAQ
+          </a>
+          <a className="mt-3 block text-white no-underline" href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
           </a>
           <p className="mt-3">© 2026 Rishav Mishra. All rights reserved.</p>
