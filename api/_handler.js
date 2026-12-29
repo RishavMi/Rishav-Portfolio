@@ -1,11 +1,14 @@
 import { buildReport, isAuditComplete, summarizeReport } from '../src/lib/audit.js'
 import { sendReportEmail } from './_mail.js'
 import { buildReportPdf, pdfFilename } from './_pdf.js'
+import { checkSite, sanitizeSiteCheck, siteCheckLeadSummary, skippedSiteCheck } from './_sitecheck.js'
 
 const RATE_WINDOW_MS = 10 * 60 * 1000
 const RATE_MAX = 8
 const MIN_SUBMIT_MS = 1500
 const rateBuckets = new Map()
+const siteCheckBuckets = new Map()
+const SITE_CHECK_RATE_MAX = 12
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE_RE = /^[+]?[\d\s().-]{7,20}$/
@@ -26,15 +29,15 @@ function clientIp(headers = {}) {
   return headers['x-real-ip'] || headers['X-Real-Ip'] || 'unknown'
 }
 
-function rateLimit(ip, now) {
-  const current = rateBuckets.get(ip) || []
+function rateLimit(ip, now, buckets = rateBuckets, max = RATE_MAX) {
+  const current = buckets.get(ip) || []
   const recent = current.filter((stamp) => now - stamp < RATE_WINDOW_MS)
-  if (recent.length >= RATE_MAX) {
-    rateBuckets.set(ip, recent)
+  if (recent.length >= max) {
+    buckets.set(ip, recent)
     return false
   }
   recent.push(now)
-  rateBuckets.set(ip, recent)
+  buckets.set(ip, recent)
   return true
 }
 
@@ -77,7 +80,8 @@ function validate(payload, now) {
       email,
       phone,
       company: trim(payload.company, 160),
-      website: trim(payload.website, 200),
+      website: trim(payload.website || payload.answers?.website, 200),
+      siteCheckSummary: trim(payload.siteCheckSummary, 800),
       timezone: trim(payload.timezone, 80),
       meetingWindow: trim(payload.meetingWindow, 80),
       serviceInterest: trim(payload.serviceInterest, 120),
@@ -123,6 +127,7 @@ async function appendSheet(lead, env, fetchImpl) {
       phone: lead.phone,
       company: lead.company,
       website: lead.website,
+      siteCheckSummary: lead.siteCheckSummary,
       timezone: lead.timezone,
       meetingWindow: lead.meetingWindow,
       serviceInterest: lead.serviceInterest,
@@ -151,6 +156,8 @@ async function sendTelegram(lead, env, fetchImpl) {
     `Email: ${lead.email}`,
     lead.phone ? `Phone: ${lead.phone}` : '',
     lead.company ? `Company: ${lead.company}` : '',
+    lead.website ? `Website: ${lead.website}` : '',
+    lead.siteCheckSummary ? `Site check: ${lead.siteCheckSummary}` : '',
     lead.message ? `Note: ${lead.message}` : '',
     lead.topOpportunities ? `Opportunities: ${lead.topOpportunities}` : '',
     lead.utmSource || lead.utmCampaign ? `UTM: ${[lead.utmSource, lead.utmMedium, lead.utmCampaign].filter(Boolean).join(' / ')}` : '',
@@ -197,6 +204,7 @@ function notifyParams(lead) {
       `Lead ID: ${lead.leadId || 'n/a'}`,
       `Company: ${lead.company || 'Not provided'}`,
       `Website: ${lead.website || 'Not provided'}`,
+      lead.siteCheckSummary ? `Site check: ${lead.siteCheckSummary}` : '',
       `Phone: ${lead.phone || 'Not provided'}`,
       `Time zone: ${lead.timezone || 'Not specified'}`,
       `Meeting window: ${lead.meetingWindow || 'Not specified'}`,
@@ -234,6 +242,17 @@ function thankYouParams(lead) {
   }
 }
 
+async function resolveSiteCheck(answers, { now, fetchSiteImpl, lookup } = {}) {
+  if (!answers || answers.path !== 'business') return answers
+  if (answers.websiteSkip) return { ...answers, siteCheck: skippedSiteCheck() }
+  const existing = sanitizeSiteCheck(answers.siteCheck)
+  if (existing?.ok || existing?.skipped) return { ...answers, siteCheck: existing }
+  const website = trim(answers.website, 200)
+  if (!website) return { ...answers, siteCheck: existing || skippedSiteCheck() }
+  const siteCheck = await checkSite(website, { now, fetchImpl: fetchSiteImpl, lookup })
+  return { ...answers, website, siteCheck }
+}
+
 async function settle(label, promise) {
   try {
     return { label, ...(await promise) }
@@ -242,7 +261,16 @@ async function settle(label, promise) {
   }
 }
 
-export async function processLeadRequest({ method, headers, body, env = process.env, now = Date.now(), fetchImpl = fetch }) {
+export async function processLeadRequest({
+  method,
+  headers,
+  body,
+  env = process.env,
+  now = Date.now(),
+  fetchImpl = fetch,
+  fetchSiteImpl = fetch,
+  lookup,
+}) {
   if (method === 'OPTIONS') return json(204, {})
   if (method !== 'POST') return json(405, { ok: false, error: 'Method not allowed' })
 
@@ -262,8 +290,14 @@ export async function processLeadRequest({ method, headers, body, env = process.
   let pdfName = ''
   if (lead.source === 'audit' && payload.answers && isAuditComplete(payload.answers)) {
     try {
-      const answers = { ...payload.answers, company: lead.company || payload.answers.company || '' }
+      const answers = await resolveSiteCheck(
+        { ...payload.answers, company: lead.company || payload.answers.company || '' },
+        { now, fetchSiteImpl, lookup },
+      )
       const report = buildReport(answers)
+      lead.website = lead.website || answers.website || ''
+      lead.siteCheckSummary = siteCheckLeadSummary(report.siteCheck)
+      if (lead.siteCheckSummary) lead.message = `${lead.message} ${lead.siteCheckSummary}`.trim()
       lead.reportSummary = summarizeReport(report)
       const pdf = await buildReportPdf({
         report,
@@ -327,7 +361,19 @@ export async function processLeadRequest({ method, headers, body, env = process.
   })
 }
 
-export async function processReportRequest({ method, body, now = Date.now() }) {
+export async function processSiteCheckRequest({ method, headers, body, now = Date.now(), fetchImpl = fetch, lookup }) {
+  if (method === 'OPTIONS') return json(204, {})
+  if (method !== 'POST') return json(405, { ok: false, error: 'Method not allowed' })
+  const ip = clientIp(headers)
+  if (!rateLimit(ip, now, siteCheckBuckets, SITE_CHECK_RATE_MAX)) return json(429, { ok: false, error: 'Too many requests' })
+  const payload = body && typeof body === 'object' ? body : {}
+  const website = trim(payload.website, 200)
+  if (!website) return json(400, { ok: false, error: 'Website is required' })
+  const siteCheck = await checkSite(website, { now, fetchImpl, lookup })
+  return json(200, { ok: true, siteCheck })
+}
+
+export async function processReportRequest({ method, body, now = Date.now(), fetchSiteImpl = fetch, lookup }) {
   if (method !== 'POST') return { status: 405, body: { ok: false, error: 'Method not allowed' } }
   const payload = body && typeof body === 'object' ? body : {}
   const name = trim(payload.name, 120)
@@ -336,7 +382,11 @@ export async function processReportRequest({ method, body, now = Date.now() }) {
     return { status: 400, body: { ok: false, error: 'Invalid report request' } }
   }
 
-  const report = buildReport({ ...answers, company: trim(payload.company, 160) || answers.company || '' })
+  const resolved = await resolveSiteCheck(
+    { ...answers, company: trim(payload.company, 160) || answers.company || '' },
+    { now, fetchSiteImpl, lookup },
+  )
+  const report = buildReport(resolved)
   const pdf = await buildReportPdf({
     report,
     lead: { name, company: trim(payload.company, 160), email: trim(payload.email, 160) },
@@ -352,4 +402,5 @@ export async function processReportRequest({ method, body, now = Date.now() }) {
 
 export function resetRateLimitForTests() {
   rateBuckets.clear()
+  siteCheckBuckets.clear()
 }

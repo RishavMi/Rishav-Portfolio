@@ -1,4 +1,12 @@
 import { projects } from '../data.js'
+import {
+  BUSINESS_COPY,
+  PERSONAL_COPY,
+  copyFor,
+  listCopy,
+  toolDisplayName,
+  toolsSentence,
+} from './audit-copy.js'
 
 export const PATH_QUESTION = {
   id: 'path',
@@ -25,6 +33,12 @@ export const BUSINESS_QUESTIONS = [
       { id: 'education', label: 'Education, coaching, or community' },
       { id: 'other', label: 'Something else' },
     ],
+  },
+  {
+    id: 'website',
+    prompt: 'What is the business website?',
+    help: 'Optional. If you share a URL, we check the homepage while you answer the remaining questions.',
+    type: 'website',
   },
   {
     id: 'teamSize',
@@ -121,7 +135,7 @@ export const BUSINESS_QUESTIONS = [
     options: [
       { id: 'email', label: 'Email' },
       { id: 'whatsapp', label: 'WhatsApp or chat' },
-      { id: 'sheets', label: 'Spreadsheets' },
+      { id: 'sheets', label: 'Google Sheets' },
       { id: 'crm', label: 'CRM' },
       { id: 'calendar', label: 'Calendar' },
       { id: 'accounting', label: 'Accounting or invoicing' },
@@ -188,7 +202,7 @@ export const PERSONAL_QUESTIONS = [
       { id: 'email', label: 'Email' },
       { id: 'calendar', label: 'Calendar' },
       { id: 'docs', label: 'Docs or notes' },
-      { id: 'sheets', label: 'Spreadsheets' },
+      { id: 'sheets', label: 'Google Sheets' },
       { id: 'chat', label: 'Chat or messaging' },
       { id: 'browser', label: 'Browser research' },
       { id: 'tasks', label: 'A task list' },
@@ -301,12 +315,10 @@ function toolList(answers) {
 }
 
 function namedTools(answers, fallback) {
-  const labels = labelFor(
-    answers.path === 'personal' ? PERSONAL_QUESTIONS : BUSINESS_QUESTIONS,
-    'tools',
-    toolList(answers),
-  )
-  return labels || fallback
+  const names = toolList(answers).map(toolDisplayName).filter(Boolean)
+  if (names.length === 0) return fallback
+  if (names.length === 1) return names[0]
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
 }
 
 function scoreFromMap(value, map, fallback = 40) {
@@ -340,6 +352,9 @@ export function emptyAnswers() {
   return {
     path: '',
     industry: '',
+    website: '',
+    websiteSkip: false,
+    siteCheck: null,
     teamSize: '',
     leads: '',
     replySpeed: '',
@@ -367,6 +382,9 @@ export function isQuestionAnswered(question, answers) {
   if (question.type === 'capacity') {
     return Boolean(answers.hours && answers.goal)
   }
+  if (question.type === 'website') {
+    return Boolean(answers.websiteSkip || String(answers.website || '').trim())
+  }
   return Boolean(answers[question.id])
 }
 
@@ -380,6 +398,7 @@ function formatBusinessAnswers(answers) {
   const rows = [
     ['path', PATH_QUESTION, answers.path],
     ['industry', findQuestion(BUSINESS_QUESTIONS, 'industry'), answers.industry],
+    ['website', findQuestion(BUSINESS_QUESTIONS, 'website'), answers.websiteSkip ? 'none' : answers.website],
     ['teamSize', findQuestion(BUSINESS_QUESTIONS, 'teamSize'), answers.teamSize],
     ['leads', findQuestion(BUSINESS_QUESTIONS, 'leads'), answers.leads],
     ['replySpeed', findQuestion(BUSINESS_QUESTIONS, 'replySpeed'), answers.replySpeed],
@@ -395,7 +414,14 @@ function formatBusinessAnswers(answers) {
     id,
     prompt: id === 'hours' ? 'Manual admin hours' : id === 'goal' ? 'Growth goal' : question.prompt,
     value,
-    label: id === 'path' ? labelFor([PATH_QUESTION], 'path', value) : labelFor(BUSINESS_QUESTIONS, id, value),
+    label:
+      id === 'path'
+        ? labelFor([PATH_QUESTION], 'path', value)
+        : id === 'website'
+          ? answers.websiteSkip
+            ? 'No website was provided.'
+            : String(answers.website || '').trim()
+          : labelFor(BUSINESS_QUESTIONS, id, value),
   }))
   if (!answers.skipHourlyValue && String(answers.hourlyValue).trim()) {
     formatted.push({
@@ -440,12 +466,25 @@ function costOfDoingNothing(answers) {
   }
 }
 
+function siteFlags(answers) {
+  return answers.siteCheck?.ok ? answers.siteCheck.flags || {} : null
+}
+
 function businessAreas(answers) {
-  const leadScore = clamp(
+  let leadScore = clamp(
     (scoreFromMap(answers.leads, { crm: 88, form: 62, email: 42, whatsapp: 38, mixed: 28 }) +
       scoreFromMap(answers.replySpeed, { minutes: 92, hour: 78, same_day: 58, next_day: 32, slower: 14 })) /
       2,
   )
+  const flags = siteFlags(answers)
+  if (flags) {
+    if (flags.contactForm || flags.whatsapp || flags.liveChat) leadScore += 8
+    if (flags.booking) leadScore += 6
+    if (flags.emailOrPhone) leadScore += 4
+    if (!flags.contactForm && !flags.whatsapp && !flags.liveChat && !flags.booking) leadScore -= 12
+    if (!flags.https) leadScore -= 4
+    leadScore = clamp(leadScore)
+  }
   const salesScore = clamp(scoreFromMap(answers.sales, { tool: 88, calendar: 54, sheet: 40, chat: 28, unclear: 12 }))
   let opsScore = scoreFromMap(answers.invoicing, { auto: 88, tool_chase: 52, sheet: 30, memory: 14 })
   opsScore -= scoreFromMap(answers.hours, { lt5: 0, '5to10': 8, '10to20': 16, gt20: 24 }, 8)
@@ -493,25 +532,25 @@ function personalAreas(answers) {
 function businessSlips(answers) {
   const slips = []
   if (['email', 'whatsapp', 'mixed', 'form'].includes(answers.leads)) {
-    slips.push(`You said new leads usually arrive as “${labelFor(BUSINESS_QUESTIONS, 'leads', answers.leads)}”. That path can hide enquiries unless someone copies them into one list.`)
+    slips.push(`${copyFor(BUSINESS_COPY.leads, answers.leads)} Until those enquiries sit in one list, some of them can be missed.`)
   }
   if (['same_day', 'next_day', 'slower'].includes(answers.replySpeed)) {
-    slips.push(`You said a new enquiry usually gets a reply “${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}”. Slower first replies are a common place for interest to cool.`)
+    slips.push(`${copyFor(BUSINESS_COPY.replySpeed, answers.replySpeed)} A slower first reply is one of the easiest places for interest to cool.`)
   }
   if (['chat', 'calendar', 'sheet', 'unclear'].includes(answers.sales)) {
-    slips.push(`Bookings or sales currently move by “${labelFor(BUSINESS_QUESTIONS, 'sales', answers.sales).toLowerCase()}”. Next steps can stall when that path is busy.`)
+    slips.push(`${copyFor(BUSINESS_COPY.sales, answers.sales)} The next step can stall when that path gets busy.`)
   }
   if (['tool_chase', 'sheet', 'memory'].includes(answers.invoicing)) {
-    slips.push(`Payment follow-up is “${labelFor(BUSINESS_QUESTIONS, 'invoicing', answers.invoicing).toLowerCase()}”. Unpaid invoices then depend on someone remembering to chase.`)
+    slips.push(`${copyFor(BUSINESS_COPY.invoicing, answers.invoicing)} Unpaid invoices then depend on someone remembering to chase.`)
   }
   if (['repeat', 'adhoc', 'templates'].includes(answers.support)) {
-    slips.push(`Customer questions are handled as “${labelFor(BUSINESS_QUESTIONS, 'support', answers.support).toLowerCase()}”. Repeat questions keep returning to the same people.`)
+    slips.push(`${copyFor(BUSINESS_COPY.support, answers.support)} Repeat questions keep returning to the same people.`)
   }
   if (['scramble', 'rare', 'sheet'].includes(answers.reporting)) {
-    slips.push(`Reporting is “${labelFor(BUSINESS_QUESTIONS, 'reporting', answers.reporting).toLowerCase()}”. Status then takes a separate effort instead of coming from the work itself.`)
+    slips.push(`${copyFor(BUSINESS_COPY.reporting, answers.reporting)} Status then takes a separate effort instead of coming from the work itself.`)
   }
   if (['5to10', '10to20', 'gt20'].includes(answers.hours)) {
-    slips.push(`You said the team spends ${hoursMeta('business', answers).hoursLabel} hours a week on manual admin.`)
+    slips.push(copyFor(BUSINESS_COPY.hours, answers.hours))
   }
   return slips.slice(0, 5)
 }
@@ -519,15 +558,15 @@ function businessSlips(answers) {
 function personalSlips(answers) {
   const day = Array.isArray(answers.day) ? answers.day : []
   const slips = []
-  if (day.includes('email')) slips.push('You said email fills a regular part of the day.')
-  if (day.includes('meetings')) slips.push('You said meetings take a regular part of the day, including the notes and follow-up around them.')
+  if (day.includes('email')) slips.push('Email takes a regular part of the day, so triage and first drafts can give that time back.')
+  if (day.includes('meetings')) slips.push('Meetings take a regular part of the day, including the notes and follow-up afterwards.')
   if (day.includes('research') || day.includes('writing') || day.includes('content')) {
-    slips.push('You said research, writing, or content is a regular part of the day.')
+    slips.push('Research, writing, or content takes a regular part of the day, so a first draft from your notes can shorten the rewrite.')
   }
-  if (day.includes('admin')) slips.push('You said admin is a regular part of the day.')
-  slips.push(`You said repetitive work takes ${hoursMeta('personal', answers).hoursLabel} hours a week.`)
+  if (day.includes('admin')) slips.push(PERSONAL_COPY.day.admin)
+  slips.push(copyFor(PERSONAL_COPY.hours, answers.hours))
   if (answers.aiTried === 'none' || answers.aiTried === 'chat') {
-    slips.push(`You said AI use so far is “${labelFor(PERSONAL_QUESTIONS, 'aiTried', answers.aiTried).toLowerCase()}”.`)
+    slips.push(copyFor(PERSONAL_COPY.aiTried, answers.aiTried))
   }
   return slips
 }
@@ -535,7 +574,7 @@ function personalSlips(answers) {
 function businessWorkflows(answers) {
   const tools = namedTools(answers, 'the tools you already use')
   const inbox = toolList(answers).includes('whatsapp') ? 'WhatsApp or chat' : toolList(answers).includes('email') ? 'email' : 'the inbox you already use'
-  const list = toolList(answers).includes('crm') ? 'your CRM' : toolList(answers).includes('sheets') ? 'a shared spreadsheet' : 'one shared lead list'
+  const list = toolList(answers).includes('crm') ? 'your CRM' : toolList(answers).includes('sheets') ? 'Google Sheets' : 'one shared lead list'
   const books = toolList(answers).includes('accounting') ? 'your accounting tool' : 'the invoice list you already keep'
   const calendar = toolList(answers).includes('calendar') ? 'your calendar' : 'the calendar you already use'
 
@@ -543,7 +582,11 @@ function businessWorkflows(answers) {
     {
       id: 'lead-follow-up',
       area: 'leads',
-      title: 'New enquiry to first reply',
+      title: 'Give every new enquiry a same-day reply',
+      opportunity:
+        answers.leads === 'whatsapp'
+          ? 'Turn every new WhatsApp enquiry into a tracked lead, with an instant acknowledgement and a clear next step.'
+          : 'Give every new enquiry one home, a same-day reply, and a follow-up if nobody answers.',
       tag: answers.replySpeed === 'minutes' || answers.replySpeed === 'hour' ? 'Bigger project' : 'Quick win',
       trigger: `A new enquiry arrives in ${inbox}.`,
       steps: [
@@ -552,12 +595,13 @@ function businessWorkflows(answers) {
         'Create a follow-up task if nobody has replied within the window you choose.',
       ],
       result: 'Every new enquiry has an owner, a first reply, and a visible next step.',
-      why: `You said leads come in as “${labelFor(BUSINESS_QUESTIONS, 'leads', answers.leads).toLowerCase()}” and replies usually go out “${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}”.`,
+      why: `${copyFor(BUSINESS_COPY.leads, answers.leads)} ${copyFor(BUSINESS_COPY.replySpeed, answers.replySpeed)}`,
     },
     {
       id: 'booking-flow',
       area: 'sales',
-      title: 'Interest to booked next step',
+      title: 'Turn interest into a booked next step',
+      opportunity: 'Send an interested buyer a booking link and a confirmation, instead of arranging every next step by message.',
       tag: answers.sales === 'tool' ? 'Bigger project' : 'Quick win',
       trigger: 'Someone is ready to book, buy, or take a call.',
       steps: [
@@ -566,12 +610,13 @@ function businessWorkflows(answers) {
         `Write the outcome back to ${list}.`,
       ],
       result: 'The path from interest to a confirmed next step no longer lives only in chat.',
-      why: `You said bookings or sales are handled as “${labelFor(BUSINESS_QUESTIONS, 'sales', answers.sales).toLowerCase()}”.`,
+      why: copyFor(BUSINESS_COPY.sales, answers.sales),
     },
     {
       id: 'invoice-chase',
       area: 'ops',
-      title: 'Invoice to paid, with reminders',
+      title: 'Chase unpaid invoices on a schedule',
+      opportunity: 'Send invoice reminders automatically, so unpaid work is not left to memory.',
       tag: answers.invoicing === 'auto' ? 'Bigger project' : 'Quick win',
       trigger: `An invoice is issued from ${books}.`,
       steps: [
@@ -580,12 +625,13 @@ function businessWorkflows(answers) {
         'Flag anything still open in the weekly admin review.',
       ],
       result: 'Payment follow-up happens on a schedule instead of from memory.',
-      why: `You said invoicing and payment follow-up are done as “${labelFor(BUSINESS_QUESTIONS, 'invoicing', answers.invoicing).toLowerCase()}”.`,
+      why: copyFor(BUSINESS_COPY.invoicing, answers.invoicing),
     },
     {
       id: 'support-answers',
       area: 'customers',
-      title: 'Repeat question to approved reply',
+      title: 'Answer repeat questions from an approved reply',
+      opportunity: 'Keep the questions customers ask most often next to the inbox, so the reply starts from an answer you already approved.',
       tag: 'Quick win',
       trigger: 'A customer asks a question the team has answered before.',
       steps: [
@@ -594,12 +640,13 @@ function businessWorkflows(answers) {
         `Keep those answers next to ${inbox} so the reply starts from the approved version.`,
       ],
       result: 'Customers get a consistent answer, and the team spends less time rewriting it.',
-      why: `You said customer questions are handled as “${labelFor(BUSINESS_QUESTIONS, 'support', answers.support).toLowerCase()}”.`,
+      why: copyFor(BUSINESS_COPY.support, answers.support),
     },
     {
       id: 'weekly-report',
       area: 'reporting',
-      title: 'Weekly numbers without the scramble',
+      title: 'Send the weekly numbers without a scramble',
+      opportunity: 'Pull the figures you already track into one short weekly update, instead of rebuilding the report when someone asks.',
       tag: answers.reporting === 'dashboard' ? 'Bigger project' : 'Quick win',
       trigger: 'The week closes, or someone asks for status.',
       steps: [
@@ -608,9 +655,24 @@ function businessWorkflows(answers) {
         'Send that update to the same people each week.',
       ],
       result: 'Reporting comes from the records you already keep.',
-      why: `You said reporting is done as “${labelFor(BUSINESS_QUESTIONS, 'reporting', answers.reporting).toLowerCase()}”.`,
+      why: copyFor(BUSINESS_COPY.reporting, answers.reporting),
     },
   ]
+
+  const flags = siteFlags(answers)
+  if (flags && !flags.booking) {
+    const booking = catalog.find((item) => item.id === 'booking-flow')
+    if (booking) {
+      booking.opportunity = 'Add a booking link so a ready buyer can pick a time without waiting for a reply.'
+      booking.why = `${booking.why} We checked your homepage on ${answers.siteCheck.dateLabel}. No online booking link was found.`
+    }
+  }
+  if (flags && !flags.liveChat && !flags.whatsapp && !flags.contactForm) {
+    const follow = catalog.find((item) => item.id === 'lead-follow-up')
+    if (follow) {
+      follow.opportunity = 'Give a visitor an instant first reply and a place to leave a request, even outside office hours.'
+    }
+  }
 
   const rankedAreas = [...businessAreas(answers)].sort((a, b) => a.score - b.score)
   const picked = []
@@ -619,7 +681,12 @@ function businessWorkflows(answers) {
     if (match) picked.push(match)
     if (picked.length === 3) break
   }
-  return picked.map((item, index) => ({ ...item, rank: index + 1 }))
+  return picked.map((item, index) => ({
+    ...item,
+    rank: index + 1,
+    oneLiner: `${item.title}: ${item.result}`,
+    benefit: item.result,
+  }))
 }
 
 function personalSetups(answers) {
@@ -628,7 +695,8 @@ function personalSetups(answers) {
   const catalog = [
     {
       id: 'inbox-triage',
-      title: 'Inbox triage',
+      title: 'Start the morning from a short email list',
+      opportunity: 'Sort new email into reply today, waiting, and later, then draft the first replies for you to edit.',
       when: day.includes('email') || toolList(answers).includes('email'),
       steps: [
         'Create three labels or folders: reply today, waiting, and later.',
@@ -639,7 +707,8 @@ function personalSetups(answers) {
     },
     {
       id: 'meeting-tasks',
-      title: 'Meeting notes to tasks',
+      title: 'Turn meeting notes into tasks the same day',
+      opportunity: 'Leave every meeting with written decisions, owners, and tasks, instead of relying on memory after the call.',
       when: day.includes('meetings') || toolList(answers).includes('calendar'),
       steps: [
         'Keep one notes page per meeting, with decisions and owners.',
@@ -650,7 +719,8 @@ function personalSetups(answers) {
     },
     {
       id: 'research-writing',
-      title: 'Research and writing assistant',
+      title: 'Draft from your notes, then edit for accuracy',
+      opportunity: 'Use one saved prompt to turn your notes into a first draft, with you checking every fact before it is shared.',
       when: day.includes('research') || day.includes('writing') || day.includes('content') || true,
       steps: [
         'Save one prompt that includes audience, tone, and facts that must stay accurate.',
@@ -661,7 +731,8 @@ function personalSetups(answers) {
     },
     {
       id: 'admin-batch',
-      title: 'Admin batching',
+      title: 'Batch admin into one protected slot',
+      opportunity: 'Give repeating admin one slot and a checklist, so it stops interrupting the rest of the day.',
       when: day.includes('admin'),
       steps: [
         'List the admin tasks that repeat every week.',
@@ -677,7 +748,10 @@ function personalSetups(answers) {
   return picked.map((item, index) => ({
     ...item,
     rank: index + 1,
+    tag: 'Quick win',
     tools,
+    oneLiner: `${item.title}: ${item.result}`,
+    benefit: item.result,
   }))
 }
 
@@ -745,11 +819,11 @@ function pushUnique(list, item) {
 
 function businessFindings(answers, areas) {
   const byId = {
-    leads: `New enquiries arrive as “${labelFor(BUSINESS_QUESTIONS, 'leads', answers.leads)}”, and the first reply usually goes out “${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}”.`,
-    sales: `After the first reply, bookings or sales move by “${labelFor(BUSINESS_QUESTIONS, 'sales', answers.sales).toLowerCase()}”.`,
-    ops: `Invoices and payment follow-up are handled as “${labelFor(BUSINESS_QUESTIONS, 'invoicing', answers.invoicing).toLowerCase()}”. Manual admin takes ${hoursMeta('business', answers).hoursLabel} hours a week.`,
-    customers: `Repeat customer questions are handled as “${labelFor(BUSINESS_QUESTIONS, 'support', answers.support).toLowerCase()}”.`,
-    reporting: `Status and numbers are produced as “${labelFor(BUSINESS_QUESTIONS, 'reporting', answers.reporting).toLowerCase()}”.`,
+    leads: `${copyFor(BUSINESS_COPY.leads, answers.leads)} ${copyFor(BUSINESS_COPY.replySpeed, answers.replySpeed)}`,
+    sales: copyFor(BUSINESS_COPY.sales, answers.sales),
+    ops: `${copyFor(BUSINESS_COPY.invoicing, answers.invoicing)} ${copyFor(BUSINESS_COPY.hours, answers.hours)}`,
+    customers: copyFor(BUSINESS_COPY.support, answers.support),
+    reporting: copyFor(BUSINESS_COPY.reporting, answers.reporting),
   }
   return areas.map((area) => ({
     ...area,
@@ -772,12 +846,20 @@ function personalFindings(answers, areas) {
     admin: day.includes('admin')
       ? `Admin is a regular part of the day. Repetitive work takes ${hoursMeta('personal', answers).hoursLabel} hours a week.`
       : `Admin was not named as a main part of the day. Repetitive work takes ${hoursMeta('personal', answers).hoursLabel} hours a week.`,
-    adoption: `AI use so far is “${labelFor(PERSONAL_QUESTIONS, 'aiTried', answers.aiTried).toLowerCase()}”. Setup comfort is “${labelFor(PERSONAL_QUESTIONS, 'comfort', answers.comfort).toLowerCase()}”.`,
+    adoption: `${copyFor(PERSONAL_COPY.aiTried, answers.aiTried)} ${copyFor(PERSONAL_COPY.comfort, answers.comfort)}`,
   }
   return areas.map((area) => ({
     ...area,
     finding: byId[area.id],
   }))
+}
+
+function fillToThree(list, extras) {
+  for (const item of extras) {
+    if (list.length >= 3) break
+    pushUnique(list, item)
+  }
+  return list.slice(0, 3)
 }
 
 function businessSwot(answers, workflows) {
@@ -786,51 +868,80 @@ function businessSwot(answers, workflows) {
   const opportunities = []
   const threats = []
   const tools = toolList(answers)
+  const flags = siteFlags(answers)
+  const checkedOn = answers.siteCheck?.dateLabel
 
-  if (answers.leads === 'crm' || tools.includes('crm')) pushUnique(strengths, 'A CRM or pipeline tool is already in use.')
-  if (['minutes', 'hour'].includes(answers.replySpeed)) pushUnique(strengths, `New enquiries usually get a reply ${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}.`)
-  if (answers.sales === 'tool') pushUnique(strengths, 'A booking or CRM tool already tracks the next sales step.')
-  if (answers.invoicing === 'auto') pushUnique(strengths, 'Invoices and reminders already go out from an accounting tool.')
-  if (answers.support === 'library') pushUnique(strengths, 'Customer answers already live in a shared library or macros.')
-  if (answers.reporting === 'dashboard') pushUnique(strengths, 'A dashboard already shows the main numbers.')
+  if (flags?.booking) pushUnique(strengths, `We checked your homepage on ${checkedOn}. Online booking is already on the site.`)
+  if (flags?.contactForm || flags?.whatsapp || flags?.liveChat) {
+    pushUnique(strengths, `We checked your homepage on ${checkedOn}. A visitor already has a way to start a conversation.`)
+  }
+  if (answers.leads === 'crm' || tools.includes('crm')) pushUnique(strengths, 'A CRM already holds at least part of the pipeline.')
+  if (['minutes', 'hour'].includes(answers.replySpeed)) pushUnique(strengths, copyFor(BUSINESS_COPY.replySpeed, answers.replySpeed))
+  if (answers.sales === 'tool') pushUnique(strengths, copyFor(BUSINESS_COPY.sales, answers.sales))
+  if (answers.invoicing === 'auto') pushUnique(strengths, copyFor(BUSINESS_COPY.invoicing, answers.invoicing))
+  if (answers.support === 'library') pushUnique(strengths, copyFor(BUSINESS_COPY.support, answers.support))
+  if (answers.reporting === 'dashboard') pushUnique(strengths, copyFor(BUSINESS_COPY.reporting, answers.reporting))
   if (tools.includes('accounting')) pushUnique(strengths, 'Accounting software is already part of the week.')
-  if (answers.hours === 'lt5') pushUnique(strengths, 'Manual admin is under 5 hours a week.')
-  if (strengths.length === 0) pushUnique(strengths, 'You named the current tools and handoffs, so the work can start there.')
+  if (tools.includes('sheets')) pushUnique(strengths, 'Google Sheets is already used, so a shared list does not need a new tool.')
+  if (answers.hours === 'lt5') pushUnique(strengths, copyFor(BUSINESS_COPY.hours, answers.hours))
+  if (answers.teamSize === 'solo' || answers.teamSize === 'small') {
+    pushUnique(strengths, copyFor(BUSINESS_COPY.teamSize, answers.teamSize))
+  }
+  if (answers.goal) pushUnique(strengths, copyFor(BUSINESS_COPY.goal, answers.goal))
+  fillToThree(strengths, [
+    'You took this audit, which means you are open to changing the current process.',
+    tools.length ? toolsSentence(tools) : 'You described how the work is done today, which is enough to map the first change.',
+    copyFor(BUSINESS_COPY.industry, answers.industry),
+  ])
 
-  if (['email', 'whatsapp', 'mixed', 'form'].includes(answers.leads)) pushUnique(weaknesses, `Leads arrive by ${labelFor(BUSINESS_QUESTIONS, 'leads', answers.leads).toLowerCase()}.`)
-  if (['same_day', 'next_day', 'slower'].includes(answers.replySpeed)) pushUnique(weaknesses, `First replies usually go out ${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}.`)
-  if (['chat', 'calendar', 'sheet', 'unclear'].includes(answers.sales)) pushUnique(weaknesses, `Bookings move by ${labelFor(BUSINESS_QUESTIONS, 'sales', answers.sales).toLowerCase()}.`)
-  if (['tool_chase', 'sheet', 'memory'].includes(answers.invoicing)) pushUnique(weaknesses, `Payment follow-up is ${labelFor(BUSINESS_QUESTIONS, 'invoicing', answers.invoicing).toLowerCase()}.`)
-  if (['repeat', 'adhoc', 'templates'].includes(answers.support)) pushUnique(weaknesses, `Support is ${labelFor(BUSINESS_QUESTIONS, 'support', answers.support).toLowerCase()}.`)
-  if (['sheet', 'scramble', 'rare'].includes(answers.reporting)) pushUnique(weaknesses, `Reporting is ${labelFor(BUSINESS_QUESTIONS, 'reporting', answers.reporting).toLowerCase()}.`)
-  if (['5to10', '10to20', 'gt20'].includes(answers.hours)) pushUnique(weaknesses, `Manual admin takes ${hoursMeta('business', answers).hoursLabel} hours a week.`)
+  if (flags && !flags.contactForm && !flags.whatsapp && !flags.liveChat && !flags.booking) {
+    pushUnique(weaknesses, `We checked your homepage on ${checkedOn}. There is no form, chat, WhatsApp, or booking link, so visitors outside office hours have no way to leave a request.`)
+  } else if (flags && !flags.booking) {
+    pushUnique(weaknesses, `We checked your homepage on ${checkedOn}. No online booking link was found.`)
+  }
+  if (['email', 'whatsapp', 'mixed', 'form'].includes(answers.leads)) pushUnique(weaknesses, copyFor(BUSINESS_COPY.leads, answers.leads))
+  if (['same_day', 'next_day', 'slower'].includes(answers.replySpeed)) pushUnique(weaknesses, copyFor(BUSINESS_COPY.replySpeed, answers.replySpeed))
+  if (['chat', 'calendar', 'sheet', 'unclear'].includes(answers.sales)) pushUnique(weaknesses, copyFor(BUSINESS_COPY.sales, answers.sales))
+  if (['tool_chase', 'sheet', 'memory'].includes(answers.invoicing)) pushUnique(weaknesses, copyFor(BUSINESS_COPY.invoicing, answers.invoicing))
+  if (['repeat', 'adhoc', 'templates'].includes(answers.support)) pushUnique(weaknesses, copyFor(BUSINESS_COPY.support, answers.support))
+  if (['sheet', 'scramble', 'rare'].includes(answers.reporting)) pushUnique(weaknesses, copyFor(BUSINESS_COPY.reporting, answers.reporting))
+  if (['5to10', '10to20', 'gt20'].includes(answers.hours)) pushUnique(weaknesses, copyFor(BUSINESS_COPY.hours, answers.hours))
+  fillToThree(weaknesses, ['Some of the current handoffs still depend on someone remembering the next step.'])
 
   for (const item of workflows) {
-    pushUnique(opportunities, item.title)
+    pushUnique(opportunities, item.opportunity || item.title)
   }
-  if (tools.length) pushUnique(opportunities, 'Build the first workflows on tools you already use.')
+  if (tools.length) pushUnique(opportunities, `${toolsSentence(tools)} The first workflows can start there.`)
+  fillToThree(opportunities, ['A written first workflow is enough to stop the same chase repeating each week.'])
 
   if (['next_day', 'slower'].includes(answers.replySpeed)) pushUnique(threats, 'A slow first reply leaves a new enquiry waiting.')
   if (answers.teamSize === 'solo' || answers.sales === 'unclear' || answers.support === 'repeat') {
     pushUnique(threats, 'If one person holds the reply or the answer, work stops when they are busy.')
   }
-  if (['sheet', 'memory'].includes(answers.invoicing) || answers.leads === 'mixed') {
-    pushUnique(threats, 'Hand-copied details raise the chance of a miss or a wrong name.')
+  if (['sheet', 'memory'].includes(answers.invoicing) || answers.leads === 'mixed' || answers.leads === 'form') {
+    pushUnique(threats, 'Hand-copied details raise the chance of a missed enquiry or a wrong name.')
   }
   if (['10to20', 'gt20'].includes(answers.hours) || answers.goal === 'grow') {
-    pushUnique(threats, `More volume would add to ${hoursMeta('business', answers).hoursLabel} hours a week of admin.`)
+    pushUnique(threats, `${copyFor(BUSINESS_COPY.hours, answers.hours)} More volume would add to that admin.`)
   }
   if (answers.reporting === 'rare' || answers.reporting === 'scramble') {
     pushUnique(threats, 'If numbers appear only when asked, problems stay hidden longer.')
   }
-  if (threats.length === 0) pushUnique(threats, 'Manual handoffs can slip when the week gets busy.')
+  fillToThree(threats, [
+    'Manual handoffs can slip when the week gets busy.',
+    copyFor(BUSINESS_COPY.goal, answers.goal),
+  ])
 
+  const weakest = weaknesses[0] || 'the manual handoffs you described'
   return {
-    note: 'Based on your answers. These points restate what you selected. They are not industry benchmarks.',
-    strengths: strengths.slice(0, 5),
-    weaknesses: weaknesses.slice(0, 5),
-    opportunities: opportunities.slice(0, 5),
-    threats: threats.slice(0, 5),
+    note: flags
+      ? `Based on your answers and a homepage check on ${checkedOn}. These points are not industry benchmarks.`
+      : 'Based on your answers. These points are not industry benchmarks.',
+    meaning: `Start with the first recommended workflow. ${weakest}`,
+    strengths: strengths.slice(0, 3),
+    weaknesses: weaknesses.slice(0, 3),
+    opportunities: opportunities.slice(0, 3),
+    threats: threats.slice(0, 3),
   }
 }
 
@@ -843,22 +954,29 @@ function personalSwot(answers, workflows) {
   const threats = []
 
   if (tools.includes('email') || tools.includes('docs') || tools.includes('calendar') || tools.includes('tasks')) {
-    pushUnique(strengths, 'Your daily tools are already named, so a setup can start there.')
+    pushUnique(strengths, toolsSentence(tools))
   }
-  if (answers.aiTried === 'weekly' || answers.aiTried === 'daily') pushUnique(strengths, `AI use is already ${labelFor(PERSONAL_QUESTIONS, 'aiTried', answers.aiTried).toLowerCase()}.`)
-  if (answers.comfort === 'high' || answers.comfort === 'medium') pushUnique(strengths, 'You can follow a written setup.')
-  if (answers.hours === 'lt2') pushUnique(strengths, 'Repetitive work is under 2 hours a week.')
-  if (strengths.length === 0) pushUnique(strengths, 'You named the work that fills the day.')
+  if (answers.aiTried === 'weekly' || answers.aiTried === 'daily') pushUnique(strengths, copyFor(PERSONAL_COPY.aiTried, answers.aiTried))
+  if (answers.comfort === 'high' || answers.comfort === 'medium') pushUnique(strengths, copyFor(PERSONAL_COPY.comfort, answers.comfort))
+  if (answers.hours === 'lt2' || answers.hours === '2to5') pushUnique(strengths, copyFor(PERSONAL_COPY.hours, answers.hours))
+  if (answers.goal) pushUnique(strengths, copyFor(PERSONAL_COPY.goal, answers.goal))
+  fillToThree(strengths, [
+    'You took this audit, which means you are open to a clearer daily routine.',
+    copyFor(PERSONAL_COPY.role, answers.role),
+    listCopy(PERSONAL_COPY.day, day)[0] || 'You named the work that fills the day.',
+  ])
 
-  if (day.includes('email')) pushUnique(weaknesses, 'Email fills a regular part of the day.')
-  if (day.includes('meetings')) pushUnique(weaknesses, 'Meetings fill a regular part of the day.')
-  if (day.includes('admin')) pushUnique(weaknesses, 'Admin fills a regular part of the day.')
-  if (['5to10', 'gt10'].includes(answers.hours)) pushUnique(weaknesses, `Repetitive work takes ${hoursMeta('personal', answers).hoursLabel} hours a week.`)
-  if (answers.aiTried === 'none' || answers.aiTried === 'chat') pushUnique(weaknesses, `AI use so far is ${labelFor(PERSONAL_QUESTIONS, 'aiTried', answers.aiTried).toLowerCase()}.`)
-  if (answers.comfort === 'low') pushUnique(weaknesses, 'You want a simple, done-with-me start.')
+  if (day.includes('email')) pushUnique(weaknesses, PERSONAL_COPY.day.email)
+  if (day.includes('meetings')) pushUnique(weaknesses, PERSONAL_COPY.day.meetings)
+  if (day.includes('admin')) pushUnique(weaknesses, PERSONAL_COPY.day.admin)
+  if (['5to10', 'gt10'].includes(answers.hours)) pushUnique(weaknesses, copyFor(PERSONAL_COPY.hours, answers.hours))
+  if (answers.aiTried === 'none' || answers.aiTried === 'chat') pushUnique(weaknesses, copyFor(PERSONAL_COPY.aiTried, answers.aiTried))
+  if (answers.comfort === 'low') pushUnique(weaknesses, copyFor(PERSONAL_COPY.comfort, answers.comfort))
+  fillToThree(weaknesses, ['Some of the day still depends on doing the same steps by hand.'])
 
-  for (const item of workflows) pushUnique(opportunities, item.title)
-  pushUnique(opportunities, 'A short written routine can keep the first setup in use.')
+  for (const item of workflows) pushUnique(opportunities, item.opportunity || item.title)
+  pushUnique(opportunities, 'A short written routine can keep the first setup in daily use.')
+  fillToThree(opportunities, ['One setup, used on real work for two weeks, is enough to see what to keep.'])
 
   if (['5to10', 'gt10'].includes(answers.hours)) pushUnique(threats, 'The same repetitive hours will keep interrupting focused work.')
   if (day.includes('email') && (answers.aiTried === 'none' || answers.aiTried === 'chat')) {
@@ -868,15 +986,39 @@ function personalSwot(answers, workflows) {
   if (answers.comfort === 'low' && answers.goal === 'system') {
     pushUnique(threats, 'A setup you do not want to configure yourself may go unused.')
   }
-  if (threats.length === 0) pushUnique(threats, 'An unwritten routine tends to fade in a busy week.')
+  fillToThree(threats, [
+    'An unwritten routine tends to fade in a busy week.',
+    copyFor(PERSONAL_COPY.hours, answers.hours),
+  ])
 
   return {
-    note: 'Based on your answers. These points restate what you selected. They are not productivity benchmarks.',
-    strengths: strengths.slice(0, 5),
-    weaknesses: weaknesses.slice(0, 5),
-    opportunities: opportunities.slice(0, 5),
-    threats: threats.slice(0, 5),
+    note: 'Based on your answers. These points are not productivity benchmarks.',
+    meaning: 'What this means for you: pick one setup that matches the largest part of your day, use it on real work for two weeks, and only then add the next one.',
+    strengths: strengths.slice(0, 3),
+    weaknesses: weaknesses.slice(0, 3),
+    opportunities: opportunities.slice(0, 3),
+    threats: threats.slice(0, 3),
   }
+}
+
+function keyFindingsFor(answers, slips, siteCheck) {
+  const findings = []
+  if (siteCheck?.ok) {
+    const flags = siteCheck.flags || {}
+    const date = siteCheck.dateLabel
+    if (!flags.contactForm && !flags.whatsapp && !flags.liveChat && !flags.booking) {
+      findings.push(`We checked your homepage on ${date}. There is no form, chat, WhatsApp, or booking link, so a visitor outside office hours has no way to leave a request.`)
+    } else {
+      if (!flags.booking) {
+        findings.push(`We checked your homepage on ${date}. No online booking link was found, so a ready buyer still has to wait for a reply.`)
+      }
+      if (!flags.liveChat && !flags.whatsapp) {
+        findings.push(`We checked your homepage on ${date}. No live chat or WhatsApp link was found, so a first reply still waits for someone to see the message.`)
+      }
+    }
+  }
+  for (const item of slips) pushUnique(findings, item)
+  return findings.slice(0, 3)
 }
 
 function executiveSummary(reportBits) {
@@ -884,7 +1026,7 @@ function executiveSummary(reportBits) {
   const lines = [
     `${reportBits.scoreLabel} from your answers is ${reportBits.overall}/100. ${reportBits.overallMeaning}`,
     `The lowest area on this report is ${weakest.title} at ${weakest.score}/100.`,
-    `Your stated goal is “${reportBits.goalLabel}”. ${reportBits.timeNote}`,
+    `${reportBits.goalLabel} ${reportBits.timeNote}`,
   ]
   if (reportBits.cost) {
     lines.push(`Using the hourly value you entered, the estimate of doing the same manual admin is ${reportBits.cost.monthlyLabel} a month. ${reportBits.cost.note}`)
@@ -912,15 +1054,30 @@ export function buildReport(answers) {
   const caseStudy = caseStudyFor(weakest.id, path)
   const formattedAnswers = path === 'business' ? formatBusinessAnswers(answers) : formatPersonalAnswers(answers)
   const findings = path === 'business' ? businessFindings(answers, areas) : personalFindings(answers, areas)
-  const goalLabel = path === 'business' ? labelFor(BUSINESS_QUESTIONS, 'goal', answers.goal) : labelFor(PERSONAL_QUESTIONS, 'goal', answers.goal)
+  const goalLabel = path === 'business' ? copyFor(BUSINESS_COPY.goal, answers.goal) : copyFor(PERSONAL_COPY.goal, answers.goal)
   const timeNote =
     path === 'personal'
-      ? `You said repetitive work takes ${hours.hoursLabel} hours a week. Using ${hours.midpoint} as the working figure for that range, that is ${hours.midpoint * 4} hours across 4 weeks. This is your estimate, not a promised saving.`
-      : `You said the team spends ${hours.hoursLabel} hours a week on manual admin.`
+      ? `${copyFor(PERSONAL_COPY.hours, answers.hours)} Using ${hours.midpoint} as the working figure for that range, that is ${hours.midpoint * 4} hours across 4 weeks. This is your estimate, not a promised saving.`
+      : copyFor(BUSINESS_COPY.hours, answers.hours)
   const cost = path === 'business' ? costOfDoingNothing(answers) : null
   const scoreLabel = path === 'business' ? 'Automation Readiness' : 'Personal AI productivity'
   const overallMeaning = meaningFor(overall)
   const swot = path === 'business' ? businessSwot(answers, workflows) : personalSwot(answers, workflows)
+  const siteCheck = path === 'business' ? answers.siteCheck || (answers.websiteSkip ? { skipped: true, ok: false, checks: [], note: 'No website was provided, so this report uses your answers only.' } : null) : null
+  const slips = path === 'business' ? businessSlips(answers) : personalSlips(answers)
+  const keyFindings = keyFindingsFor(answers, slips, siteCheck)
+  const plan30 =
+    path === 'business'
+      ? [
+          `Week 1: map “${workflows[0].title}” and write the first reply.`,
+          `Week 2–3: run that workflow with a human check before anything is sent automatically.`,
+          `Week 4: add “${workflows[1].title}” only after the first one is holding.`,
+        ]
+      : [
+          `Days 1–3: set up “${workflows[0].title}”.`,
+          'Days 4–8: use it on real work and note what felt clumsy.',
+          `Days 9–14: add “${workflows[1].title}” only if the first setup is holding.`,
+        ]
 
   return {
     path,
@@ -929,7 +1086,10 @@ export function buildReport(answers) {
     overall,
     overallMeaning,
     areas: findings,
-    slips: path === 'business' ? businessSlips(answers) : personalSlips(answers),
+    slips,
+    keyFindings,
+    plan30,
+    siteCheck,
     workflows,
     cost,
     hoursLabel: hours.hoursLabel,
@@ -947,7 +1107,7 @@ export function buildReport(answers) {
     answers: formattedAnswers,
     goalLabel,
     company: String(answers.company || '').trim(),
-    toolsLabel: namedTools(answers, 'No tools named'),
+    toolsLabel: toolsSentence(toolList(answers)),
     quickWin: workflows.find((item) => item.tag === 'Quick win') || workflows[0],
     weakestArea: [...findings].sort((a, b) => a.score - b.score)[0],
     swot,
@@ -963,7 +1123,7 @@ export function buildReport(answers) {
     }),
     preview: {
       headline: path === 'business' ? `${overall} / 100 Automation Readiness` : `${overall} / 100 Personal AI productivity`,
-      slip: (path === 'business' ? businessSlips(answers) : personalSlips(answers))[0],
+      slip: keyFindings[0],
       firstWorkflow: workflows[0],
     },
   }
@@ -988,8 +1148,10 @@ export function summarizeReport(report) {
     `Threats: ${report.swot.threats.join(' ')}`,
     report.swot.note,
     '',
-    'Where time or leads may be slipping, from your answers:',
-    ...report.slips.map((item) => `- ${item}`),
+    'Key findings:',
+    ...((report.keyFindings || report.slips).map((item) => `- ${item}`)),
+    report.siteCheck?.summary ? report.siteCheck.summary : '',
+    report.siteCheck?.url ? `Website: ${report.siteCheck.finalUrl || report.siteCheck.url}` : '',
     '',
     report.path === 'business' ? 'Recommended workflows:' : 'Recommended setups:',
     ...report.workflows.map((item) => {

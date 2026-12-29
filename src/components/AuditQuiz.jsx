@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { CONTACT_EMAIL } from '../config'
 import {
   buildReport,
@@ -25,7 +25,9 @@ function leadPayload(report, gate, answers, extra = {}) {
     name: gate.name.trim(),
     email: gate.email.trim(),
     company: gate.company.trim(),
-    answers: { ...answers, company: gate.company.trim() },
+    website: answers.websiteSkip ? '' : String(answers.website || '').trim(),
+    siteCheckSummary: report.siteCheck?.summary || '',
+    answers: { ...answers, company: gate.company.trim(), siteCheck: report.siteCheck || answers.siteCheck },
     message: `${report.title}. ${report.scoreLabel}: ${report.overall}/100.`,
     quizAnswers,
     topOpportunities,
@@ -57,11 +59,47 @@ export default function AuditQuiz() {
   const [emailStatus, setEmailStatus] = useState('idle')
   const [downloadStatus, setDownloadStatus] = useState('idle')
   const [pdfFile, setPdfFile] = useState({ base64: '', name: '' })
+  const [siteCheckStatus, setSiteCheckStatus] = useState('idle')
+  const siteCheckUrl = useRef('')
 
   const questions = questionsFor(answers)
   const question = questions[step]
   const report = useMemo(() => (isAuditComplete(answers) ? buildReport(answers) : null), [answers])
   const progress = Math.round(((step + 1) / questions.length) * 100)
+
+  function startSiteCheck(website) {
+    const url = String(website || '').trim()
+    if (!url || siteCheckUrl.current === url) return
+    siteCheckUrl.current = url
+    setSiteCheckStatus('checking')
+    fetch('/api/site-check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ website: url }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        setAnswers((current) => ({
+          ...current,
+          siteCheck: data.siteCheck || {
+            ok: false,
+            note: 'We could not check the homepage. The rest of this report uses your answers only.',
+          },
+        }))
+        setSiteCheckStatus(data.siteCheck?.ok ? 'done' : 'failed')
+      })
+      .catch(() => {
+        setAnswers((current) => ({
+          ...current,
+          siteCheck: {
+            ok: false,
+            skipped: false,
+            note: 'We could not check the homepage. The rest of this report uses your answers only.',
+          },
+        }))
+        setSiteCheckStatus('failed')
+      })
+  }
 
   function update(field, value) {
     setAnswers((current) => {
@@ -87,6 +125,7 @@ export default function AuditQuiz() {
 
   function goNext() {
     if (!isQuestionAnswered(question, answers)) return
+    if (question.id === 'website' && !answers.websiteSkip) startSiteCheck(answers.website)
     if (step < questions.length - 1) setStep((value) => value + 1)
     else setStep(questions.length)
   }
@@ -147,7 +186,7 @@ export default function AuditQuiz() {
           name: gate.name.trim(),
           email: gate.email.trim(),
           company: gate.company.trim(),
-          answers: { ...answers, company: gate.company.trim() },
+          answers: { ...answers, company: gate.company.trim(), siteCheck: report.siteCheck || answers.siteCheck },
         }),
       })
       if (!response.ok) throw new Error('PDF download failed')
@@ -176,7 +215,50 @@ export default function AuditQuiz() {
         </h2>
         <p className="mt-2 text-[var(--color-muted)]">{question.help}</p>
 
-        {question.type !== 'capacity' && (
+        {question.type === 'website' && (
+          <div className="mt-6 grid gap-3">
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-semibold">Business website</span>
+              <input
+                className="field"
+                name="website"
+                inputMode="url"
+                autoComplete="url"
+                placeholder="yourbusiness.com"
+                value={answers.website}
+                disabled={answers.websiteSkip}
+                onChange={(e) => {
+                  setAnswers((current) => ({
+                    ...current,
+                    websiteSkip: false,
+                    website: e.target.value,
+                    siteCheck: null,
+                  }))
+                  siteCheckUrl.current = ''
+                }}
+              />
+            </label>
+            <button
+              type="button"
+              className="choice min-h-12"
+              aria-pressed={answers.websiteSkip}
+              onClick={() => {
+                setAnswers((current) => ({
+                  ...current,
+                  websiteSkip: !current.websiteSkip,
+                  website: current.websiteSkip ? current.website : '',
+                  siteCheck: current.websiteSkip ? current.siteCheck : { skipped: true, ok: false },
+                }))
+                siteCheckUrl.current = ''
+                setSiteCheckStatus('idle')
+              }}
+            >
+              <span className="font-semibold">I don’t have a website</span>
+            </button>
+          </div>
+        )}
+
+        {question.type !== 'capacity' && question.type !== 'website' && (
           <div className="mt-6 grid gap-3" role={question.type === 'multi' ? 'group' : 'radiogroup'} aria-labelledby="audit-question">
             {question.options.map((option) => {
               const selected =
@@ -309,6 +391,9 @@ export default function AuditQuiz() {
               <p className="text-sm font-semibold text-[var(--color-accent)]">From your answers</p>
               <p className="mt-2">{preview.slip}</p>
             </article>
+          )}
+          {answers.path === 'business' && !answers.websiteSkip && answers.website && siteCheckStatus === 'checking' && (
+            <p className="mt-4 text-sm text-[var(--color-muted)]">Checking your homepage in the background…</p>
           )}
           <article className="mt-4 rounded-2xl border border-[var(--color-line)] bg-white p-5">
             <p className="text-sm font-semibold text-[var(--color-accent)]">First recommended move</p>

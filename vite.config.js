@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { processLeadRequest, processReportRequest } from './api/_handler.js'
+import { processLeadRequest, processReportRequest, processSiteCheckRequest } from './api/_handler.js'
 
 function readJson(req) {
   return new Promise((resolve) => {
@@ -26,6 +26,18 @@ function leadApiPlugin() {
     const url = req.url?.split('?')[0]
     if (url === '/api/lead') {
       const result = await processLeadRequest({
+        method: req.method,
+        headers: req.headers,
+        body: req.method === 'POST' ? await readJson(req) : {},
+      })
+      res.statusCode = result.status
+      res.setHeader('Content-Type', 'application/json')
+      res.end(JSON.stringify(result.body))
+      return
+    }
+
+    if (url === '/api/site-check') {
+      const result = await processSiteCheckRequest({
         method: req.method,
         headers: req.headers,
         body: req.method === 'POST' ? await readJson(req) : {},
