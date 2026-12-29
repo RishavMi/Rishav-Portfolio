@@ -118,6 +118,10 @@ export default function AuditReport({ report, lead, emailStatus, downloadStatus,
 
       <section className="card p-5 sm:p-7">
         <h2 className="font-serif text-2xl tracking-tight">Findings by area</h2>
+        <div className="mt-4 rounded-2xl bg-[var(--color-paper)] p-4">
+          <p className="text-sm font-semibold">Your current tools</p>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">{report.toolsLabel}</p>
+        </div>
         <div className="mt-5 grid gap-4">
           {report.areas.map((area) => (
             <article key={area.id} className="rounded-2xl border border-[var(--color-line)] bg-white p-4">

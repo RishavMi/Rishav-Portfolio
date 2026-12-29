@@ -744,33 +744,39 @@ function pushUnique(list, item) {
 }
 
 function businessFindings(answers, areas) {
-  const tools = namedTools(answers, 'the tools you named')
   const byId = {
-    leads: `You said new leads usually arrive as “${labelFor(BUSINESS_QUESTIONS, 'leads', answers.leads)}”, and a first reply usually goes out “${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}”.`,
-    sales: `You said bookings or sales are handled as “${labelFor(BUSINESS_QUESTIONS, 'sales', answers.sales).toLowerCase()}”.`,
-    ops: `You said invoicing and payment follow-up are done as “${labelFor(BUSINESS_QUESTIONS, 'invoicing', answers.invoicing).toLowerCase()}”, and the team spends ${hoursMeta('business', answers).hoursLabel} hours a week on manual admin.`,
-    customers: `You said customer questions are handled as “${labelFor(BUSINESS_QUESTIONS, 'support', answers.support).toLowerCase()}”.`,
-    reporting: `You said reporting is done as “${labelFor(BUSINESS_QUESTIONS, 'reporting', answers.reporting).toLowerCase()}”.`,
+    leads: `New enquiries arrive as “${labelFor(BUSINESS_QUESTIONS, 'leads', answers.leads)}”, and the first reply usually goes out “${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}”.`,
+    sales: `After the first reply, bookings or sales move by “${labelFor(BUSINESS_QUESTIONS, 'sales', answers.sales).toLowerCase()}”.`,
+    ops: `Invoices and payment follow-up are handled as “${labelFor(BUSINESS_QUESTIONS, 'invoicing', answers.invoicing).toLowerCase()}”. Manual admin takes ${hoursMeta('business', answers).hoursLabel} hours a week.`,
+    customers: `Repeat customer questions are handled as “${labelFor(BUSINESS_QUESTIONS, 'support', answers.support).toLowerCase()}”.`,
+    reporting: `Status and numbers are produced as “${labelFor(BUSINESS_QUESTIONS, 'reporting', answers.reporting).toLowerCase()}”.`,
   }
   return areas.map((area) => ({
     ...area,
-    finding: `${byId[area.id]} Tools named for the week: ${tools}. ${area.meaning}`,
+    finding: byId[area.id],
   }))
 }
 
 function personalFindings(answers, areas) {
-  const day = labelFor(PERSONAL_QUESTIONS, 'day', answers.day)
-  const tools = namedTools(answers, 'the tools you named')
+  const day = Array.isArray(answers.day) ? answers.day : []
   const byId = {
-    inbox: `You said a normal day includes: ${day || 'the work you selected'}.`,
-    meetings: `Meetings were ${Array.isArray(answers.day) && answers.day.includes('meetings') ? 'named as part of the day' : 'not named as a main part of the day'}.`,
-    thinking: `Research, writing, or content were ${Array.isArray(answers.day) && (answers.day.includes('research') || answers.day.includes('writing') || answers.day.includes('content')) ? 'named as part of the day' : 'not named as a main part of the day'}.`,
-    admin: `Admin was ${Array.isArray(answers.day) && answers.day.includes('admin') ? 'named as part of the day' : 'not named as a main part of the day'}. You said repetitive work takes ${hoursMeta('personal', answers).hoursLabel} hours a week.`,
-    adoption: `You said AI use so far is “${labelFor(PERSONAL_QUESTIONS, 'aiTried', answers.aiTried).toLowerCase()}”, and setup comfort is “${labelFor(PERSONAL_QUESTIONS, 'comfort', answers.comfort).toLowerCase()}”.`,
+    inbox: day.includes('email')
+      ? 'Email is a regular part of the day, so triage and reply drafts are a direct fit.'
+      : 'Email was not named as a main part of the day.',
+    meetings: day.includes('meetings')
+      ? 'Meetings take regular time, including the notes and follow-up that come after.'
+      : 'Meetings were not named as a main part of the day.',
+    thinking: day.includes('research') || day.includes('writing') || day.includes('content')
+      ? 'Research, writing, or content is a regular part of the day.'
+      : 'Research, writing, and content were not named as a main part of the day.',
+    admin: day.includes('admin')
+      ? `Admin is a regular part of the day. Repetitive work takes ${hoursMeta('personal', answers).hoursLabel} hours a week.`
+      : `Admin was not named as a main part of the day. Repetitive work takes ${hoursMeta('personal', answers).hoursLabel} hours a week.`,
+    adoption: `AI use so far is “${labelFor(PERSONAL_QUESTIONS, 'aiTried', answers.aiTried).toLowerCase()}”. Setup comfort is “${labelFor(PERSONAL_QUESTIONS, 'comfort', answers.comfort).toLowerCase()}”.`,
   }
   return areas.map((area) => ({
     ...area,
-    finding: `${byId[area.id]} Tools named: ${tools}. ${area.meaning}`,
+    finding: byId[area.id],
   }))
 }
 
@@ -781,43 +787,43 @@ function businessSwot(answers, workflows) {
   const threats = []
   const tools = toolList(answers)
 
-  if (answers.leads === 'crm' || tools.includes('crm')) pushUnique(strengths, 'You already use a CRM or said new leads land in a pipeline tool.')
-  if (['minutes', 'hour'].includes(answers.replySpeed)) pushUnique(strengths, `You said a new enquiry usually gets a reply “${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}”.`)
-  if (answers.sales === 'tool') pushUnique(strengths, 'You said a booking or CRM tool already keeps the next sales step visible.')
-  if (answers.invoicing === 'auto') pushUnique(strengths, 'You said an accounting tool already sends invoices and reminders.')
-  if (answers.support === 'library') pushUnique(strengths, 'You said customer questions already have a help page, macros, or a shared answer library.')
-  if (answers.reporting === 'dashboard') pushUnique(strengths, 'You said a dashboard or tool already shows the main numbers.')
-  if (tools.includes('accounting')) pushUnique(strengths, 'You said accounting or invoicing software is already part of the week.')
-  if (answers.hours === 'lt5') pushUnique(strengths, 'You said manual admin is under 5 hours a week.')
-  if (strengths.length === 0) pushUnique(strengths, 'You already named the tools and handoffs in use, which is enough to start from the current workflow rather than a blank slate.')
+  if (answers.leads === 'crm' || tools.includes('crm')) pushUnique(strengths, 'A CRM or pipeline tool is already in use.')
+  if (['minutes', 'hour'].includes(answers.replySpeed)) pushUnique(strengths, `New enquiries usually get a reply ${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}.`)
+  if (answers.sales === 'tool') pushUnique(strengths, 'A booking or CRM tool already tracks the next sales step.')
+  if (answers.invoicing === 'auto') pushUnique(strengths, 'Invoices and reminders already go out from an accounting tool.')
+  if (answers.support === 'library') pushUnique(strengths, 'Customer answers already live in a shared library or macros.')
+  if (answers.reporting === 'dashboard') pushUnique(strengths, 'A dashboard already shows the main numbers.')
+  if (tools.includes('accounting')) pushUnique(strengths, 'Accounting software is already part of the week.')
+  if (answers.hours === 'lt5') pushUnique(strengths, 'Manual admin is under 5 hours a week.')
+  if (strengths.length === 0) pushUnique(strengths, 'You named the current tools and handoffs, so the work can start there.')
 
-  if (['email', 'whatsapp', 'mixed', 'form'].includes(answers.leads)) pushUnique(weaknesses, `Lead capture is “${labelFor(BUSINESS_QUESTIONS, 'leads', answers.leads).toLowerCase()}”, so enquiries can sit outside one list.`)
-  if (['same_day', 'next_day', 'slower'].includes(answers.replySpeed)) pushUnique(weaknesses, `First replies usually go out “${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}”.`)
-  if (['chat', 'calendar', 'sheet', 'unclear'].includes(answers.sales)) pushUnique(weaknesses, `Sales or bookings currently move by “${labelFor(BUSINESS_QUESTIONS, 'sales', answers.sales).toLowerCase()}”.`)
-  if (['tool_chase', 'sheet', 'memory'].includes(answers.invoicing)) pushUnique(weaknesses, `Payment follow-up is “${labelFor(BUSINESS_QUESTIONS, 'invoicing', answers.invoicing).toLowerCase()}”.`)
-  if (['repeat', 'adhoc', 'templates'].includes(answers.support)) pushUnique(weaknesses, `Customer questions are handled as “${labelFor(BUSINESS_QUESTIONS, 'support', answers.support).toLowerCase()}”.`)
-  if (['sheet', 'scramble', 'rare'].includes(answers.reporting)) pushUnique(weaknesses, `Reporting is “${labelFor(BUSINESS_QUESTIONS, 'reporting', answers.reporting).toLowerCase()}”.`)
-  if (['5to10', '10to20', 'gt20'].includes(answers.hours)) pushUnique(weaknesses, `You said the team spends ${hoursMeta('business', answers).hoursLabel} hours a week on manual admin.`)
+  if (['email', 'whatsapp', 'mixed', 'form'].includes(answers.leads)) pushUnique(weaknesses, `Leads arrive by ${labelFor(BUSINESS_QUESTIONS, 'leads', answers.leads).toLowerCase()}.`)
+  if (['same_day', 'next_day', 'slower'].includes(answers.replySpeed)) pushUnique(weaknesses, `First replies usually go out ${labelFor(BUSINESS_QUESTIONS, 'replySpeed', answers.replySpeed).toLowerCase()}.`)
+  if (['chat', 'calendar', 'sheet', 'unclear'].includes(answers.sales)) pushUnique(weaknesses, `Bookings move by ${labelFor(BUSINESS_QUESTIONS, 'sales', answers.sales).toLowerCase()}.`)
+  if (['tool_chase', 'sheet', 'memory'].includes(answers.invoicing)) pushUnique(weaknesses, `Payment follow-up is ${labelFor(BUSINESS_QUESTIONS, 'invoicing', answers.invoicing).toLowerCase()}.`)
+  if (['repeat', 'adhoc', 'templates'].includes(answers.support)) pushUnique(weaknesses, `Support is ${labelFor(BUSINESS_QUESTIONS, 'support', answers.support).toLowerCase()}.`)
+  if (['sheet', 'scramble', 'rare'].includes(answers.reporting)) pushUnique(weaknesses, `Reporting is ${labelFor(BUSINESS_QUESTIONS, 'reporting', answers.reporting).toLowerCase()}.`)
+  if (['5to10', '10to20', 'gt20'].includes(answers.hours)) pushUnique(weaknesses, `Manual admin takes ${hoursMeta('business', answers).hoursLabel} hours a week.`)
 
   for (const item of workflows) {
-    pushUnique(opportunities, `${item.title}: ${item.trigger} ${item.result}`)
+    pushUnique(opportunities, item.title)
   }
-  if (tools.length) pushUnique(opportunities, `The first automations can sit on the tools you already named: ${namedTools(answers, '')}.`)
+  if (tools.length) pushUnique(opportunities, 'Build the first workflows on tools you already use.')
 
-  if (['next_day', 'slower'].includes(answers.replySpeed)) pushUnique(threats, 'A next-day or slower first reply leaves a new enquiry waiting while the person looks elsewhere.')
+  if (['next_day', 'slower'].includes(answers.replySpeed)) pushUnique(threats, 'A slow first reply leaves a new enquiry waiting.')
   if (answers.teamSize === 'solo' || answers.sales === 'unclear' || answers.support === 'repeat') {
-    pushUnique(threats, 'When the same person holds the reply, the booking, or the repeat question, work stops when that person is busy.')
+    pushUnique(threats, 'If one person holds the reply or the answer, work stops when they are busy.')
   }
   if (['sheet', 'memory'].includes(answers.invoicing) || answers.leads === 'mixed') {
-    pushUnique(threats, 'Copying details by hand or from memory raises the chance of a missed invoice, a wrong name, or a lost enquiry.')
+    pushUnique(threats, 'Hand-copied details raise the chance of a miss or a wrong name.')
   }
   if (['10to20', 'gt20'].includes(answers.hours) || answers.goal === 'grow') {
-    pushUnique(threats, `You named the goal “${labelFor(BUSINESS_QUESTIONS, 'goal', answers.goal)}” while manual admin is ${hoursMeta('business', answers).hoursLabel} hours a week. Growth then adds more of the same chasing.`)
+    pushUnique(threats, `More volume would add to ${hoursMeta('business', answers).hoursLabel} hours a week of admin.`)
   }
   if (answers.reporting === 'rare' || answers.reporting === 'scramble') {
-    pushUnique(threats, 'If reporting only happens when someone asks, problems in leads, cash, or delivery stay hidden longer.')
+    pushUnique(threats, 'If numbers appear only when asked, problems stay hidden longer.')
   }
-  if (threats.length === 0) pushUnique(threats, 'Even a comparatively handled process can slip when volume rises and the current handoffs stay manual.')
+  if (threats.length === 0) pushUnique(threats, 'Manual handoffs can slip when the week gets busy.')
 
   return {
     note: 'Based on your answers. These points restate what you selected. They are not industry benchmarks.',
@@ -837,32 +843,32 @@ function personalSwot(answers, workflows) {
   const threats = []
 
   if (tools.includes('email') || tools.includes('docs') || tools.includes('calendar') || tools.includes('tasks')) {
-    pushUnique(strengths, `You already work in ${namedTools(answers, 'named tools')}, so a setup can start there.`)
+    pushUnique(strengths, 'Your daily tools are already named, so a setup can start there.')
   }
-  if (answers.aiTried === 'weekly' || answers.aiTried === 'daily') pushUnique(strengths, `You said AI use is already “${labelFor(PERSONAL_QUESTIONS, 'aiTried', answers.aiTried).toLowerCase()}”.`)
-  if (answers.comfort === 'high' || answers.comfort === 'medium') pushUnique(strengths, `You said setup comfort is “${labelFor(PERSONAL_QUESTIONS, 'comfort', answers.comfort).toLowerCase()}”.`)
-  if (answers.hours === 'lt2') pushUnique(strengths, 'You said repetitive work takes less than 2 hours a week.')
-  if (strengths.length === 0) pushUnique(strengths, 'You named the work that fills the day, which is enough to choose one setup first.')
+  if (answers.aiTried === 'weekly' || answers.aiTried === 'daily') pushUnique(strengths, `AI use is already ${labelFor(PERSONAL_QUESTIONS, 'aiTried', answers.aiTried).toLowerCase()}.`)
+  if (answers.comfort === 'high' || answers.comfort === 'medium') pushUnique(strengths, 'You can follow a written setup.')
+  if (answers.hours === 'lt2') pushUnique(strengths, 'Repetitive work is under 2 hours a week.')
+  if (strengths.length === 0) pushUnique(strengths, 'You named the work that fills the day.')
 
-  if (day.includes('email')) pushUnique(weaknesses, 'You said email fills a regular part of the day.')
-  if (day.includes('meetings')) pushUnique(weaknesses, 'You said meetings fill a regular part of the day.')
-  if (day.includes('admin')) pushUnique(weaknesses, 'You said admin fills a regular part of the day.')
-  if (['5to10', 'gt10'].includes(answers.hours)) pushUnique(weaknesses, `You said repetitive work takes ${hoursMeta('personal', answers).hoursLabel} hours a week.`)
-  if (answers.aiTried === 'none' || answers.aiTried === 'chat') pushUnique(weaknesses, `You said AI use so far is “${labelFor(PERSONAL_QUESTIONS, 'aiTried', answers.aiTried).toLowerCase()}”.`)
-  if (answers.comfort === 'low') pushUnique(weaknesses, 'You said you want a simple, done-with-me start.')
+  if (day.includes('email')) pushUnique(weaknesses, 'Email fills a regular part of the day.')
+  if (day.includes('meetings')) pushUnique(weaknesses, 'Meetings fill a regular part of the day.')
+  if (day.includes('admin')) pushUnique(weaknesses, 'Admin fills a regular part of the day.')
+  if (['5to10', 'gt10'].includes(answers.hours)) pushUnique(weaknesses, `Repetitive work takes ${hoursMeta('personal', answers).hoursLabel} hours a week.`)
+  if (answers.aiTried === 'none' || answers.aiTried === 'chat') pushUnique(weaknesses, `AI use so far is ${labelFor(PERSONAL_QUESTIONS, 'aiTried', answers.aiTried).toLowerCase()}.`)
+  if (answers.comfort === 'low') pushUnique(weaknesses, 'You want a simple, done-with-me start.')
 
-  for (const item of workflows) pushUnique(opportunities, `${item.title}: ${item.result}`)
-  pushUnique(opportunities, 'A short written routine can keep the first setup in daily use.')
+  for (const item of workflows) pushUnique(opportunities, item.title)
+  pushUnique(opportunities, 'A short written routine can keep the first setup in use.')
 
-  if (['5to10', 'gt10'].includes(answers.hours)) pushUnique(threats, 'If the same repetitive hours stay in place, focus work keeps getting interrupted by the tasks you named.')
+  if (['5to10', 'gt10'].includes(answers.hours)) pushUnique(threats, 'The same repetitive hours will keep interrupting focused work.')
   if (day.includes('email') && (answers.aiTried === 'none' || answers.aiTried === 'chat')) {
-    pushUnique(threats, 'An unsorted inbox plus occasional AI use makes it easy to return to rewriting the same replies.')
+    pushUnique(threats, 'An unsorted inbox makes it easy to rewrite the same replies.')
   }
-  if (day.includes('meetings')) pushUnique(threats, 'Without notes turning into tasks, meeting decisions depend on memory after the call.')
+  if (day.includes('meetings')) pushUnique(threats, 'Without notes becoming tasks, decisions stay in memory.')
   if (answers.comfort === 'low' && answers.goal === 'system') {
-    pushUnique(threats, 'Wanting a daily AI routine while also wanting a done-with-me start means an unused tool setup is a real risk.')
+    pushUnique(threats, 'A setup you do not want to configure yourself may go unused.')
   }
-  if (threats.length === 0) pushUnique(threats, 'A setup that is not written down tends to fade when the week gets busy.')
+  if (threats.length === 0) pushUnique(threats, 'An unwritten routine tends to fade in a busy week.')
 
   return {
     note: 'Based on your answers. These points restate what you selected. They are not productivity benchmarks.',
@@ -941,6 +947,9 @@ export function buildReport(answers) {
     answers: formattedAnswers,
     goalLabel,
     company: String(answers.company || '').trim(),
+    toolsLabel: namedTools(answers, 'No tools named'),
+    quickWin: workflows.find((item) => item.tag === 'Quick win') || workflows[0],
+    weakestArea: [...findings].sort((a, b) => a.score - b.score)[0],
     swot,
     executiveSummary: executiveSummary({
       scoreLabel,

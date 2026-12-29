@@ -48,6 +48,8 @@ async function run() {
   assert(summarizeReport(business).includes('Cost of doing nothing'), 'summary should include cost when provided')
   assert(business.swot.strengths.length > 0 && business.swot.threats.length > 0, 'business SWOT should be populated from answers')
   assert(business.executiveSummary.length >= 3, 'business report needs an executive summary')
+  assert(business.areas.every((area) => !/tools named/i.test(area.finding)), 'findings should not repeat the tools list')
+  assert(business.toolsLabel.includes('WhatsApp'), 'tools should be listed once on the report')
   const businessPdf = await buildReportPdf({ report: business, lead: { name: 'Alex Rivera', company: 'Northwind Studio' } })
   assert(businessPdf.subarray(0, 4).toString() === '%PDF', 'business PDF should be generated')
   assert(businessPdf.length > 2000, 'business PDF should contain report pages')
