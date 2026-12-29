@@ -1,5 +1,6 @@
 import { LINKEDIN_URL } from '../config'
 import { outcomes } from '../data'
+import AuditLink from './AuditLink'
 import BookingLink from './BookingLink'
 import { ArrowIcon, LinkedInIcon } from './Icons'
 
@@ -15,13 +16,11 @@ export default function Hero() {
           I help founders, solopreneurs, and SMB owners adopt useful AI, automate workflows, and put digital systems in place—so they save hours every week and grow without enterprise complexity or cost.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <BookingLink className="btn btn-primary">
-            Book a 30-Min Discovery Call
+          <AuditLink className="btn btn-primary">
+            Get your free AI automation audit
             <ArrowIcon />
-          </BookingLink>
-          <a href="#services" className="btn btn-secondary">
-            See AI services
-          </a>
+          </AuditLink>
+          <BookingLink className="btn btn-secondary">Book a call</BookingLink>
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--color-muted)]">
           <span>Remote collaboration across time zones</span>

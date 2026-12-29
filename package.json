@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:lead": "node scripts/test-lead-api.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",

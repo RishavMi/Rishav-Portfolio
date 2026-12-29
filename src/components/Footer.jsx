@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL, LINKEDIN_URL } from '../config'
+import AuditLink from './AuditLink'
 import BookingLink from './BookingLink'
 import { LinkedInIcon } from './Icons'
 
@@ -12,7 +13,8 @@ export default function Footer() {
             Practical AI adoption, workflow automation, and digital systems for individuals, founders, and small businesses worldwide.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <BookingLink className="btn btn-light">Book a 30-Min Discovery Call</BookingLink>
+            <AuditLink className="btn btn-light">Get your free AI automation audit</AuditLink>
+            <BookingLink className="btn border-white/20 text-white hover:border-white">Book a call</BookingLink>
             <a
               href={LINKEDIN_URL}
               target="_blank"
@@ -25,7 +27,10 @@ export default function Footer() {
           </div>
         </div>
         <div className="text-sm text-white/70 md:text-right">
-          <a className="text-white no-underline" href="#faq">
+          <a className="text-white no-underline" href="/audit">
+            Free AI automation audit
+          </a>
+          <a className="mt-3 block text-white no-underline" href="/#faq">
             FAQ
           </a>
           <a className="mt-3 block text-white no-underline" href={`mailto:${CONTACT_EMAIL}`}>

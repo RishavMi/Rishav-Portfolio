@@ -200,7 +200,7 @@ export const faqs = [
   {
     question: 'How do I get started?',
     answer:
-      'Book a 30-minute discovery call, or send a project inquiry with a short note about the bottleneck. I follow up by email. Career history and credentials are on LinkedIn.',
+      'Start with the free AI automation audit, book a 30-minute discovery call, or send a short enquiry about the task that takes most of your time. I follow up by email. Career history and credentials are on LinkedIn.',
   },
 ]
 
