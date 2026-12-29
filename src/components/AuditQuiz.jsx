@@ -11,9 +11,11 @@ import {
   questionsFor,
   summarizeReport,
 } from '../lib/audit'
+import { trackReportDownload } from '../lib/analytics'
 import { newLeadSession, submitLead } from '../lib/leads'
 import AuditReport from './AuditReport'
 import BookingLink from './BookingLink'
+import PrivacyNote from './PrivacyNote'
 
 function isEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
@@ -252,6 +254,7 @@ export default function AuditQuiz() {
         const bytes = new Uint8Array(binary.length)
         for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i)
         downloadBlob(new Blob([bytes], { type: 'application/pdf' }), pdfFile.name || 'audit-report.pdf')
+        trackReportDownload(answers)
         setDownloadStatus('done')
         return
       }
@@ -268,6 +271,7 @@ export default function AuditQuiz() {
       if (!response.ok) throw new Error('PDF download failed')
       const blob = await response.blob()
       downloadBlob(blob, 'audit-report.pdf')
+      trackReportDownload(answers)
       setDownloadStatus('done')
     } catch {
       setDownloadStatus('error')
@@ -488,6 +492,7 @@ export default function AuditQuiz() {
 
         <form className="card p-5 sm:p-7" onSubmit={unlockReport} noValidate>
           <h2 className="font-serif text-2xl tracking-tight">Get the full report</h2>
+          <PrivacyNote>These details are used to unlock the report on this page and email it to you.</PrivacyNote>
           <label className="mt-5 block">
             <span className="mb-1.5 block text-sm font-semibold">Name</span>
             <input className="field" name="name" autoComplete="name" value={gate.name} onChange={(e) => setGate((current) => ({ ...current, name: e.target.value }))} />

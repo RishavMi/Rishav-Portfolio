@@ -1,6 +1,6 @@
 import emailjs from '@emailjs/browser'
 import { EMAILJS } from '../config'
-import { trackLeadEvent } from './analytics'
+import { trackLeadConversion } from './analytics'
 import { getAttribution } from './utm'
 
 function createLeadId() {
@@ -89,10 +89,7 @@ export async function submitLead(fields, session) {
         // The API already accepted the lead. Browser EmailJS is only a backup notice.
       }
     }
-    trackLeadEvent(fields.source === 'audit' ? 'generate_lead_audit' : 'generate_lead_contact', {
-      lead_source: fields.source,
-      lead_stage: fields.stage || 'initial',
-    })
+    trackLeadConversion(fields)
     return {
       ok: true,
       via: result.emailNotified ? 'api' : 'api+emailjs',
@@ -110,7 +107,6 @@ export async function submitLead(fields, session) {
           title: fields.deepAudit ? `HOT LEAD: deep audit completed — ${fields.name}` : `Follow-up details from ${fields.name}`,
           message: fields.fallbackMessage || fields.message || '',
         })
-        trackLeadEvent('generate_lead_contact', { lead_source: 'contact', lead_stage: 'followup' })
         return { ok: true, via: 'emailjs' }
       } catch {
         return { ok: false }
@@ -128,10 +124,6 @@ export async function submitLead(fields, session) {
             ? `AI automation audit from ${fields.name}`
             : `New website inquiry from ${fields.name}`,
         message: fields.fallbackMessage || fields.message || '',
-      })
-      trackLeadEvent(fields.source === 'audit' ? 'generate_lead_audit' : 'generate_lead_contact', {
-        lead_source: fields.source,
-        lead_stage: fields.stage || 'initial',
       })
       return { ok: true, via: 'emailjs' }
     } catch {

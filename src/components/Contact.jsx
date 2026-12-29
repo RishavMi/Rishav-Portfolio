@@ -9,6 +9,7 @@ import { newLeadSession, submitLead } from '../lib/leads'
 import AuditLink from './AuditLink'
 import BookingLink from './BookingLink'
 import { LinkedInIcon } from './Icons'
+import PrivacyNote from './PrivacyNote'
 
 const initialStep1 = {
   name: '',
@@ -185,6 +186,7 @@ export default function Contact() {
             <p className="mt-2 text-sm text-[var(--color-muted)]">
               Name, email, and the task that eats most of your time. You can add optional details after this step.
             </p>
+            <PrivacyNote>These details are used to reply to your enquiry.</PrivacyNote>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className="block">

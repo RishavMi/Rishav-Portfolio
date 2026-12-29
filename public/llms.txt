@@ -31,6 +31,7 @@ Rishav works remotely with clients across time zones. Career history, roles, and
 ## Contact
 
 - [Website](https://rishavmishra.com/): Consulting site for services, case studies, FAQ, the free audit, and booking.
+- [Privacy](https://rishavmishra.com/privacy): What the site collects from enquiry and audit forms, and how optional analytics cookies work.
 - [Free AI automation audit](https://rishavmishra.com/audit): Branched quiz for personal work or a business team. The report uses only the visitor’s answers and covers scores, likely slippage, recommended workflows, and a practical next step.
 - [AI automation for law firms and accounting firms](https://rishavmishra.com/audit/law-accounting): See where a law or accounting firm loses time on intake, engagement letters, and chasing client documents. Take a free automation audit.
 - [AI automation for real estate agents and brokerages](https://rishavmishra.com/audit/real-estate): Find out where buyer and seller leads, viewing follow-ups, and listing updates are handled by hand. Free automation audit for real estate teams.

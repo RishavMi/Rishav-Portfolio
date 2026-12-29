@@ -21,7 +21,9 @@ npm run build
 npm run preview
 ```
 
-`npm run build` creates the Vite production bundle, then pre-renders `/`, `/audit`, and the industry audit pages under `/audit/<slug>` into static HTML so crawlers can read each page without executing JavaScript.
+`npm run build` creates the Vite production bundle, then pre-renders `/`, `/audit`, `/privacy`, and the industry audit pages under `/audit/<slug>` into static HTML so crawlers can read each page without executing JavaScript.
+
+Google Analytics 4 (`G-52GPE3353Y`) loads only on `rishavmishra.com` and `www.rishavmishra.com`, and only after the visitor accepts analytics cookies. Preview deployments and localhost do not load the tag.
 
 ## Configuration
 
