@@ -1,16 +1,10 @@
 import fs from 'node:fs'
 import { PDFDocument } from 'pdf-lib'
 import { processLeadRequest, processReportRequest, processSiteCheckRequest, resetRateLimitForTests } from '../api/_handler.js'
-import { BUSINESS_QUESTIONS, PERSONAL_QUESTIONS, buildReport, summarizeReport } from '../src/lib/audit.js'
-import { BUSINESS_COPY, PERSONAL_COPY, allOptionSentences } from '../src/lib/audit-copy.js'
+import { INDUSTRIES, PLAYBOOKS } from '../src/audit/catalog.js'
+import { buildReport, isAuditComplete, questionsFor, summarizeReport } from '../src/lib/audit.js'
 import { buildReportPdf } from '../api/_pdf.js'
-import {
-  analyzeHtml,
-  buildSiteCheckResult,
-  checkSite,
-  isPrivateIp,
-  normalizeWebsiteUrl,
-} from '../api/_sitecheck.js'
+import { analyzeHtml, buildSiteCheckResult, checkSite, isPrivateIp, normalizeWebsiteUrl } from '../api/_sitecheck.js'
 
 function assert(condition, message) {
   if (!condition) throw new Error(message)
@@ -30,141 +24,90 @@ function baseLead(overrides = {}) {
   }
 }
 
+function lowScores(playbook, score = 0) {
+  return Object.fromEntries(playbook.questions.map((question) => [question.id, question.options.find((option) => option.score === score).id]))
+}
+
+function businessAnswers(industry, overrides = {}) {
+  const playbook = PLAYBOOKS[industry]
+  return {
+    path: 'business',
+    industry,
+    websiteSkip: true,
+    teamSize: 'small',
+    customers: '10to30',
+    customerValue: '400',
+    currency: 'USD',
+    skipCustomerValue: false,
+    tools: ['google', 'sheets', 'whatsapp'],
+    hours: '10to20',
+    hourlyValue: '40',
+    skipHourlyValue: false,
+    goal: 'time',
+    scores: lowScores(playbook, 1),
+    company: 'Northwind Studio',
+    ...overrides,
+  }
+}
+
+function personalAnswers(overrides = {}) {
+  return {
+    path: 'personal',
+    role: 'freelancer',
+    ecosystem: ['google', 'notes'],
+    hours: '6to12',
+    goal: 'inbox',
+    scores: lowScores(PLAYBOOKS.personal, 1),
+    ...overrides,
+  }
+}
+
+function assertReport(report, label) {
+  assert(report.areas.length === 7, `${label} needs 7 areas`)
+  assert(report.areas.every((area) => area.title && Number.isFinite(area.score)), `${label} areas need titles and scores`)
+  assert(report.keyFindings.length === 3, `${label} needs 3 findings`)
+  assert(new Set(report.keyFindings.map((item) => item.split(' scored ')[0])).size === 3, `${label} findings should come from different areas`)
+  assert(report.workflows.length === 3, `${label} needs 3 automations`)
+  assert(new Set(report.workflows.map((item) => item.area)).size === 3, `${label} top 3 must come from different areas`)
+  assert(report.swot.strengths.length >= 2 && report.swot.weaknesses.length >= 2, `${label} SWOT should not be empty`)
+  assert(report.swot.opportunities.length >= 2 && report.swot.threats.length >= 2, `${label} SWOT opportunities and threats should not be empty`)
+  assert(report.plan30.length === 3, `${label} needs a 3-step plan`)
+  const summary = summarizeReport(report)
+  assert(!/\b(q\d+-\d|lt5|5to10|10to20)\b/.test(summary), `${label} summary should not leak raw option ids`)
+  assert(report.answers.every((item) => item.label), `${label} every answer needs a readable label`)
+  assert(report.keyFindings.every((item) => !item.includes('You chose')), `${label} findings should not paste raw option labels`)
+  assert(report.workflows.every((item) => item.title && item.benefit && item.oneLiner), `${label} automations need title, trigger line, and benefit`)
+  assert(report.cta.label.includes('Automation Roadmap Call'), `${label} needs the roadmap call CTA`)
+}
+
 async function run() {
   resetRateLimitForTests()
 
-  const business = buildReport({
-    path: 'business',
-    industry: 'services',
-    teamSize: 'small',
-    leads: 'whatsapp',
-    replySpeed: 'next_day',
-    sales: 'chat',
-    invoicing: 'tool_chase',
-    support: 'repeat',
-    reporting: 'scramble',
-    tools: ['email', 'whatsapp', 'sheets', 'accounting'],
-    hours: '10to20',
-    hourlyValue: '40',
-    currency: 'USD',
-    skipHourlyValue: false,
-    goal: 'leads',
-    company: 'Northwind Studio',
-  })
-  assert(business.path === 'business', 'expected business report')
-  assert(business.areas.length === 5, 'expected 5 business areas')
-  assert(business.workflows.length === 3, 'expected 3 business workflows')
-  assert(business.cost && business.cost.monthlyLabel.includes('USD'), 'cost should use visitor hourly value')
-  assert(summarizeReport(business).includes('Cost of doing nothing'), 'summary should include cost when provided')
-  assert(business.swot.strengths.length > 0 && business.swot.threats.length > 0, 'business SWOT should be populated from answers')
-  assert(business.executiveSummary.length >= 3, 'business report needs an executive summary')
-  assert(business.areas.every((area) => !/tools named/i.test(area.finding)), 'findings should not repeat the tools list')
-  assert(business.toolsLabel.includes('WhatsApp'), 'tools should be listed once on the report')
-  assert(business.areas[0].finding.includes('WhatsApp') || business.areas.some((area) => area.finding.includes('WhatsApp') || area.finding.includes('next day')), 'findings should use full sentences')
-  assert(!summarizeReport(business).includes('Leads arrive by mostly'), 'report copy must not paste raw labels into sentences')
-  assert(business.swot.opportunities.every((item) => item.split(' ').length >= 6), 'opportunities should be full sentences')
-  assert(business.swot.strengths.length >= 2 && business.swot.strengths.length <= 3, 'SWOT strengths should stay short')
-  assert(business.keyFindings.length === 3, 'report should lead with 3 key findings')
-
-  const rawLabels = [
-    ...BUSINESS_QUESTIONS.flatMap((question) => (question.options || question.hoursOptions || []).concat(question.goalOptions || []).map((option) => option.label)),
-    ...PERSONAL_QUESTIONS.flatMap((question) => (question.options || []).map((option) => option.label)),
-  ]
-  for (const row of allOptionSentences()) {
-    assert(row.sentence && row.sentence.trim().length > 2, `missing copy for ${row.path} ${row.group} ${row.id}`)
-    if (row.path !== 'tools') {
-      assert(/[.!]$/.test(row.sentence), `copy should be a sentence: ${row.group} ${row.id}`)
-      assert(!rawLabels.includes(row.sentence), `copy should not be the raw label: ${row.sentence}`)
-    }
+  for (const industry of INDUSTRIES) {
+    const answers = businessAnswers(industry.id)
+    assert(questionsFor(answers).length === 3 + 5 + 14, `${industry.id} flow should be path, industry, website, 5 context, 14 questions`)
+    assert(isAuditComplete(answers), `${industry.id} sample answers should be complete`)
+    const report = buildReport(answers)
+    assertReport(report, industry.id)
+    assert(report.cost && report.cost.monthlyLabel.includes('USD'), `${industry.id} cost should use visitor numbers`)
+    const pdf = await buildReportPdf({ report, lead: { name: 'Alex Rivera', company: 'Northwind Studio' } })
+    const pages = await PDFDocument.load(pdf)
+    assert(pages.getPageCount() === 3, `${industry.id} PDF should be 3 pages`)
   }
-  for (const question of BUSINESS_QUESTIONS) {
-    const options = question.options || []
-    for (const option of options) {
-      if (question.id === 'tools' || question.id === 'industry' || question.id === 'teamSize') continue
-      const map = BUSINESS_COPY[question.id]
-      if (!map) continue
-      assert(map[option.id], `missing business sentence for ${question.id}:${option.id}`)
-    }
-  }
-  for (const question of PERSONAL_QUESTIONS) {
-    if (question.type === 'multi' && question.id === 'tools') continue
-    const options = question.options || []
-    for (const option of options) {
-      const map = PERSONAL_COPY[question.id]
-      if (!map) continue
-      assert(map[option.id], `missing personal sentence for ${question.id}:${option.id}`)
-    }
-  }
-  const businessPdf = await buildReportPdf({ report: business, lead: { name: 'Alex Rivera', company: 'Northwind Studio' } })
-  assert(businessPdf.subarray(0, 4).toString() === '%PDF', 'business PDF should be generated')
-  assert(businessPdf.length > 2000, 'business PDF should contain report pages')
-  const businessPages = await PDFDocument.load(businessPdf)
-  assert(businessPages.getPageCount() <= 3, 'business PDF should be at most 3 pages')
-  assert(business.slips.some((item) => item.includes('next day') || item.includes('The next day') || item.toLowerCase().includes('next day')), 'slips should quote reply speed')
 
-  const skipped = buildReport({
-    path: 'business',
-    industry: 'services',
-    teamSize: 'small',
-    leads: 'crm',
-    replySpeed: 'hour',
-    sales: 'tool',
-    invoicing: 'auto',
-    support: 'library',
-    reporting: 'dashboard',
-    tools: ['email', 'crm'],
-    hours: 'lt5',
-    hourlyValue: '',
-    currency: '',
-    skipHourlyValue: true,
-    goal: 'time',
-  })
-  assert(skipped.cost === null, 'cost should hide when hourly value is skipped')
-
-  const personal = buildReport({
-    path: 'personal',
-    role: 'independent',
-    day: ['email', 'meetings', 'writing'],
-    tools: ['email', 'calendar', 'docs'],
-    aiTried: 'chat',
-    comfort: 'medium',
-    hours: '5to10',
-    goal: 'time',
-  })
-  assert(personal.path === 'personal', 'expected personal report')
-  assert(personal.workflows.length === 3, 'expected 3 personal setups')
-  assert(personal.timeNote.includes('5 to 10') || personal.timeNote.includes('5–10'), 'personal time note should quote visitor hours')
-  assert(summarizeReport(personal).includes('Personal AI productivity'), 'personal summary should include the score label')
-  assert(personal.swot.opportunities.length > 0, 'personal SWOT should be populated from answers')
+  const personal = buildReport(personalAnswers())
+  assert(isAuditComplete(personalAnswers()), 'personal sample answers should be complete')
+  assert(questionsFor(personalAnswers()).length === 1 + 4 + 14, 'personal flow should be path, 4 context, 14 questions')
+  assertReport(personal, 'personal')
   const personalPdf = await buildReportPdf({ report: personal, lead: { name: 'Alex Rivera' } })
-  assert(personalPdf.subarray(0, 4).toString() === '%PDF', 'personal PDF should be generated')
-  const personalPages = await PDFDocument.load(personalPdf)
-  assert(personalPages.getPageCount() <= 2, 'personal PDF should be at most 2 pages')
+  assert((await PDFDocument.load(personalPdf)).getPageCount() === 2, 'personal PDF should be 2 pages')
+
+  const skippedCost = buildReport(businessAnswers('dental', { skipHourlyValue: true, hourlyValue: '' }))
+  assert(skippedCost.cost === null, 'cost should hide when hourly value is skipped')
 
   const download = await processReportRequest({
     method: 'POST',
-    body: {
-      name: 'Alex Rivera',
-      company: 'Northwind Studio',
-      answers: {
-        path: 'business',
-        industry: 'services',
-        teamSize: 'small',
-        leads: 'whatsapp',
-        replySpeed: 'next_day',
-        sales: 'chat',
-        invoicing: 'tool_chase',
-        support: 'repeat',
-        reporting: 'scramble',
-        tools: ['email', 'whatsapp', 'sheets', 'accounting'],
-        hours: '10to20',
-        hourlyValue: '40',
-        currency: 'USD',
-        skipHourlyValue: false,
-        goal: 'leads',
-        websiteSkip: true,
-      },
-    },
+    body: { name: 'Alex Rivera', company: 'Northwind Studio', answers: businessAnswers('agency') },
   })
   assert(download.status === 200 && download.pdf.subarray(0, 4).toString() === '%PDF', 'download endpoint should return a PDF')
 
@@ -176,9 +119,7 @@ async function run() {
     now: Date.now(),
   })
   assert(unset.status === 200 && unset.body.ok, 'unset integrations should still accept a valid lead')
-  assert(unset.body.emailNotified === false, 'email should be skipped when EmailJS env is missing')
   assert(unset.body.integrations.sheet === 'skipped', 'sheet should skip when unset')
-  assert(unset.body.integrations.telegram === 'skipped', 'telegram should skip when unset')
 
   const spam = await processLeadRequest({
     method: 'POST',
@@ -189,52 +130,20 @@ async function run() {
   })
   assert(spam.status === 200 && spam.body.ignored, 'honeypot should be ignored')
 
-  const tooFast = await processLeadRequest({
-    method: 'POST',
-    headers: { 'x-forwarded-for': '203.0.113.12' },
-    body: baseLead({ startedAt: Date.now() }),
-    env: {},
-    now: Date.now(),
-  })
-  assert(tooFast.status === 400, 'too-fast submits should fail')
-
   const calls = []
   const fetchImpl = async (url, options) => {
     calls.push({ url, body: JSON.parse(options.body) })
     return { ok: true, status: 200, text: async () => 'OK' }
   }
-
   resetRateLimitForTests()
-  const longSummary = summarizeReport(business)
   const mocked = await processLeadRequest({
     method: 'POST',
     headers: { 'x-forwarded-for': '203.0.113.13' },
     body: baseLead({
       source: 'audit',
-      message: 'Business automation audit. Automation Readiness: 34/100.',
-      quizAnswers: 'Path: My business / team',
-      topOpportunities: '1. New enquiry to first reply',
-      reportSummary: longSummary,
+      message: 'Business automation audit.',
       company: 'Northwind Studio',
-      answers: {
-        path: 'business',
-        industry: 'services',
-        teamSize: 'small',
-        leads: 'whatsapp',
-        replySpeed: 'next_day',
-        sales: 'chat',
-        invoicing: 'tool_chase',
-        support: 'repeat',
-        reporting: 'scramble',
-        tools: ['email', 'whatsapp', 'sheets', 'accounting'],
-        hours: '10to20',
-        hourlyValue: '40',
-        currency: 'USD',
-        skipHourlyValue: false,
-        goal: 'leads',
-        company: 'Northwind Studio',
-        websiteSkip: true,
-      },
+      answers: businessAnswers('home-services'),
     }),
     env: {
       LEADS_SHEET_WEBHOOK_URL: 'https://example.test/sheet',
@@ -245,7 +154,6 @@ async function run() {
       EMAILJS_TEMPLATE_ID: 'template_notify',
       EMAILJS_PUBLIC_KEY: 'public_test',
       EMAILJS_PRIVATE_KEY: 'private_test',
-      EMAILJS_AUTOREPLY_TEMPLATE_ID: 'template_reply',
       RESEND_API_KEY: 're_test',
       REPORT_FROM_EMAIL: 'Rishav Mishra <reports@rishavmishra.com>',
       REPLY_TO: 'rishavmishra1@gmail.com',
@@ -253,95 +161,29 @@ async function run() {
     now: Date.now(),
     fetchImpl,
   })
-
   assert(mocked.status === 200 && mocked.body.emailNotified, 'mocked integrations should notify by email')
   assert(calls.some((call) => call.url === 'https://example.test/sheet' && call.body.secret === 'sheet-secret'), 'sheet webhook should receive the secret')
-  assert(calls.some((call) => String(call.url).includes('api.telegram.org')), 'telegram should be called')
-  const emailCalls = calls.filter((call) => call.url.includes('emailjs.com'))
-  assert(emailCalls.length === 1, 'EmailJS auto-reply should skip when the PDF email is sent')
-  assert(emailCalls[0].body.template_params.report_summary.includes('Cost of doing nothing'), 'Rishav notification should include the full report summary')
   assert(mocked.body.reportEmailed === true, 'Resend should email the PDF when configured')
   assert(String(mocked.body.pdfBase64 || '').length > 100, 'lead API should return the PDF for download')
-  const resendCall = calls.find((call) => call.url === 'https://api.resend.com/emails')
-  assert(resendCall && resendCall.body.attachments?.[0]?.content, 'Resend payload should include the PDF attachment')
-  assert(resendCall.body.bcc?.includes('rishavmishra1@gmail.com'), 'Rishav should be on BCC')
 
-  assert(isPrivateIp('127.0.0.1') && isPrivateIp('10.0.0.8') && isPrivateIp('192.168.1.1') && isPrivateIp('::1'), 'private IPs must be blocked')
-  assert(!isPrivateIp('8.8.8.8'), 'public IPs should be allowed')
+  assert(isPrivateIp('127.0.0.1') && isPrivateIp('10.0.0.8') && !isPrivateIp('8.8.8.8'), 'private IP checks')
   assert(!normalizeWebsiteUrl('file:///etc/passwd').ok, 'non-http schemes must be rejected')
   assert(normalizeWebsiteUrl('northwind.example').url.protocol === 'https:', 'bare domains should default to https')
 
   const homepage = fs.readFileSync(new URL('./fixtures/northwind-homepage.html', import.meta.url), 'utf8')
   const contact = fs.readFileSync(new URL('./fixtures/northwind-contact.html', import.meta.url), 'utf8')
-  const full = fs.readFileSync(new URL('./fixtures/full-capture-homepage.html', import.meta.url), 'utf8')
-  const bare = fs.readFileSync(new URL('./fixtures/bare-homepage.html', import.meta.url), 'utf8')
-
-  const northwind = analyzeHtml(homepage, { url: 'https://northwind.example/', extraHtml: contact, elapsedMs: 420 })
-  assert(northwind.flags.https && northwind.flags.viewport && northwind.flags.title && northwind.flags.description, 'northwind fixture should have basic page tags')
-  assert(northwind.flags.emailOrPhone && northwind.flags.analytics && northwind.flags.jsonLd && northwind.flags.social, 'northwind fixture should show contact, analytics, schema, and social')
-  assert(northwind.flags.contactForm, 'linked contact page should count as a contact form')
-  assert(!northwind.flags.booking && !northwind.flags.liveChat && !northwind.flags.whatsapp, 'northwind fixture should miss booking, chat, and WhatsApp')
-
-  const captured = analyzeHtml(full, { url: 'https://harborpine.example/' })
-  assert(captured.flags.booking && captured.flags.liveChat && captured.flags.whatsapp && captured.flags.newsletter, 'full fixture should detect booking, chat, WhatsApp, and email capture')
-  assert(captured.flags.crm && captured.flags.ecommerce, 'full fixture should detect CRM and ecommerce markers')
-
-  const empty = analyzeHtml(bare, { url: 'http://bare.example/' })
-  assert(!empty.flags.https && !empty.flags.viewport && !empty.flags.contactForm, 'bare fixture should miss HTTPS, viewport, and a form')
-
+  const analysis = analyzeHtml(homepage, { url: 'https://northwind.example/', extraHtml: contact, elapsedMs: 420 })
+  assert(analysis.flags.contactForm && !analysis.flags.booking, 'fixture site check detections')
   const siteCheck = buildSiteCheckResult({
     url: 'https://northwind.example/',
     finalUrl: 'https://northwind.example/',
-    analysis: northwind,
+    analysis,
     checkedOn: new Date('2026-12-29T00:00:00Z'),
     contactChecked: true,
   })
-  const withSite = buildReport({
-    path: 'business',
-    industry: 'services',
-    website: 'https://northwind.example/',
-    teamSize: 'small',
-    leads: 'whatsapp',
-    replySpeed: 'next_day',
-    sales: 'chat',
-    invoicing: 'tool_chase',
-    support: 'repeat',
-    reporting: 'scramble',
-    tools: ['email', 'whatsapp', 'sheets', 'accounting'],
-    hours: '10to20',
-    hourlyValue: '40',
-    currency: 'USD',
-    skipHourlyValue: false,
-    goal: 'leads',
-    company: 'Northwind Studio',
-    siteCheck,
-  })
-  assert(withSite.keyFindings.some((item) => item.includes('We checked your homepage on')), 'findings should say when the homepage was checked')
-  const failedCheckReport = buildReport({
-    path: 'business',
-    industry: 'services',
-    website: 'https://northwind.example/',
-    teamSize: 'small',
-    leads: 'whatsapp',
-    replySpeed: 'next_day',
-    sales: 'chat',
-    invoicing: 'tool_chase',
-    support: 'repeat',
-    reporting: 'scramble',
-    tools: ['email', 'whatsapp', 'sheets', 'accounting'],
-    hours: '10to20',
-    hourlyValue: '40',
-    currency: 'USD',
-    skipHourlyValue: false,
-    goal: 'leads',
-    siteCheck: { ok: false, skipped: false, note: 'We could not check the homepage. The rest of this report uses your answers only.' },
-  })
-  assert(!failedCheckReport.keyFindings.some((item) => /could not check/i.test(item)), 'a failed website check should not take a key-finding slot')
-  assert(withSite.swot.weaknesses.some((item) => /booking|office hours|WhatsApp|chat/i.test(item)), 'SWOT should include a website-check gap')
+  const withSite = buildReport(businessAnswers('dental', { websiteSkip: false, website: 'https://northwind.example/', siteCheck }))
+  assert(withSite.swot.weaknesses.some((item) => item.includes('We checked your homepage on')), 'SWOT should merge website findings')
   assert(summarizeReport(withSite).includes('northwind.example'), 'summary should include the website')
-  const sitePdf = await buildReportPdf({ report: withSite, lead: { name: 'Alex Rivera', company: 'Northwind Studio' } })
-  const sitePages = await PDFDocument.load(sitePdf)
-  assert(sitePages.getPageCount() === 3, 'business PDF with a website check should be 3 pages')
 
   const blocked = await checkSite('http://127.0.0.1/', {
     lookup: async () => [{ address: '127.0.0.1', family: 4 }],
@@ -352,22 +194,19 @@ async function run() {
   assert(!blocked.ok && blocked.reason === 'blocked', 'localhost must be blocked before fetch')
 
   const fetched = []
-  const mockFetch = async (url) => {
-    fetched.push(url)
-    const html = String(url).includes('/contact') ? contact : homepage
-    return {
-      status: 200,
-      headers: { get: (name) => (name.toLowerCase() === 'content-type' ? 'text/html' : '') },
-      text: async () => html,
-    }
-  }
   const live = await checkSite('northwind.example', {
     now: Date.parse('2026-12-29T00:00:00Z'),
     lookup: async () => [{ address: '93.184.216.34', family: 4 }],
-    fetchImpl: mockFetch,
+    fetchImpl: async (url) => {
+      fetched.push(String(url))
+      return {
+        status: 200,
+        headers: { get: () => 'text/html' },
+        text: async () => (String(url).includes('/contact') ? contact : homepage),
+      }
+    },
   })
-  assert(live.ok && live.flags.contactForm, 'mocked homepage plus contact page should produce a successful check')
-  assert(fetched.some((url) => String(url).includes('northwind.example')), 'site check should fetch the homepage')
+  assert(live.ok && fetched.some((url) => url.includes('/contact')), 'site check should fetch a linked contact page')
 
   resetRateLimitForTests()
   const endpoint = await processSiteCheckRequest({

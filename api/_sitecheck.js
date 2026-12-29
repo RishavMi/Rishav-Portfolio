@@ -318,21 +318,27 @@ function visibleText(html) {
     .replace(/<[^>]+>/g, ' ')
 }
 
-function findContactHref(html, baseUrl) {
+function findInternalHrefs(html, baseUrl) {
   const matches = [...html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)]
+  const found = []
+  const seen = new Set()
   for (const match of matches) {
     const href = match[1]
-    if (!/contact/i.test(href)) continue
+    if (!/(contact|book|pricing|appointment|schedule)/i.test(href)) continue
     try {
       const next = new URL(href, baseUrl)
-      if (next.hostname === baseUrl.hostname && (next.protocol === 'http:' || next.protocol === 'https:')) {
-        return next
-      }
+      if (next.hostname !== baseUrl.hostname) continue
+      if (next.protocol !== 'http:' && next.protocol !== 'https:') continue
+      next.hash = ''
+      if (next.href === baseUrl.href || seen.has(next.href)) continue
+      seen.add(next.href)
+      found.push(next)
+      if (found.length === 2) break
     } catch {
       // Ignore malformed links.
     }
   }
-  return null
+  return found
 }
 
 export function analyzeHtml(html, { url, headers = {}, elapsedMs = 0, extraHtml = '' } = {}) {
@@ -463,7 +469,7 @@ export function buildSiteCheckResult({ url, finalUrl, analysis, checkedOn = new 
     contactChecked,
     checks,
     flags: analysis.flags,
-    note: `We checked your homepage on ${dateLabel}. These marks come only from that page${contactChecked ? ' and a linked contact page' : ''}.`,
+    note: `We checked your homepage on ${dateLabel}. These marks come only from that page${contactChecked ? ' and up to two linked pages' : ''}.`,
     summary,
   }
 }
@@ -514,21 +520,21 @@ export async function checkSite(rawUrl, options = {}) {
     }
     let extraHtml = ''
     let contactChecked = false
-    const contactUrl = findContactHref(homepage.html, homepage.finalUrl)
-    if (contactUrl && contactUrl.href !== homepage.finalUrl.href) {
+    const pageUrls = findInternalHrefs(homepage.html, homepage.finalUrl)
+    for (const pageUrl of pageUrls) {
       try {
-        const contact = await fetchPublicHtml(contactUrl, {
+        const extra = await fetchPublicHtml(pageUrl, {
           fetchImpl,
           lookup,
-          timeoutMs: Math.min(4000, options.timeoutMs || SITE_CHECK_TIMEOUT_MS),
+          timeoutMs: Math.min(3000, options.timeoutMs || SITE_CHECK_TIMEOUT_MS),
           maxBytes: options.maxBytes || SITE_CHECK_MAX_BYTES,
         })
-        if (contact.status < 400) {
-          extraHtml = contact.html
+        if (extra.status < 400) {
+          extraHtml += `\n${extra.html}`
           contactChecked = true
         }
       } catch {
-        extraHtml = ''
+        // A missing internal page should not fail the homepage check.
       }
     }
     const analysis = analyzeHtml(homepage.html, {

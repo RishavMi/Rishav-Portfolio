@@ -50,6 +50,26 @@ export default function AuditReport({ report, lead, emailStatus, downloadStatus,
           <ScoreGauge value={report.overall} label={report.scoreLabel} />
           <p className="text-[var(--color-muted)]">{report.overallMeaning}</p>
         </div>
+        {report.hook && <p className="mt-4 text-sm text-[var(--color-muted)]">{report.hook}</p>}
+      </section>
+
+      <section className="card p-5 sm:p-7">
+        <h2 className="font-serif text-2xl tracking-tight">{business ? 'Seven areas of the business' : 'Seven areas of your week'}</h2>
+        <div className="mt-4 grid gap-3">
+          {report.areas.map((area) => (
+            <article key={area.id} className="rounded-2xl border border-[var(--color-line)] bg-white p-4">
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="font-semibold">{area.title}</h3>
+                <p className="text-sm font-semibold text-[var(--color-accent)]">
+                  {area.score}/100 · {area.band}
+                </p>
+              </div>
+              <div className="progress-track mt-3" aria-hidden="true">
+                <div className="progress-bar" style={{ width: `${area.score}%` }} />
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="card p-5 sm:p-7">
@@ -151,7 +171,10 @@ export default function AuditReport({ report, lead, emailStatus, downloadStatus,
                 )}
               </div>
               <h3 className="mt-2 font-serif text-2xl tracking-tight">{item.title}</h3>
+              <p className="mt-2 text-sm text-[var(--color-muted)]">{item.oneLiner}</p>
               <p className="mt-2">{item.benefit || item.result}</p>
+              {item.toolsLead && <p className="mt-2 text-sm">{item.toolsLead}</p>}
+              {item.howBuilt && <p className="mt-1 text-sm text-[var(--color-muted)]">{item.howBuilt}</p>}
             </li>
           ))}
         </ol>
@@ -167,12 +190,12 @@ export default function AuditReport({ report, lead, emailStatus, downloadStatus,
       </section>
 
       <section className="card p-5 sm:p-7 no-print">
-        <h2 className="font-serif text-2xl tracking-tight">{business ? 'Walk through this plan on a call' : 'Want this set up for you?'}</h2>
+        <h2 className="font-serif text-2xl tracking-tight">Book a free 30-minute Automation Roadmap Call with Rishav</h2>
         <p className="mt-3 text-[var(--color-muted)]">
-          Book a 30-minute call, email the report to yourself, or download the PDF.
+          Walk through the first workflow, email the report to yourself, or download the PDF. You can also write to {CONTACT_EMAIL}.
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <BookingLink className="btn btn-primary">Book a 30-min call</BookingLink>
+          <BookingLink className="btn btn-primary">Book a free 30-minute call</BookingLink>
           <button type="button" className="btn btn-secondary" onClick={onEmailReport} disabled={emailStatus === 'sending'}>
             {emailStatus === 'sending' ? 'Sending report…' : 'Email me this report'}
           </button>

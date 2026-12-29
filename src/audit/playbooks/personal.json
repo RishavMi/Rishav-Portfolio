@@ -1,0 +1,916 @@
+{
+  "id": "personal",
+  "title": "Personal AI productivity",
+  "hook": "Most knowledge workers lose hours every week to inbox triage, meeting recaps, scattered notes, and repetitive admin—a handful of simple AI workflows can give you those hours back without changing how you think.",
+  "areas": [
+    {
+      "id": "inbox",
+      "title": "Email & inbox"
+    },
+    {
+      "id": "meetings",
+      "title": "Meetings & calendar"
+    },
+    {
+      "id": "research",
+      "title": "Research & information capture"
+    },
+    {
+      "id": "writing",
+      "title": "Writing & content"
+    },
+    {
+      "id": "admin",
+      "title": "Personal admin & finance"
+    },
+    {
+      "id": "learning",
+      "title": "Learning & knowledge"
+    },
+    {
+      "id": "systems",
+      "title": "Tools, workflows & daily systems"
+    }
+  ],
+  "context": [
+    {
+      "id": "role",
+      "prompt": "What best describes your role?",
+      "type": "single",
+      "options": [
+        {
+          "id": "executive",
+          "label": "Executive or manager"
+        },
+        {
+          "id": "founder",
+          "label": "Founder or solopreneur"
+        },
+        {
+          "id": "individual",
+          "label": "Individual contributor or specialist"
+        },
+        {
+          "id": "freelancer",
+          "label": "Freelancer or creator"
+        },
+        {
+          "id": "student",
+          "label": "Student or researcher"
+        }
+      ]
+    },
+    {
+      "id": "ecosystem",
+      "prompt": "Which tools do you use most days?",
+      "type": "multi",
+      "options": [
+        {
+          "id": "google",
+          "label": "Google Workspace"
+        },
+        {
+          "id": "microsoft",
+          "label": "Microsoft 365"
+        },
+        {
+          "id": "apple",
+          "label": "Apple apps"
+        },
+        {
+          "id": "notes",
+          "label": "Notion or Obsidian"
+        },
+        {
+          "id": "chat",
+          "label": "WhatsApp, Telegram, or Slack"
+        }
+      ]
+    },
+    {
+      "id": "hours",
+      "prompt": "Roughly how many hours a week go to repetitive digital admin?",
+      "type": "single",
+      "options": [
+        {
+          "id": "lt3",
+          "label": "Under 3 hours",
+          "midpoint": 1.5,
+          "hoursLabel": "under 3"
+        },
+        {
+          "id": "3to6",
+          "label": "3–6 hours",
+          "midpoint": 4.5,
+          "hoursLabel": "about 3–6"
+        },
+        {
+          "id": "6to12",
+          "label": "6–12 hours",
+          "midpoint": 9,
+          "hoursLabel": "about 6–12"
+        },
+        {
+          "id": "gt12",
+          "label": "12 or more hours",
+          "midpoint": 14,
+          "hoursLabel": "12 or more"
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "prompt": "What is your main goal for the next 90 days?",
+      "type": "single",
+      "options": [
+        {
+          "id": "inbox",
+          "label": "Tame inbox and meetings"
+        },
+        {
+          "id": "write",
+          "label": "Write and publish faster"
+        },
+        {
+          "id": "research",
+          "label": "Learn and research more effectively"
+        },
+        {
+          "id": "admin",
+          "label": "Organise personal admin and finances"
+        },
+        {
+          "id": "workflows",
+          "label": "Build my first custom AI workflows"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "PQ1",
+      "area": "inbox",
+      "prompt": "How do you process incoming emails and decide what needs action today?",
+      "options": [
+        {
+          "id": "pq1-0",
+          "label": "Read everything as it arrives; inbox acts as a messy to-do list",
+          "score": 0,
+          "signal": "Constant context-switching and missed replies"
+        },
+        {
+          "id": "pq1-1",
+          "label": "Manually star or flag messages, often falling behind",
+          "score": 1,
+          "signal": "High mental load"
+        },
+        {
+          "id": "pq1-2",
+          "label": "Rules/filters sort newsletters; replies written manually",
+          "score": 2,
+          "signal": "Cleaner inbox, manual triage"
+        },
+        {
+          "id": "pq1-3",
+          "label": "Automated inbox triage/labeling + daily priority digest & draft replies for routine mail",
+          "score": 3,
+          "signal": "Calm, controlled inbox in minutes a day"
+        }
+      ]
+    },
+    {
+      "id": "PQ2",
+      "area": "inbox",
+      "prompt": "How do you handle repetitive replies, intros, and follow-up reminders?",
+      "options": [
+        {
+          "id": "pq2-0",
+          "label": "Retype similar emails from scratch and try to remember who owes a reply",
+          "score": 0,
+          "signal": "Wasted typing and dropped threads"
+        },
+        {
+          "id": "pq2-1",
+          "label": "Copy-paste from old sent emails",
+          "score": 1,
+          "signal": "Clunky and slow"
+        },
+        {
+          "id": "pq2-2",
+          "label": "Saved templates/snippets used manually",
+          "score": 2,
+          "signal": "Faster drafting, manual follow-up tracking"
+        },
+        {
+          "id": "pq2-3",
+          "label": "AI-assisted draft replies in my tone + automated follow-up nudges on waiting threads",
+          "score": 3,
+          "signal": "High responsiveness with minimal effort"
+        }
+      ]
+    },
+    {
+      "id": "PQ3",
+      "area": "meetings",
+      "prompt": "How do you prepare for meetings and schedule calls with others?",
+      "options": [
+        {
+          "id": "pq3-0",
+          "label": "Back-and-forth emails to pick times; scramble to remember context 2 minutes before",
+          "score": 0,
+          "signal": "Scheduling friction and reactive calls"
+        },
+        {
+          "id": "pq3-1",
+          "label": "Share calendar link manually; skim old emails before calls",
+          "score": 1,
+          "signal": "Partial relief, manual prep"
+        },
+        {
+          "id": "pq3-2",
+          "label": "Scheduling link with buffers; manual prep notes",
+          "score": 2,
+          "signal": "Good boundaries, manual context lookup"
+        },
+        {
+          "id": "pq3-3",
+          "label": "Smart scheduling rules + automated morning brief summarizing who I'm meeting & last context",
+          "score": 3,
+          "signal": "Focused, well-prepared meetings every day"
+        }
+      ]
+    },
+    {
+      "id": "PQ4",
+      "area": "meetings",
+      "prompt": "What happens after a meeting ends (notes, action items, follow-up emails)?",
+      "options": [
+        {
+          "id": "pq4-0",
+          "label": "Scribbled notes or memory — action items often slip",
+          "score": 0,
+          "signal": "Decisions get lost after calls"
+        },
+        {
+          "id": "pq4-1",
+          "label": "Manually type up notes and follow-up email afterwards",
+          "score": 1,
+          "signal": "Heavy post-meeting admin drag"
+        },
+        {
+          "id": "pq4-2",
+          "label": "Recording/transcript saved, but I still extract tasks manually",
+          "score": 2,
+          "signal": "Good record, manual synthesis"
+        },
+        {
+          "id": "pq4-3",
+          "label": "Transcript auto-generates clean summary, tasks in my to-do app & draft follow-up email",
+          "score": 3,
+          "signal": "Zero post-call scramble; nothing dropped"
+        }
+      ]
+    },
+    {
+      "id": "PQ5",
+      "area": "research",
+      "prompt": "How do you research unfamiliar topics, markets, or long PDFs/reports?",
+      "options": [
+        {
+          "id": "pq5-0",
+          "label": "Open 20 browser tabs and read line by line manually",
+          "score": 0,
+          "signal": "Slow synthesis and information overload"
+        },
+        {
+          "id": "pq5-1",
+          "label": "Occasionally paste snippets into an AI chat without a repeatable method",
+          "score": 1,
+          "signal": "Ad-hoc use, inconsistent quality"
+        },
+        {
+          "id": "pq5-2",
+          "label": "Use AI prompts to summarize docs and compare options manually",
+          "score": 2,
+          "signal": "Solid speed-up, manual workflow"
+        },
+        {
+          "id": "pq5-3",
+          "label": "Structured AI research workflow (multi-source brief, key takeaways & saved citations)",
+          "score": 3,
+          "signal": "Fast, high-clarity research on demand"
+        }
+      ]
+    },
+    {
+      "id": "PQ6",
+      "area": "research",
+      "prompt": "How do you keep up with industry news, newsletters, and articles you save?",
+      "options": [
+        {
+          "id": "pq6-0",
+          "label": "Subscribed to dozens of feeds; unread pile grows endlessly",
+          "score": 0,
+          "signal": "Guilt and noise instead of insight"
+        },
+        {
+          "id": "pq6-1",
+          "label": "Skim headlines randomly when procrastinating",
+          "score": 1,
+          "signal": "Low signal-to-noise ratio"
+        },
+        {
+          "id": "pq6-2",
+          "label": "Curated read-later list reviewed manually on weekends",
+          "score": 2,
+          "signal": "Disciplined, time-consuming"
+        },
+        {
+          "id": "pq6-3",
+          "label": "Automated daily/weekly AI digest distilling key updates from my chosen sources",
+          "score": 3,
+          "signal": "High-signal awareness in 5 minutes a day"
+        }
+      ]
+    },
+    {
+      "id": "PQ7",
+      "area": "writing",
+      "prompt": "How do you go from a rough idea to a polished memo, report, or social post?",
+      "options": [
+        {
+          "id": "pq7-0",
+          "label": "Stare at a blank page and write/edit everything from scratch",
+          "score": 0,
+          "signal": "Slow output and frequent procrastination"
+        },
+        {
+          "id": "pq7-1",
+          "label": "Ask AI for generic drafts, then spend ages rewriting because it doesn't sound like me",
+          "score": 1,
+          "signal": "Uncalibrated AI usage"
+        },
+        {
+          "id": "pq7-2",
+          "label": "Use personal outlines and custom prompts to draft and refine",
+          "score": 2,
+          "signal": "Good leverage, manual repurposing"
+        },
+        {
+          "id": "pq7-3",
+          "label": "Voice-to-draft or outline-to-draft workflow trained on my real writing style & examples",
+          "score": 3,
+          "signal": "Fast, authentic writing at high quality"
+        }
+      ]
+    },
+    {
+      "id": "PQ8",
+      "area": "writing",
+      "prompt": "How do you repurpose one piece of work (a memo, talk, or article) into other formats?",
+      "options": [
+        {
+          "id": "pq8-0",
+          "label": "Rarely — each document or post starts over",
+          "score": 0,
+          "signal": "Missed leverage from work already done"
+        },
+        {
+          "id": "pq8-1",
+          "label": "Manually rewrite the same points for email, slides, and posts",
+          "score": 1,
+          "signal": "Repetitive formatting effort"
+        },
+        {
+          "id": "pq8-2",
+          "label": "Paste into AI chat ad hoc to reformat",
+          "score": 2,
+          "signal": "Helpful, inconsistent output"
+        },
+        {
+          "id": "pq8-3",
+          "label": "One-step repurposing template turning core notes into clean emails, posts, or decks",
+          "score": 3,
+          "signal": "Multiplied output without extra hours"
+        }
+      ]
+    },
+    {
+      "id": "PQ9",
+      "area": "admin",
+      "prompt": "How do you handle personal receipts, bills, subscriptions, and expense tracking?",
+      "options": [
+        {
+          "id": "pq9-0",
+          "label": "Scattered across email and bank statements; reviewed rarely",
+          "score": 0,
+          "signal": "Forgotten subscriptions and tax-time stress"
+        },
+        {
+          "id": "pq9-1",
+          "label": "Manual spreadsheet updated once in a while",
+          "score": 1,
+          "signal": "Quickly falls out of date"
+        },
+        {
+          "id": "pq9-2",
+          "label": "Banking app categories checked monthly",
+          "score": 2,
+          "signal": "Good overview, receipts still manual"
+        },
+        {
+          "id": "pq9-3",
+          "label": "Auto-filed emailed receipts/bills + monthly spending & renewal alert summary",
+          "score": 3,
+          "signal": "Stress-free personal financial clarity"
+        }
+      ]
+    },
+    {
+      "id": "PQ10",
+      "area": "admin",
+      "prompt": "How do you manage personal tasks, travel bookings, renewals, and life admin?",
+      "options": [
+        {
+          "id": "pq10-0",
+          "label": "Sticky notes, mental reminders, and last-minute scrambles",
+          "score": 0,
+          "signal": "High background stress and missed dates"
+        },
+        {
+          "id": "pq10-1",
+          "label": "Basic phone reminders or notes app",
+          "score": 1,
+          "signal": "Fragmented across apps"
+        },
+        {
+          "id": "pq10-2",
+          "label": "One task manager updated manually every day",
+          "score": 2,
+          "signal": "Organized, manual capture"
+        },
+        {
+          "id": "pq10-3",
+          "label": "Quick capture (voice/WhatsApp/Telegram/email) auto-sorted into tasks & calendar",
+          "score": 3,
+          "signal": "Reliable \"second brain\" for life admin"
+        }
+      ]
+    },
+    {
+      "id": "PQ11",
+      "area": "learning",
+      "prompt": "When you read books, listen to podcasts, or take notes, can you find key ideas 3 months later?",
+      "options": [
+        {
+          "id": "pq11-0",
+          "label": "Rarely — highlights and notes disappear into old notebooks/apps",
+          "score": 0,
+          "signal": "Learning evaporates quickly"
+        },
+        {
+          "id": "pq11-1",
+          "label": "Stored across 3–4 apps; takes digging to find anything",
+          "score": 1,
+          "signal": "Fragmented knowledge"
+        },
+        {
+          "id": "pq11-2",
+          "label": "Saved in one notes app (Notion/Obsidian/Drive), organized manually",
+          "score": 2,
+          "signal": "Good archive, manual tagging"
+        },
+        {
+          "id": "pq11-3",
+          "label": "Auto-captured highlights/notes tagged and searchable with AI Q\\&A over my own library",
+          "score": 3,
+          "signal": "Compounding personal knowledge base"
+        }
+      ]
+    },
+    {
+      "id": "PQ12",
+      "area": "learning",
+      "prompt": "How do you use AI to learn new skills, prepare for tough conversations, or stress-test ideas?",
+      "options": [
+        {
+          "id": "pq12-0",
+          "label": "Hardly ever — mostly use AI as a search replacement",
+          "score": 0,
+          "signal": "Underusing AI's highest-leverage personal role"
+        },
+        {
+          "id": "pq12-1",
+          "label": "Occasional one-off questions",
+          "score": 1,
+          "signal": "Surface-level benefit"
+        },
+        {
+          "id": "pq12-2",
+          "label": "Use AI regularly to explain concepts and critique drafts",
+          "score": 2,
+          "signal": "Strong personal habit"
+        },
+        {
+          "id": "pq12-3",
+          "label": "Dedicated AI roleplay/tutor prompts and structured learning plans tailored to my goals",
+          "score": 3,
+          "signal": "Accelerated skill building and sharper thinking"
+        }
+      ]
+    },
+    {
+      "id": "PQ13",
+      "area": "systems",
+      "prompt": "How well connected are the personal apps you use every day (mail, calendar, notes, tasks, chat)?",
+      "options": [
+        {
+          "id": "pq13-0",
+          "label": "Completely separate — I copy-paste between them constantly",
+          "score": 0,
+          "signal": "Daily death by a thousand tiny clicks"
+        },
+        {
+          "id": "pq13-1",
+          "label": "Mostly manual, with 1–2 built-in integrations",
+          "score": 1,
+          "signal": "Plenty of low-hanging fruit"
+        },
+        {
+          "id": "pq13-2",
+          "label": "Clean core toolset, but still doing repetitive manual steps weekly",
+          "score": 2,
+          "signal": "Ready for lightweight automation"
+        },
+        {
+          "id": "pq13-3",
+          "label": "Lean toolset connected by simple automations that run quietly in the background",
+          "score": 3,
+          "signal": "High personal leverage with low tool sprawl"
+        }
+      ]
+    },
+    {
+      "id": "PQ14",
+      "area": "systems",
+      "prompt": "How do you review your week, protect deep-work time, and track personal priorities?",
+      "options": [
+        {
+          "id": "pq14-0",
+          "label": "Mostly reactive — calendar fills up with other people's urgencies",
+          "score": 0,
+          "signal": "Busy weeks with slow progress on big goals"
+        },
+        {
+          "id": "pq14-1",
+          "label": "Occasional mental check-in when things feel overwhelming",
+          "score": 1,
+          "signal": "Inconsistent focus"
+        },
+        {
+          "id": "pq14-2",
+          "label": "Manual weekly review on Fridays or Sundays",
+          "score": 2,
+          "signal": "Strong habit, manual prep"
+        },
+        {
+          "id": "pq14-3",
+          "label": "Automated Friday/Sunday review brief (wins, open loops, next week's priorities & focus blocks)",
+          "score": 3,
+          "signal": "Intentional, calm weekly execution"
+        }
+      ]
+    }
+  ],
+  "automations": [
+    {
+      "id": "p1",
+      "title": "AI Inbox Triage & Daily Priority Brief",
+      "trigger": "Incoming emails arrive",
+      "steps": [
+        "Auto-label (Action / Waiting / Newsletter / Receipt)",
+        "Draft polite replies for routine mail"
+      ],
+      "result": "Send 8 AM summary of top 5 emails needing you",
+      "tools": "n8n / Make.com, Gmail / Outlook, OpenAI API",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "PQ1",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "PQ2",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Cuts inbox checking to focused blocks so urgent items never get buried.",
+      "area": "inbox"
+    },
+    {
+      "id": "p2",
+      "title": "Morning Meeting Prep Copilot",
+      "trigger": "Every weekday at 7:30 AM",
+      "steps": [
+        "Scan today's calendar",
+        "Pull recent email threads & notes for each attendee"
+      ],
+      "result": "Deliver 1-page prep brief via email/Telegram/WhatsApp",
+      "tools": "n8n, Google Calendar / M365, Gmail/Outlook, OpenAI API, WhatsApp/Telegram",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "PQ3",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Lets you walk into every meeting sharp and prepared without scrambling.",
+      "area": "meetings"
+    },
+    {
+      "id": "p3",
+      "title": "Meeting Transcript → Tasks & Follow-Up Draft",
+      "trigger": "Call recording/transcript finishes",
+      "steps": [
+        "AI extracts decisions, your action items & client next steps"
+      ],
+      "result": "Adds tasks to your to-do list & saves a draft follow-up email",
+      "tools": "OpenAI API, n8n / Make.com, Zoom/Meet/Teams, Gmail/Outlook, Notion/Todoist",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "PQ4",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Eliminates post-meeting note-taking drag and prevents dropped commitments.",
+      "area": "meetings"
+    },
+    {
+      "id": "p4",
+      "title": "Voice-Memo-to-Task & Note Router",
+      "trigger": "Send a quick voice note to your private WhatsApp/Telegram bot",
+      "steps": [
+        "Transcribe",
+        "Classify as Task, Idea, or Journal"
+      ],
+      "result": "Route automatically to Notion/Sheets/Calendar",
+      "tools": "n8n, WhatsApp / Telegram, OpenAI API, Notion / Google Workspace",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "PQ10",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "PQ13",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Captures ideas and errands on the move in 5 seconds without opening three apps.",
+      "area": "admin"
+    },
+    {
+      "id": "p5",
+      "title": "Custom Industry News & Newsletter Digest",
+      "trigger": "Selected newsletters or RSS feeds arrive",
+      "steps": [
+        "AI removes fluff, groups by topic, and extracts only actionable takeaways"
+      ],
+      "result": "Sends one clean daily or weekly digest",
+      "tools": "n8n / Make.com, Gmail / RSS, OpenAI API, Email / Telegram",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "PQ6",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Replaces 30 unread newsletters with one crisp 5-minute read.",
+      "area": "research"
+    },
+    {
+      "id": "p6",
+      "title": "Long-Document & Research Brief Builder",
+      "trigger": "Drop PDFs, links, or reports into a Drive/OneDrive folder",
+      "steps": [
+        "AI extracts key claims, numbers, pros/cons, and open questions"
+      ],
+      "result": "Saves structured 1-page brief",
+      "tools": "OpenAI API, n8n, Google Drive / OneDrive, Google Docs",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "PQ5",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Turns hours of dense reading into clear, structured insight.",
+      "area": "research"
+    },
+    {
+      "id": "p7",
+      "title": "Style-Matched Voice-to-Writing Pipeline",
+      "trigger": "Record a 2-minute spoken thought or rough bullet list",
+      "steps": [
+        "AI drafts memo, email, or LinkedIn post using your saved writing samples (no generic AI clichés)"
+      ],
+      "result": "Ready to polish",
+      "tools": "OpenAI API, n8n, Drive / Notion, Google Docs",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "PQ7",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "PQ8",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Helps you write faster while still sounding unmistakably like yourself.",
+      "area": "writing"
+    },
+    {
+      "id": "p8",
+      "title": "Personal Receipt, Bill & Renewal Tracker",
+      "trigger": "Receipt or invoice email arrives",
+      "steps": [
+        "AI extracts vendor, amount, category & renewal date"
+      ],
+      "result": "Saves PDF to Drive, logs in Google Sheet, and alerts before annual renewals",
+      "tools": "OpenAI API, n8n, Gmail / M365, Google Drive, Google Sheets",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "PQ9",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Stops surprise subscription renewals and makes personal expense tracking effortless.",
+      "area": "admin"
+    },
+    {
+      "id": "p9",
+      "title": "Searchable Personal \"Second Brain\" Q\\&A",
+      "trigger": "Save articles, book highlights, and meeting notes to one folder/Notion",
+      "steps": [
+        "Auto-tag & index"
+      ],
+      "result": "Ask questions in chat to retrieve your own past insights instantly",
+      "tools": "OpenAI API, n8n, Notion / Google Drive, Telegram / Slack",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "PQ11",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "PQ12",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Ensures ideas you worked hard to learn are actually findable when you need them.",
+      "area": "learning"
+    },
+    {
+      "id": "p10",
+      "title": "Automated Weekly Review & Deep-Work Planner",
+      "trigger": "Every Friday afternoon",
+      "steps": [
+        "Pull completed calendar events, open tasks & unanswered threads"
+      ],
+      "result": "Generate concise weekly reflection + suggest focus blocks for next week",
+      "tools": "n8n, Calendar, Task app, Gmail/M365, OpenAI API",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "PQ14",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Builds a reliable weekly reset habit without manual setup.",
+      "area": "systems"
+    }
+  ],
+  "swot": [
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "PQ1",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "PQ4",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Controlled inbox and automated meeting follow-ups protect your focus from the two biggest time drains in modern knowledge work."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "PQ1",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "PQ4",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "OR"
+        ]
+      },
+      "text": "Reactive email handling and manual meeting follow-ups are fragmenting your daily attention."
+    },
+    {
+      "quadrant": "opportunity",
+      "when": {
+        "conditions": [
+          {
+            "question": "PQ7",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "PQ10",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "OR"
+        ]
+      },
+      "text": "Adding voice-to-task capture and a style-matched writing workflow can reclaim hours every week with minimal setup."
+    },
+    {
+      "quadrant": "threat",
+      "when": {
+        "conditions": [
+          {
+            "question": "PQ13",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "PQ14",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Disconnected apps and reactive weekly planning make it easy to stay constantly busy while high-priority goals stall."
+    }
+  ]
+}

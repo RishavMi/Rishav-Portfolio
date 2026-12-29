@@ -1,0 +1,835 @@
+{
+  "id": "other",
+  "title": "Other Business",
+  "pickerLabel": "Other Business",
+  "hook": "Every growing business hits a point where manual copying, chasing replies, and owner-dependent workflows quietly cap growth—fixing the biggest bottlenecks across your 7 core areas unlocks immediate capacity.",
+  "areas": [
+    {
+      "id": "marketing",
+      "title": "Marketing & lead gen"
+    },
+    {
+      "id": "sales",
+      "title": "Sales & follow-up"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery & operations"
+    },
+    {
+      "id": "money",
+      "title": "Money"
+    },
+    {
+      "id": "service",
+      "title": "Customer service & retention"
+    },
+    {
+      "id": "team",
+      "title": "Team & owner dependency"
+    },
+    {
+      "id": "systems",
+      "title": "Systems, data & reporting"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "area": "marketing",
+      "prompt": "How are new customer enquiries captured from your website, social channels, email, and phone?",
+      "options": [
+        {
+          "id": "q1-0",
+          "label": "Scattered across inboxes, messages, and notebooks",
+          "score": 0,
+          "signal": "Enquiries easily missed or forgotten"
+        },
+        {
+          "id": "q1-1",
+          "label": "Forwarded to one inbox and tracked manually",
+          "score": 1,
+          "signal": "Slow triage and manual data entry"
+        },
+        {
+          "id": "q1-2",
+          "label": "Structured website form logs leads into a sheet or CRM",
+          "score": 2,
+          "signal": "Good capture, manual routing"
+        },
+        {
+          "id": "q1-3",
+          "label": "All channels auto-capture into one CRM with source tracking & instant acknowledgment",
+          "score": 3,
+          "signal": "Reliable, measurable top-of-funnel"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "area": "marketing",
+      "prompt": "Do you know which marketing activities actually generate paying customers?",
+      "options": [
+        {
+          "id": "q2-0",
+          "label": "No — we mostly guess",
+          "score": 0,
+          "signal": "Marketing time and budget cannot be prioritized"
+        },
+        {
+          "id": "q2-1",
+          "label": "We ask occasionally, not logged consistently",
+          "score": 1,
+          "signal": "Partial, anecdotal picture"
+        },
+        {
+          "id": "q2-2",
+          "label": "Source is logged manually in a spreadsheet",
+          "score": 2,
+          "signal": "Usable data, relies on manual discipline"
+        },
+        {
+          "id": "q2-3",
+          "label": "Lead source is tracked automatically from first enquiry to paid sale",
+          "score": 3,
+          "signal": "Clear marketing ROI visibility"
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "area": "sales",
+      "prompt": "How quickly and consistently do you respond to a new sales enquiry?",
+      "options": [
+        {
+          "id": "q3-0",
+          "label": "Whenever someone gets a spare moment — often hours or next day",
+          "score": 0,
+          "signal": "High drop-off to faster competitors"
+        },
+        {
+          "id": "q3-1",
+          "label": "Usually same day during business hours, manually",
+          "score": 1,
+          "signal": "Gaps during busy periods and evenings"
+        },
+        {
+          "id": "q3-2",
+          "label": "Auto-reply confirms receipt; human follows up manually",
+          "score": 2,
+          "signal": "Good acknowledgment, manual qualification"
+        },
+        {
+          "id": "q3-3",
+          "label": "Instant personalized reply + qualifying questions or direct booking link",
+          "score": 3,
+          "signal": "Strong speed-to-lead around the clock"
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "area": "sales",
+      "prompt": "How do you follow up on sent quotes, proposals, or warm leads who haven't replied?",
+      "options": [
+        {
+          "id": "q4-0",
+          "label": "Send once and wait for them to reach back out",
+          "score": 0,
+          "signal": "Warm revenue quietly stalls"
+        },
+        {
+          "id": "q4-1",
+          "label": "Follow up once or twice manually when remembered",
+          "score": 1,
+          "signal": "Inconsistent conversion"
+        },
+        {
+          "id": "q4-2",
+          "label": "Weekly manual pipeline review and outreach",
+          "score": 2,
+          "signal": "Structured, time-consuming"
+        },
+        {
+          "id": "q4-3",
+          "label": "Automated timed follow-ups + CRM tasks until won, lost, or scheduled for later",
+          "score": 3,
+          "signal": "Predictable sales conversion"
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "area": "delivery",
+      "prompt": "Once a customer buys, how smoothly do they get onboarded and set up for delivery?",
+      "options": [
+        {
+          "id": "q5-0",
+          "label": "Manual emails, ad-hoc info gathering, and improvised setup every time",
+          "score": 0,
+          "signal": "Slow kickoff and uneven customer experience"
+        },
+        {
+          "id": "q5-1",
+          "label": "Team follows a loose checklist manually",
+          "score": 1,
+          "signal": "Takes avoidable hours and misses steps"
+        },
+        {
+          "id": "q5-2",
+          "label": "Standard intake form sent manually; project/order set up by hand",
+          "score": 2,
+          "signal": "Consistent info, manual handoff"
+        },
+        {
+          "id": "q5-3",
+          "label": "Automated onboarding: intake form, workspace/order setup, tasks & welcome message",
+          "score": 3,
+          "signal": "Fast, repeatable delivery kickoff"
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "area": "delivery",
+      "prompt": "How are ongoing delivery tasks, handoffs, and customer status updates managed?",
+      "options": [
+        {
+          "id": "q6-0",
+          "label": "Emails, chat threads, and people asking \"where is this at?\"",
+          "score": 0,
+          "signal": "Frequent bottlenecks and dropped handoffs"
+        },
+        {
+          "id": "q6-1",
+          "label": "Basic task list or spreadsheet updated inconsistently",
+          "score": 1,
+          "signal": "Limited visibility for team and customers"
+        },
+        {
+          "id": "q6-2",
+          "label": "Project/ops tool used internally; customers updated manually",
+          "score": 2,
+          "signal": "Clean internal flow, manual comms"
+        },
+        {
+          "id": "q6-3",
+          "label": "Standardized workflow with automated internal handoffs & milestone customer updates",
+          "score": 3,
+          "signal": "Smooth operations with fewer interruptions"
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "area": "money",
+      "prompt": "How do you create quotes/invoices, collect payments, and handle overdue balances?",
+      "options": [
+        {
+          "id": "q7-0",
+          "label": "Manual docs/PDFs; late payments chased sporadically",
+          "score": 0,
+          "signal": "Slow cash flow and evening admin"
+        },
+        {
+          "id": "q7-1",
+          "label": "Accounting tool used manually; reminders sent by hand",
+          "score": 1,
+          "signal": "Repetitive weekly billing effort"
+        },
+        {
+          "id": "q7-2",
+          "label": "Automated invoices/payment links; overdue accounts chased manually",
+          "score": 2,
+          "signal": "Fast billing, manual collections"
+        },
+        {
+          "id": "q7-3",
+          "label": "Automated quoting/invoicing, online payments, and staged overdue reminders",
+          "score": 3,
+          "signal": "Predictable cash flow with low admin"
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "area": "money",
+      "prompt": "How are receipts, vendor bills, and bookkeeping reconciliation handled?",
+      "options": [
+        {
+          "id": "q8-0",
+          "label": "Paper/email pile sorted monthly or at tax time",
+          "score": 0,
+          "signal": "Delayed view of real profit"
+        },
+        {
+          "id": "q8-1",
+          "label": "Sent manually to bookkeeper each month",
+          "score": 1,
+          "signal": "Lagging financial insight"
+        },
+        {
+          "id": "q8-2",
+          "label": "Logged weekly into accounting manually",
+          "score": 2,
+          "signal": "Accurate, manual data entry"
+        },
+        {
+          "id": "q8-3",
+          "label": "Automated receipt capture, bank feeds, and synced sales-to-accounting entries",
+          "score": 3,
+          "signal": "Clean, near-real-time books"
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "area": "service",
+      "prompt": "How do you handle routine customer questions, support requests, and issues?",
+      "options": [
+        {
+          "id": "q9-0",
+          "label": "Shared inbox or WhatsApp replied to from scratch every time",
+          "score": 0,
+          "signal": "Repetitive questions eat team focus"
+        },
+        {
+          "id": "q9-1",
+          "label": "Saved replies pasted manually by whoever sees it",
+          "score": 1,
+          "signal": "Uneven response speed"
+        },
+        {
+          "id": "q9-2",
+          "label": "Helpdesk or FAQ page handles some questions; rest manual",
+          "score": 2,
+          "signal": "Organized, room for automation"
+        },
+        {
+          "id": "q9-3",
+          "label": "Central helpdesk/triage with AI-assisted draft replies & clear escalation rules",
+          "score": 3,
+          "signal": "Fast, consistent support at scale"
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "area": "service",
+      "prompt": "How do you collect customer reviews, referrals, and repeat business?",
+      "options": [
+        {
+          "id": "q10-0",
+          "label": "Rarely ask — mostly hope happy customers come back",
+          "score": 0,
+          "signal": "Missed organic growth and repeat sales"
+        },
+        {
+          "id": "q10-1",
+          "label": "Ask informally when we remember",
+          "score": 1,
+          "signal": "Sporadic reviews and referrals"
+        },
+        {
+          "id": "q10-2",
+          "label": "Periodic manual outreach or general newsletter",
+          "score": 2,
+          "signal": "Basic retention, untargeted"
+        },
+        {
+          "id": "q10-3",
+          "label": "Automated post-delivery feedback/review request + timed repeat/referral check-ins",
+          "score": 3,
+          "signal": "Compounding retention and trust"
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "area": "team",
+      "prompt": "What happens if the business owner steps away completely for two weeks?",
+      "options": [
+        {
+          "id": "q11-0",
+          "label": "Sales, decisions, or delivery quickly grind to a halt",
+          "score": 0,
+          "signal": "High owner bottleneck and burnout risk"
+        },
+        {
+          "id": "q11-1",
+          "label": "Routine delivery runs, but quotes, approvals, and issues pile up",
+          "score": 1,
+          "signal": "Partial delegation"
+        },
+        {
+          "id": "q11-2",
+          "label": "Team handles daily ops with occasional check-ins",
+          "score": 2,
+          "signal": "Solid management structure"
+        },
+        {
+          "id": "q11-3",
+          "label": "Clear ownership, SOPs, and automated workflows keep the business running smoothly",
+          "score": 3,
+          "signal": "Resilient, scalable company"
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "area": "team",
+      "prompt": "How documented are your core processes (SOPs) and new-hire onboarding steps?",
+      "options": [
+        {
+          "id": "q12-0",
+          "label": "Almost nothing written down — learned by shadowing",
+          "score": 0,
+          "signal": "Slow hiring and inconsistent quality"
+        },
+        {
+          "id": "q12-1",
+          "label": "Scattered docs and chat messages",
+          "score": 1,
+          "signal": "Hard to find or keep current"
+        },
+        {
+          "id": "q12-2",
+          "label": "Central SOP folder maintained occasionally",
+          "score": 2,
+          "signal": "Usable, manual onboarding"
+        },
+        {
+          "id": "q12-3",
+          "label": "Living SOP hub paired with automated new-hire checklists and tool provisioning",
+          "score": 3,
+          "signal": "Fast, repeatable team scaling"
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "area": "systems",
+      "prompt": "How often does your team manually copy data between spreadsheets, email, CRM, and billing?",
+      "options": [
+        {
+          "id": "q13-0",
+          "label": "Daily — lots of copy-paste across disconnected tools",
+          "score": 0,
+          "signal": "High hidden admin cost and errors"
+        },
+        {
+          "id": "q13-1",
+          "label": "Several times a week across 2–3 key tools",
+          "score": 1,
+          "signal": "Clear automation opportunity"
+        },
+        {
+          "id": "q13-2",
+          "label": "Occasionally for special reports",
+          "score": 2,
+          "signal": "Mostly connected"
+        },
+        {
+          "id": "q13-3",
+          "label": "Rarely — core systems sync automatically from a single source of truth",
+          "score": 3,
+          "signal": "Lean, connected operations"
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "area": "systems",
+      "prompt": "How do you review key business performance (leads, sales, delivery, cash) each week?",
+      "options": [
+        {
+          "id": "q14-0",
+          "label": "Mostly by gut feel and checking the bank balance",
+          "score": 0,
+          "signal": "Reactive decision-making"
+        },
+        {
+          "id": "q14-1",
+          "label": "Someone compiles a spreadsheet once a month",
+          "score": 1,
+          "signal": "Lagging indicators, manual work"
+        },
+        {
+          "id": "q14-2",
+          "label": "Manually check 3–4 dashboards each week",
+          "score": 2,
+          "signal": "Good visibility, manual synthesis"
+        },
+        {
+          "id": "q14-3",
+          "label": "Automated weekly KPI summary delivered directly to leadership",
+          "score": 3,
+          "signal": "Proactive, data-informed decisions"
+        }
+      ]
+    }
+  ],
+  "automations": [
+    {
+      "id": "a1",
+      "title": "Unified Lead Capture & Instant Auto-Response",
+      "trigger": "Enquiry arrives via website, email, or WhatsApp",
+      "steps": [
+        "Log in CRM/Sheet with source tag",
+        "Send instant personalized reply + booking/next-step link"
+      ],
+      "result": "Alert owner/sales",
+      "tools": "n8n / Make.com, HubSpot / Google Sheets, Gmail/M365, WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q1",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q3",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Stops enquiries from falling through cracks and replies in seconds.",
+      "area": "marketing"
+    },
+    {
+      "id": "a2",
+      "title": "Automated Proposal & Quote Follow-Up Sequence",
+      "trigger": "Quote/proposal sent and unanswered",
+      "steps": [
+        "Trigger polite, spaced check-ins via email/SMS"
+      ],
+      "result": "Stop automatically upon reply or approval",
+      "tools": "Make.com / n8n, HubSpot / Salesforce / Sheets, Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q4",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Converts more existing quotes without manual chasing.",
+      "area": "sales"
+    },
+    {
+      "id": "a3",
+      "title": "New-Customer Auto-Onboarding Workflow",
+      "trigger": "Deal marked won or invoice paid",
+      "steps": [
+        "Send welcome email + intake form"
+      ],
+      "result": "Create customer folder, task checklist, and internal kickoff alert",
+      "tools": "n8n / Make.com, Google Workspace / M365, Stripe, PM tool",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q5",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q13",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Saves setup time on every sale and delivers a polished first impression.",
+      "area": "delivery"
+    },
+    {
+      "id": "a4",
+      "title": "Milestone Status & Handoff Notifier",
+      "trigger": "Internal task/order stage changes",
+      "steps": [],
+      "result": "Notify next team member automatically + send brief progress update to customer",
+      "tools": "n8n / Make.com, PM tool / Sheets, Slack/Teams, Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q6",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Prevents internal handoff delays and reduces \"any update?\" messages.",
+      "area": "delivery"
+    },
+    {
+      "id": "a5",
+      "title": "Invoice Generation & Staged Payment Nudges",
+      "trigger": "Job/milestone completed",
+      "steps": [
+        "Create & send invoice with 1-click payment link"
+      ],
+      "result": "Send polite scheduled reminders if unpaid past due date",
+      "tools": "n8n / Make.com, Xero / QuickBooks, Stripe, Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q7",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Speeds up cash collection without awkward manual follow-ups.",
+      "area": "money"
+    },
+    {
+      "id": "a6",
+      "title": "AI Receipt & Vendor Bill Auto-Filing",
+      "trigger": "Bill or receipt arrives by email or photo",
+      "steps": [
+        "AI extracts vendor, date, amount & category"
+      ],
+      "result": "Files PDF in Drive/SharePoint and logs draft entry in accounting",
+      "tools": "OpenAI API, n8n, Gmail/M365, Google Drive, Xero/QuickBooks",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q8",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Eliminates manual receipt chasing and keeps books current.",
+      "area": "money"
+    },
+    {
+      "id": "a7",
+      "title": "AI Customer Support Triage & Draft Assistant",
+      "trigger": "Support email/message arrives",
+      "steps": [
+        "Classify urgency/topic",
+        "Search company FAQ/SOP docs"
+      ],
+      "result": "Draft accurate reply for 1-click human approval or escalate urgent cases",
+      "tools": "OpenAI API, n8n, Gmail/M365, Google Drive, Helpdesk",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q9",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Cuts repetitive support time while keeping answers consistent.",
+      "area": "service"
+    },
+    {
+      "id": "a8",
+      "title": "Post-Delivery Feedback, Review & Repeat Engine",
+      "trigger": "Order/project marked complete",
+      "steps": [
+        "Send quick satisfaction check"
+      ],
+      "result": "Route happy customers to public review link + schedule future repeat/referral check-in",
+      "tools": "Make.com / n8n, Email / WhatsApp, CRM / Sheets",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q10",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Systematically builds public trust and repeat sales from past customers.",
+      "area": "service"
+    },
+    {
+      "id": "a9",
+      "title": "Automated Staff Onboarding & SOP Copilot",
+      "trigger": "New team member added",
+      "steps": [],
+      "result": "Auto-create access checklist, assign starter docs, and give them an AI chat helper grounded in your SOP folder",
+      "tools": "n8n, OpenAI API, Google Workspace / M365, Slack/Teams",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q11",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q12",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Reduces owner dependency and speeds up training new hires.",
+      "area": "team"
+    },
+    {
+      "id": "a10",
+      "title": "Weekly Executive KPI Digest",
+      "trigger": "Every Monday morning",
+      "steps": [
+        "Pull leads, quotes, revenue, open tasks, and overdue invoices",
+        "Summarize trends in plain English"
+      ],
+      "result": "Deliver to owner via email/WhatsApp",
+      "tools": "n8n, CRM/Sheets, Xero/QuickBooks, OpenAI API, Email/WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q14",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q2",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Gives leadership a 2-minute weekly pulse without manual spreadsheet building.",
+      "area": "systems"
+    }
+  ],
+  "swot": [
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q5",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "Q6",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Repeatable onboarding and clear delivery handoffs give your business a strong operational base to grow on."
+    },
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q13",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "Q14",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Connected systems and automated weekly reporting let you make fast decisions without spreadsheet busywork."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q1",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q3",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "OR"
+        ]
+      },
+      "text": "Scattered enquiry capture and slow manual responses are likely leaking ready-to-buy prospects."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q13",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Frequent copy-pasting between disconnected tools is silently consuming team hours and introducing avoidable errors."
+    },
+    {
+      "quadrant": "opportunity",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q10",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Automating post-delivery reviews and repeat check-ins can unlock warm revenue from customers who already trust you."
+    },
+    {
+      "quadrant": "threat",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q11",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q12",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Heavy owner dependency combined with undocumented processes creates operational fragility and limits how fast you can scale."
+    }
+  ],
+  "websiteChecks": [
+    "Clear headline & value proposition explaining what you do and who you serve within 5 seconds.",
+    "Obvious primary CTA above the fold (request a quote, book a call, or get started).",
+    "Working, mobile-friendly enquiry form with minimal friction and clear next-step expectations.",
+    "Social proof (customer reviews, testimonials, logos, or case examples) near conversion points.",
+    "Fast mobile load speed & HTTPS security (no broken links or hard-to-tap buttons).",
+    "Accessible contact options (email, phone, or chat/WhatsApp) clearly visible on every page."
+  ]
+}

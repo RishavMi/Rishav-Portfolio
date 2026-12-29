@@ -1,0 +1,826 @@
+{
+  "id": "ecommerce",
+  "title": "E-commerce & Retail",
+  "pickerLabel": "E-commerce & Retail",
+  "hook": "Growing store revenue while drowning in manual inventory updates, \"where is my order?\" tickets, and unrecovered carts squeezes profit—automation protects margin on every order.",
+  "areas": [
+    {
+      "id": "marketing",
+      "title": "Marketing & lead gen"
+    },
+    {
+      "id": "sales",
+      "title": "Sales & follow-up"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery & operations"
+    },
+    {
+      "id": "money",
+      "title": "Money"
+    },
+    {
+      "id": "service",
+      "title": "Customer service & retention"
+    },
+    {
+      "id": "team",
+      "title": "Team & owner dependency"
+    },
+    {
+      "id": "systems",
+      "title": "Systems, data & reporting"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "area": "marketing",
+      "prompt": "How do you capture and nurture website visitors who browse but don't buy today?",
+      "options": [
+        {
+          "id": "q1-0",
+          "label": "No email/SMS capture — they just leave",
+          "score": 0,
+          "signal": "Paying for traffic once and losing most visitors"
+        },
+        {
+          "id": "q1-1",
+          "label": "Basic newsletter box, rarely emailed",
+          "score": 1,
+          "signal": "List sits idle"
+        },
+        {
+          "id": "q1-2",
+          "label": "Pop-up captures email; manual campaign blasts sent occasionally",
+          "score": 2,
+          "signal": "Decent list growth, manual follow-up"
+        },
+        {
+          "id": "q1-3",
+          "label": "Automated welcome series, browse abandonment & segmented email/SMS flows",
+          "score": 3,
+          "signal": "Turns one-time traffic into owned audience"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "area": "marketing",
+      "prompt": "How do you create and update product descriptions, ad variations, and seasonal promos?",
+      "options": [
+        {
+          "id": "q2-0",
+          "label": "Written manually product-by-product whenever time allows",
+          "score": 0,
+          "signal": "Slow catalog launches and inconsistent copy"
+        },
+        {
+          "id": "q2-1",
+          "label": "Spreadsheets edited manually across channels",
+          "score": 1,
+          "signal": "High manual effort for multi-channel stores"
+        },
+        {
+          "id": "q2-2",
+          "label": "Templates used manually by marketing/admin",
+          "score": 2,
+          "signal": "Structured, still labor-heavy"
+        },
+        {
+          "id": "q2-3",
+          "label": "AI-assisted product copy, feed sync & scheduled promo workflows",
+          "score": 3,
+          "signal": "Fast merchandising across every channel"
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "area": "sales",
+      "prompt": "What happens when a shopper abandons their checkout or cart?",
+      "options": [
+        {
+          "id": "q3-0",
+          "label": "Nothing — we don't follow up",
+          "score": 0,
+          "signal": "Direct loss of highest-intent shoppers"
+        },
+        {
+          "id": "q3-1",
+          "label": "One default store reminder email",
+          "score": 1,
+          "signal": "Minimal recovery of hesitant buyers"
+        },
+        {
+          "id": "q3-2",
+          "label": "Multi-email cart flow, not tailored by cart value or product",
+          "score": 2,
+          "signal": "Solid baseline recovery"
+        },
+        {
+          "id": "q3-3",
+          "label": "Multi-step cart/checkout recovery (email + SMS/WhatsApp) tailored by value/objections",
+          "score": 3,
+          "signal": "Maximizes checkout conversion automatically"
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "area": "sales",
+      "prompt": "How do you handle pre-purchase product questions (sizing, shipping times, compatibility, wholesale)?",
+      "options": [
+        {
+          "id": "q4-0",
+          "label": "Manual inbox/DM replies when someone checks",
+          "score": 0,
+          "signal": "Shoppers leave before getting an answer"
+        },
+        {
+          "id": "q4-1",
+          "label": "Saved replies pasted manually during work hours",
+          "score": 1,
+          "signal": "Slow outside business hours"
+        },
+        {
+          "id": "q4-2",
+          "label": "Basic FAQ page + live chat staffed manually",
+          "score": 2,
+          "signal": "Helpful, still needs live human coverage"
+        },
+        {
+          "id": "q4-3",
+          "label": "AI-assisted storefront Q\\&A trained on catalog & policies + clean human handoff",
+          "score": 3,
+          "signal": "Instant 24/7 buying help that lifts conversion"
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "area": "delivery",
+      "prompt": "How do orders move from checkout to picking, packing, shipping labels, and tracking?",
+      "options": [
+        {
+          "id": "q5-0",
+          "label": "Copy-pasting addresses manually into carrier sites",
+          "score": 0,
+          "signal": "High error rate and slow fulfillment"
+        },
+        {
+          "id": "q5-1",
+          "label": "Export daily CSV to print shipping labels",
+          "score": 1,
+          "signal": "Daily manual batch bottleneck"
+        },
+        {
+          "id": "q5-2",
+          "label": "Store generates labels; tracking emails or split orders handled manually",
+          "score": 2,
+          "signal": "Mostly smooth, manual exceptions"
+        },
+        {
+          "id": "q5-3",
+          "label": "Automated order routing, label generation, tracking updates & delay alerts",
+          "score": 3,
+          "signal": "Fast, scalable fulfillment with low errors"
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "area": "delivery",
+      "prompt": "How are inventory levels, multi-channel stock, and supplier reorders managed?",
+      "options": [
+        {
+          "id": "q6-0",
+          "label": "Manual stock counts and surprise stockouts",
+          "score": 0,
+          "signal": "Lost sales and oversold orders"
+        },
+        {
+          "id": "q6-1",
+          "label": "Spreadsheet updated manually across store/marketplaces/POS",
+          "score": 1,
+          "signal": "Frequent sync mistakes"
+        },
+        {
+          "id": "q6-2",
+          "label": "Real-time store inventory, but reorders tracked manually",
+          "score": 2,
+          "signal": "Clean stock count, reactive purchasing"
+        },
+        {
+          "id": "q6-3",
+          "label": "Real-time multi-channel inventory sync + automated low-stock reorder alerts/PO drafts",
+          "score": 3,
+          "signal": "Prevents stockouts and overstocking"
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "area": "money",
+      "prompt": "How do payouts, payment fees, refunds, taxes, and COGS reach your accounting software?",
+      "options": [
+        {
+          "id": "q7-0",
+          "label": "Manual month-end spreadsheet from Stripe/Shopify/PayPal statements",
+          "score": 0,
+          "signal": "Hours of reconciliation and margin blindness"
+        },
+        {
+          "id": "q7-1",
+          "label": "Bookkeeper enters summary totals manually each month",
+          "score": 1,
+          "signal": "Lagging financial clarity"
+        },
+        {
+          "id": "q7-2",
+          "label": "Automated sales sync, but fees/refunds/COGS adjusted manually",
+          "score": 2,
+          "signal": "Partial automation"
+        },
+        {
+          "id": "q7-3",
+          "label": "Automated daily payout, fee, tax, refund & COGS reconciliation in accounting",
+          "score": 3,
+          "signal": "Accurate, real-time net profit visibility"
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "area": "money",
+      "prompt": "How are supplier invoices, wholesale/B2B orders, and chargebacks handled?",
+      "options": [
+        {
+          "id": "q8-0",
+          "label": "Tracked in email threads and paid/disputed ad hoc",
+          "score": 0,
+          "signal": "Missed disputes and messy supplier payables"
+        },
+        {
+          "id": "q8-1",
+          "label": "Saved in folders and logged manually",
+          "score": 1,
+          "signal": "Repetitive admin overhead"
+        },
+        {
+          "id": "q8-2",
+          "label": "Standard tracker reviewed weekly",
+          "score": 2,
+          "signal": "Organized, manual execution"
+        },
+        {
+          "id": "q8-3",
+          "label": "Automated invoice capture, B2B payment reminders & instant chargeback evidence pack",
+          "score": 3,
+          "signal": "Protects cash flow and reduces dispute losses"
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "area": "service",
+      "prompt": "How do you handle \"Where is my order?\" (WISMO), returns, and exchanges?",
+      "options": [
+        {
+          "id": "q9-0",
+          "label": "Manual lookup in carrier sites and hand-typed replies for every ticket",
+          "score": 0,
+          "signal": "Support inbox explodes whenever volume grows"
+        },
+        {
+          "id": "q9-1",
+          "label": "Canned email templates, still manually checking tracking & issuing labels",
+          "score": 1,
+          "signal": "High ticket handling time"
+        },
+        {
+          "id": "q9-2",
+          "label": "Self-serve tracking page; returns handled manually via email",
+          "score": 2,
+          "signal": "Cuts some tickets, returns still slow"
+        },
+        {
+          "id": "q9-3",
+          "label": "Self-serve tracking + automated return/exchange portal + AI ticket triage",
+          "score": 3,
+          "signal": "Low support load and high buyer trust"
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "area": "service",
+      "prompt": "How do you drive repeat purchases, product reviews, and VIP loyalty after delivery?",
+      "options": [
+        {
+          "id": "q10-0",
+          "label": "Order delivers and we rarely follow up",
+          "score": 0,
+          "signal": "Stuck paying for new customers every month"
+        },
+        {
+          "id": "q10-1",
+          "label": "One generic review email sent after order",
+          "score": 1,
+          "signal": "Minimal repeat-purchase engine"
+        },
+        {
+          "id": "q10-2",
+          "label": "Occasional manual promo emails to past buyers",
+          "score": 2,
+          "signal": "Untimed, untargeted outreach"
+        },
+        {
+          "id": "q10-3",
+          "label": "Automated post-delivery review ask, replenishment/cross-sell & win-back flows",
+          "score": 3,
+          "signal": "Compounding lifetime value from existing buyers"
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "area": "team",
+      "prompt": "If the store owner steps away during a busy promo week, what breaks?",
+      "options": [
+        {
+          "id": "q11-0",
+          "label": "Almost everything — owner handles ads, support, suppliers & fixes",
+          "score": 0,
+          "signal": "Business depends completely on owner hours"
+        },
+        {
+          "id": "q11-1",
+          "label": "Fulfillment runs, but support escalations and promos need the owner",
+          "score": 1,
+          "signal": "Partial delegation"
+        },
+        {
+          "id": "q11-2",
+          "label": "Team handles daily ops; owner approves promos and big POs",
+          "score": 2,
+          "signal": "Healthy operating rhythm"
+        },
+        {
+          "id": "q11-3",
+          "label": "Documented SOPs + automated alerts let ops, support & marketing run smoothly",
+          "score": 3,
+          "signal": "Ready to scale across products and channels"
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "area": "team",
+      "prompt": "How are support macros, return rules, and fulfillment SOPs kept up to date?",
+      "options": [
+        {
+          "id": "q12-0",
+          "label": "Mostly informal — team asks the owner when unsure",
+          "score": 0,
+          "signal": "Inconsistent customer answers and refunds"
+        },
+        {
+          "id": "q12-1",
+          "label": "Scattered docs or pinned Slack/WhatsApp messages",
+          "score": 1,
+          "signal": "Hard for new staff/VAs to follow"
+        },
+        {
+          "id": "q12-2",
+          "label": "Written SOP folder reviewed occasionally",
+          "score": 2,
+          "signal": "Clear baseline, manual training"
+        },
+        {
+          "id": "q12-3",
+          "label": "Central searchable SOP hub linked to support helpdesk & AI reply drafts",
+          "score": 3,
+          "signal": "Fast onboarding for seasonal or remote staff"
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "area": "systems",
+      "prompt": "How connected are your storefront, POS/marketplaces, email/SMS tool, helpdesk, and accounting?",
+      "options": [
+        {
+          "id": "q13-0",
+          "label": "Disconnected tools — constant CSV exports and copy-paste",
+          "score": 0,
+          "signal": "Heavy operational drag and stale data"
+        },
+        {
+          "id": "q13-1",
+          "label": "Store connects to email; support, inventory & accounting are manual",
+          "score": 1,
+          "signal": "Siloed customer and financial data"
+        },
+        {
+          "id": "q13-2",
+          "label": "Most apps connected natively; custom gaps patched manually",
+          "score": 2,
+          "signal": "Solid core stack"
+        },
+        {
+          "id": "q13-3",
+          "label": "Unified stack syncing orders, customers, stock, support & accounting automatically",
+          "score": 3,
+          "signal": "Clean infrastructure ready for volume spikes"
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "area": "systems",
+      "prompt": "How quickly can you see true contribution margin (revenue minus ad spend, COGS, shipping & returns)?",
+      "options": [
+        {
+          "id": "q14-0",
+          "label": "We mostly watch top-line store sales",
+          "score": 0,
+          "signal": "Risk of scaling unprofitable products or ads"
+        },
+        {
+          "id": "q14-1",
+          "label": "Calculated manually in a spreadsheet once a month",
+          "score": 1,
+          "signal": "Too slow to catch ad or shipping bleed"
+        },
+        {
+          "id": "q14-2",
+          "label": "Weekly manual rollup from store, ad platforms & sheets",
+          "score": 2,
+          "signal": "Good discipline, repetitive work"
+        },
+        {
+          "id": "q14-3",
+          "label": "Automated daily/weekly profit & KPI digest (sales, ROAS, AOV, refunds, low stock)",
+          "score": 3,
+          "signal": "Fast, margin-smart decisions"
+        }
+      ]
+    }
+  ],
+  "automations": [
+    {
+      "id": "a1",
+      "title": "Smart Abandoned Cart & Checkout Recovery",
+      "trigger": "Shopper leaves checkout",
+      "steps": [
+        "Trigger staged email + optional SMS/WhatsApp reminders addressing shipping/FAQ objections"
+      ],
+      "result": "Stops instantly on purchase",
+      "tools": "Make.com / n8n, Shopify/WooCommerce, Klaviyo/HubSpot, WhatsApp/Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q3",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Recovers warm shoppers who were seconds away from buying.",
+      "area": "sales"
+    },
+    {
+      "id": "a2",
+      "title": "AI Pre-Purchase & WISMO Support Assistant",
+      "trigger": "Customer asks order status or product question via email/chat/WhatsApp",
+      "steps": [
+        "Lookup live order/tracking or catalog policy"
+      ],
+      "result": "Draft or send accurate reply; escalate complex cases to human",
+      "tools": "OpenAI API, n8n, Shopify/WooCommerce, Gmail/Helpdesk, WhatsApp",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q4",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q9",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Slashes repetitive \"where is my order?\" and sizing tickets 24/7.",
+      "area": "sales"
+    },
+    {
+      "id": "a3",
+      "title": "Automated Post-Delivery Review & Replenishment Flow",
+      "trigger": "Carrier marks order delivered",
+      "steps": [
+        "Wait X days",
+        "Request product review"
+      ],
+      "result": "Trigger timed cross-sell or restock reminder based on SKU purchased",
+      "tools": "n8n / Make.com, Storefront, Email / WhatsApp, Google Sheets",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q10",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Lifts repeat orders and product social proof without manual campaigns.",
+      "area": "service"
+    },
+    {
+      "id": "a4",
+      "title": "Low-Stock Radar & Supplier PO Drafter",
+      "trigger": "SKU drops below reorder threshold (based on recent sales velocity)",
+      "steps": [],
+      "result": "Alert ops + generate pre-filled supplier purchase order draft in Drive/email",
+      "tools": "n8n, Shopify/WooCommerce, Google Sheets, Gmail / M365",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q6",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Prevents profitable bestsellers from going out of stock unexpectedly.",
+      "area": "delivery"
+    },
+    {
+      "id": "a5",
+      "title": "Automated Order-to-Accounting & Payout Sync",
+      "trigger": "Daily payouts/orders settle",
+      "steps": [
+        "Pull sales, discounts, shipping, payment fees, tax & refunds"
+      ],
+      "result": "Post clean matched summary entries to accounting",
+      "tools": "n8n / Make.com, Shopify/Stripe, Xero/QuickBooks",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q7",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q13",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Ends painful month-end payout reconciliation and clarifies true margin.",
+      "area": "money"
+    },
+    {
+      "id": "a6",
+      "title": "Self-Serve Returns & Exchange Triage Flow",
+      "trigger": "Customer submits return form with order # & reason",
+      "steps": [
+        "Validate return window automatically"
+      ],
+      "result": "Generate return instructions/label or instant store-credit exchange & log reason",
+      "tools": "n8n / Make.com, Storefront, Email, Google Sheets",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q9",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "benefit": "Cuts manual return emails and saves revenue by encouraging exchanges.",
+      "area": "service"
+    },
+    {
+      "id": "a7",
+      "title": "AI Product Listing & Merchandising Helper",
+      "trigger": "New SKU specs added to Google Sheet",
+      "steps": [
+        "AI generates SEO-friendly product description, bullet points, FAQs & ad copy variations"
+      ],
+      "result": "Pushes draft to storefront",
+      "tools": "OpenAI API, n8n, Google Sheets, Shopify/WooCommerce",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q2",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Launches new products and seasonal promos much faster with consistent brand voice.",
+      "area": "marketing"
+    },
+    {
+      "id": "a8",
+      "title": "VIP Customer & Win-Back Alert Engine",
+      "trigger": "Customer crosses repeat-order/spend milestone or lapses past normal reorder window",
+      "steps": [
+        "Tag VIP/At-Risk"
+      ],
+      "result": "Trigger personal thank-you or tailored win-back offer",
+      "tools": "Make.com / n8n, Storefront, HubSpot/CRM, Email/WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q1",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q10",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Nurtures your highest-value buyers automatically.",
+      "area": "marketing"
+    },
+    {
+      "id": "a9",
+      "title": "Shipping Delay Proactive Customer Notifier",
+      "trigger": "Carrier tracking shows transit exception or delay beyond expected window",
+      "steps": [],
+      "result": "Proactively email/WhatsApp buyer with reassurance before they open a ticket",
+      "tools": "n8n, Tracking API / Storefront, Email / WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q5",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q9",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Turns frustrating shipping delays into trust-building moments and cuts angry tickets.",
+      "area": "delivery"
+    },
+    {
+      "id": "a10",
+      "title": "Daily Profit & Store Health Digest",
+      "trigger": "Every morning",
+      "steps": [
+        "Pull yesterday's sales, refunds, ad spend, estimated COGS, open support tickets & low-stock SKUs"
+      ],
+      "result": "Send concise Slack/WhatsApp/email brief",
+      "tools": "n8n, Storefront, Ad APIs / Sheets, OpenAI API, Slack/WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q14",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Keeps the owner focused on true net margin rather than vanity top-line sales.",
+      "area": "systems"
+    }
+  ],
+  "swot": [
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q5",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "Q6",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Automated fulfillment and live inventory control give your store the operational backbone to handle traffic spikes cleanly."
+    },
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q1",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "Q10",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Strong email/SMS capture and post-purchase retention flows protect your store from rising ad acquisition costs."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q3",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Minimal checkout recovery means high-intent shoppers are leaving without a timely nudge to complete their order."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q9",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Manually handling order-status and return tickets will bottleneck your team every time order volume rises."
+    },
+    {
+      "quadrant": "opportunity",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q10",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Automating post-delivery reviews, cross-sells, and replenishment reminders can grow revenue from buyers you already paid to acquire."
+    },
+    {
+      "quadrant": "threat",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q7",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q14",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Tracking only top-line sales while reconciling fees, refunds, and COGS manually risks scaling products that quietly lose money."
+    }
+  ],
+  "websiteChecks": [
+    "Smooth mobile checkout & express payment options (minimal form fields, clear shipping/tax costs upfront).",
+    "Abandoned cart / checkout capture (email/SMS capture early in checkout or exit-intent offer).",
+    "Clear shipping, delivery times, and return/refund policy visible right on product pages.",
+    "Verified customer reviews & star ratings displayed on product pages.",
+    "Fast mobile page speed & clean search/category filtering so shoppers find products in seconds.",
+    "Self-serve order tracking & instant FAQ/chat widget to answer buying questions without leaving the page."
+  ]
+}

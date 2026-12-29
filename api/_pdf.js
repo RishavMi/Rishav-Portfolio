@@ -133,6 +133,28 @@ function drawScore(ui, fonts, report) {
   ui.y -= boxH + 16
 }
 
+function drawHeatmap(ui, fonts, report) {
+  ui.text(report.path === 'personal' ? 'Seven areas of your week' : 'Seven areas of the business', MARGIN, ui.y - 14, 13, fonts.semibold, NAVY)
+  ui.y -= 22
+  for (const area of report.areas || []) {
+    const labelW = 188
+    const barW = ui.contentWidth - labelW - 36
+    ui.text(area.title, MARGIN, ui.y - 10, 8.5, fonts.medium, INK)
+    const barX = MARGIN + labelW
+    ui.page.drawRectangle({ x: barX, y: ui.y - 12, width: barW, height: 8, color: PAPER })
+    ui.page.drawRectangle({
+      x: barX,
+      y: ui.y - 12,
+      width: Math.max(3, (barW * area.score) / 100),
+      height: 8,
+      color: scoreColor(area.score),
+    })
+    ui.text(String(area.score), barX + barW + 6, ui.y - 11, 8.5, fonts.semibold, scoreColor(area.score))
+    ui.y -= 16
+  }
+  ui.y -= 8
+}
+
 function drawFindings(ui, fonts, report) {
   ui.text('Three leaks to fix first', MARGIN, ui.y - 14, 13, fonts.semibold, NAVY)
   ui.y -= 24
@@ -221,8 +243,8 @@ function drawAutomations(ui, fonts, report) {
   ui.text(report.path === 'business' ? 'Top 3 automations' : 'Three setups', MARGIN, ui.y - 14, 13, fonts.semibold, NAVY)
   ui.y -= 22
   for (const item of report.workflows) {
-    const benefit = item.benefit || item.result
-    const lines = wrapText(benefit, fonts.regular, 9, ui.contentWidth - 20)
+    const benefit = `${item.oneLiner || item.trigger || ''} ${item.benefit || item.result || ''}`.trim()
+    const lines = wrapText(benefit, fonts.regular, 9, ui.contentWidth - 20).slice(0, 3)
     const h = 34 + lines.length * 12
     ui.page.drawRectangle({ x: MARGIN, y: ui.y - h, width: ui.contentWidth, height: h, color: PAPER })
     ui.text(`${item.rank}. ${item.title}`, MARGIN + 10, ui.y - 16, 10, fonts.semibold, NAVY)
@@ -246,7 +268,12 @@ function drawAutomations(ui, fonts, report) {
 
 function drawWebsiteCheck(ui, fonts, report) {
   const site = report.siteCheck
-  if (!site || site.skipped) return
+  if (!site || site.skipped) {
+    ui.text('Your website check', MARGIN, ui.y - 14, 13, fonts.semibold, NAVY)
+    ui.y -= 20
+    ui.paragraph('No website was provided, so this page uses your answers only.', { size: 9, color: MUTED, after: 8 })
+    return
+  }
   ui.text('Your website check', MARGIN, ui.y - 14, 13, fonts.semibold, NAVY)
   ui.y -= 20
   ui.paragraph(site.note || site.summary, { size: 8.5, color: MUTED, after: 6 })
@@ -266,10 +293,17 @@ function drawWebsiteCheck(ui, fonts, report) {
   for (const item of missing) {
     ui.paragraph(`${item.label}: ${item.suggestion}`, { size: 8.5, color: MUTED, after: 3 })
   }
+  if (report.websitePriorities?.length) {
+    ui.paragraph(`For this industry, also make these easy to find: ${report.websitePriorities.slice(0, 3).join(' ')}`, {
+      size: 8,
+      color: MUTED,
+      after: 4,
+    })
+  }
 }
 
 function drawPlanAndCta(ui, fonts, report) {
-  ui.text(report.path === 'business' ? '30-day plan' : 'Two-week plan', MARGIN, ui.y - 14, 13, fonts.semibold, NAVY)
+  ui.text('30-day plan', MARGIN, ui.y - 14, 13, fonts.semibold, NAVY)
   ui.y -= 22
   for (const [index, item] of (report.plan30 || []).entries()) {
     ui.paragraph(`${index + 1}. ${item}`, { size: 10, after: 4 })
@@ -277,8 +311,8 @@ function drawPlanAndCta(ui, fonts, report) {
   ui.y -= 6
   const boxH = 118
   ui.page.drawRectangle({ x: MARGIN, y: ui.y - boxH, width: ui.contentWidth, height: boxH, color: NAVY })
-  ui.text('Book a 30-minute call', MARGIN + 16, ui.y - 24, 13, fonts.semibold, WHITE)
-  ui.text('Walk through the first workflow. You leave with a clear next step.', MARGIN + 16, ui.y - 44, 9, fonts.regular, rgb(0.9, 0.93, 0.91))
+  ui.text('Book a free 30-minute Automation Roadmap Call', MARGIN + 16, ui.y - 24, 12, fonts.semibold, WHITE)
+  ui.text('with Rishav. You leave with a clear first step.', MARGIN + 16, ui.y - 42, 9, fonts.regular, rgb(0.9, 0.93, 0.91))
   const linkLabel = 'Open the Calendly booking page'
   ui.text(linkLabel, MARGIN + 16, ui.y - 68, 11, fonts.semibold, rgb(0.72, 0.86, 0.78))
   addLink(ui.page, [MARGIN + 16, ui.y - 72, MARGIN + 16 + fonts.semibold.widthOfTextAtSize(linkLabel, 11), ui.y - 56], CALENDLY)
@@ -325,11 +359,11 @@ export async function buildReportPdf({ report, lead = {}, preparedOn = new Date(
   const ui = createUi(doc, fonts)
   const dateLabel = preparedOn.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   const business = report.path === 'business'
-  const hasSitePage = business && report.siteCheck && !report.siteCheck.skipped
 
   ui.newPage()
   drawHeader(ui, fonts, { report, lead, dateLabel })
   drawScore(ui, fonts, report)
+  drawHeatmap(ui, fonts, report)
   drawFindings(ui, fonts, report)
   drawCost(ui, fonts, report)
 
@@ -337,9 +371,9 @@ export async function buildReportPdf({ report, lead = {}, preparedOn = new Date(
   drawHeader(ui, fonts, { report, lead, dateLabel })
   drawSwot(ui, fonts, report)
   drawAutomations(ui, fonts, report)
-  if (!hasSitePage) drawPlanAndCta(ui, fonts, report)
+  if (!business) drawPlanAndCta(ui, fonts, report)
 
-  if (hasSitePage) {
+  if (business) {
     ui.newPage()
     drawHeader(ui, fonts, { report, lead, dateLabel })
     drawWebsiteCheck(ui, fonts, report)

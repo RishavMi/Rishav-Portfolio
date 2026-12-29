@@ -1,0 +1,829 @@
+{
+  "id": "coaches",
+  "title": "Coaches, Consultants & Training Businesses",
+  "pickerLabel": "Coaches, Consultants & Training Businesses",
+  "hook": "Clients hire you for your expertise, not your inbox admin—automating content repurposing, onboarding, session follow-ups, and billing frees your calendar for high-value work.",
+  "areas": [
+    {
+      "id": "marketing",
+      "title": "Marketing & lead gen"
+    },
+    {
+      "id": "sales",
+      "title": "Sales & follow-up"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery & operations"
+    },
+    {
+      "id": "money",
+      "title": "Money"
+    },
+    {
+      "id": "service",
+      "title": "Customer service & retention"
+    },
+    {
+      "id": "team",
+      "title": "Team & owner dependency"
+    },
+    {
+      "id": "systems",
+      "title": "Systems, data & reporting"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "area": "marketing",
+      "prompt": "How do prospective clients discover you and enter your world before booking a call?",
+      "options": [
+        {
+          "id": "q1-0",
+          "label": "Ad-hoc referrals and occasional social posts with no capture",
+          "score": 0,
+          "signal": "Unpredictable pipeline dependent on active posting"
+        },
+        {
+          "id": "q1-1",
+          "label": "Website contact form or DMs replied to manually",
+          "score": 1,
+          "signal": "High manual effort for unqualified chats"
+        },
+        {
+          "id": "q1-2",
+          "label": "Lead magnet or newsletter exists, followed up manually",
+          "score": 2,
+          "signal": "Good top-of-funnel, weak bridge to calls"
+        },
+        {
+          "id": "q1-3",
+          "label": "Lead magnet/workshop auto-triggers tailored email nurture & application link",
+          "score": 3,
+          "signal": "Warm, pre-sold prospects arriving on your calendar"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "area": "marketing",
+      "prompt": "How do you turn your talks, client insights, or videos into regular content?",
+      "options": [
+        {
+          "id": "q2-0",
+          "label": "Start from a blank page whenever I find spare time",
+          "score": 0,
+          "signal": "Content goes silent whenever client work gets busy"
+        },
+        {
+          "id": "q2-1",
+          "label": "Keep rough notes and write posts manually each week",
+          "score": 1,
+          "signal": "Heavy personal time drain"
+        },
+        {
+          "id": "q2-2",
+          "label": "VA or editor repurposes material via manual email handoffs",
+          "score": 2,
+          "signal": "Helpful support, slow turnaround"
+        },
+        {
+          "id": "q2-3",
+          "label": "Repeatable pipeline turning voice notes/recordings into drafted posts & newsletters",
+          "score": 3,
+          "signal": "Consistent authority with minimal weekly effort"
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "area": "sales",
+      "prompt": "How do you qualify and book discovery calls with potential clients?",
+      "options": [
+        {
+          "id": "q3-0",
+          "label": "Back-and-forth emails/DMs to find a time; anyone can book",
+          "score": 0,
+          "signal": "Calendar fills with poor-fit or unprepared calls"
+        },
+        {
+          "id": "q3-1",
+          "label": "Calendar link shared manually after a few DMs",
+          "score": 1,
+          "signal": "Manual triage before every call"
+        },
+        {
+          "id": "q3-2",
+          "label": "Booking page with basic questions; reminders sent manually",
+          "score": 2,
+          "signal": "Better filtering, manual prep & show-up risk"
+        },
+        {
+          "id": "q3-3",
+          "label": "Application + booking flow with auto-reminders & pre-call prep brief",
+          "score": 3,
+          "signal": "High show-up rate with qualified, ready buyers"
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "area": "sales",
+      "prompt": "What happens after a great discovery call when someone says \"let me think about it\"?",
+      "options": [
+        {
+          "id": "q4-0",
+          "label": "Send a quick email and hope they reply",
+          "score": 0,
+          "signal": "High-ticket deals quietly fade out"
+        },
+        {
+          "id": "q4-1",
+          "label": "Follow up once or twice manually if I remember",
+          "score": 1,
+          "signal": "Leaves warm prospects unclosed"
+        },
+        {
+          "id": "q4-2",
+          "label": "Track in a spreadsheet/CRM and follow up manually",
+          "score": 2,
+          "signal": "Good visibility, takes mental energy"
+        },
+        {
+          "id": "q4-3",
+          "label": "Automated personalized recap, proposal/payment link & staged check-ins",
+          "score": 3,
+          "signal": "Professional close process without feeling pushy"
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "area": "delivery",
+      "prompt": "What happens once a client pays or enrolls in your program or advisory retainer?",
+      "options": [
+        {
+          "id": "q5-0",
+          "label": "Manually email contract, invoice, calendar links, welcome notes & resources",
+          "score": 0,
+          "signal": "Clumsy start that eats hours per new client"
+        },
+        {
+          "id": "q5-1",
+          "label": "Copy-paste from an old welcome email each time",
+          "score": 1,
+          "signal": "Easy to miss links or intake forms"
+        },
+        {
+          "id": "q5-2",
+          "label": "Intake form sent manually; access granted manually",
+          "score": 2,
+          "signal": "Organized, still manual glue work"
+        },
+        {
+          "id": "q5-3",
+          "label": "Payment auto-triggers contract, intake form, portal/folder access & first session link",
+          "score": 3,
+          "signal": "Seamless, premium client onboarding"
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "area": "delivery",
+      "prompt": "How are session notes, action items, and client progress handled between calls?",
+      "options": [
+        {
+          "id": "q6-0",
+          "label": "Handwritten notes or scattered docs; recaps typed manually",
+          "score": 0,
+          "signal": "Post-call admin piles up and details get lost"
+        },
+        {
+          "id": "q6-1",
+          "label": "Manual recap email written after each session",
+          "score": 1,
+          "signal": "Good client care, heavy time cost"
+        },
+        {
+          "id": "q6-2",
+          "label": "Shared client doc updated manually after calls",
+          "score": 2,
+          "signal": "Organized, still manual transcription"
+        },
+        {
+          "id": "q6-3",
+          "label": "Call transcript auto-drafts structured summary, action items & next-call prep",
+          "score": 3,
+          "signal": "Deep client accountability with minimal admin"
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "area": "money",
+      "prompt": "How do you handle proposals, payment plans, failed card retries, and renewals?",
+      "options": [
+        {
+          "id": "q7-0",
+          "label": "Manual invoices and bank transfers chased by hand",
+          "score": 0,
+          "signal": "Awkward money conversations and missed installments"
+        },
+        {
+          "id": "q7-1",
+          "label": "Payment links sent manually for each installment",
+          "score": 1,
+          "signal": "High admin overhead on multi-month plans"
+        },
+        {
+          "id": "q7-2",
+          "label": "Automated recurring billing; failed payments chased manually",
+          "score": 2,
+          "signal": "Smooth baseline, manual recovery"
+        },
+        {
+          "id": "q7-3",
+          "label": "Automated subscriptions/payment plans, smart failed-payment retries & renewal alerts",
+          "score": 3,
+          "signal": "Predictable recurring revenue with zero awkwardness"
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "area": "money",
+      "prompt": "How are business expenses, software subscriptions, and workshop/course revenues tracked?",
+      "options": [
+        {
+          "id": "q8-0",
+          "label": "Bank statements sorted once a year for taxes",
+          "score": 0,
+          "signal": "Blind to real profit and creeping tool costs"
+        },
+        {
+          "id": "q8-1",
+          "label": "Manual spreadsheet updated every few months",
+          "score": 1,
+          "signal": "Lagging financial clarity"
+        },
+        {
+          "id": "q8-2",
+          "label": "Accounting tool connected, receipts categorized manually",
+          "score": 2,
+          "signal": "Clean books, manual maintenance"
+        },
+        {
+          "id": "q8-3",
+          "label": "Automated payout/expense sync with categorized receipts & monthly profit snapshot",
+          "score": 3,
+          "signal": "Effortless financial clarity all year"
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "area": "service",
+      "prompt": "How do you collect client wins, testimonials, and referrals at peak moments?",
+      "options": [
+        {
+          "id": "q9-0",
+          "label": "Rarely ask — feel awkward bringing it up",
+          "score": 0,
+          "signal": "Strong results never become marketing proof"
+        },
+        {
+          "id": "q9-1",
+          "label": "Ask casually on the final call",
+          "score": 1,
+          "signal": "Often forgotten or unreturned"
+        },
+        {
+          "id": "q9-2",
+          "label": "Send a manual feedback form at program end",
+          "score": 2,
+          "signal": "Captures feedback, misses mid-program wins"
+        },
+        {
+          "id": "q9-3",
+          "label": "Automated mid-point & completion win check-ins that prompt testimonials & referrals",
+          "score": 3,
+          "signal": "Steady stream of authentic client proof"
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "area": "service",
+      "prompt": "How do you keep past clients and alumni engaged for renewals, masterminds, or next-tier offers?",
+      "options": [
+        {
+          "id": "q10-0",
+          "label": "Contact fades once the engagement ends",
+          "score": 0,
+          "signal": "Constantly hunting for brand-new clients"
+        },
+        {
+          "id": "q10-1",
+          "label": "Occasional personal check-in when I think of them",
+          "score": 1,
+          "signal": "Warm, inconsistent coverage"
+        },
+        {
+          "id": "q10-2",
+          "label": "Past clients stay on general newsletter only",
+          "score": 2,
+          "signal": "Visible, not tailored to alumni"
+        },
+        {
+          "id": "q10-3",
+          "label": "Automated 30/90-day alumni check-ins + renewal prompts before engagement ends",
+          "score": 3,
+          "signal": "High repeat and referral revenue"
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "area": "team",
+      "prompt": "How much of your week goes to non-coaching/non-consulting admin (scheduling, inbox, formatting, tech)?",
+      "options": [
+        {
+          "id": "q11-0",
+          "label": "Half my week or more — feels like I'm my own full-time assistant",
+          "score": 0,
+          "signal": "Severe cap on billable/creative capacity"
+        },
+        {
+          "id": "q11-1",
+          "label": "8–15 hours/week of repetitive back-office tasks",
+          "score": 1,
+          "signal": "Noticeable drag on growth and energy"
+        },
+        {
+          "id": "q11-2",
+          "label": "A few hours/week; VA or tools cover some basics",
+          "score": 2,
+          "signal": "Manageable, room to streamline"
+        },
+        {
+          "id": "q11-3",
+          "label": "Minimal — automations and clear workflows handle routine admin",
+          "score": 3,
+          "signal": "Time protected for clients and growth"
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "area": "team",
+      "prompt": "If you brought on an assistant, associate coach, or operations helper tomorrow, how ready are your workflows?",
+      "options": [
+        {
+          "id": "q12-0",
+          "label": "Everything lives in my head and inbox",
+          "score": 0,
+          "signal": "Delegation would create more work than it saves"
+        },
+        {
+          "id": "q12-1",
+          "label": "A few scattered notes and recordings",
+          "score": 1,
+          "signal": "Slow handoff and frequent questions"
+        },
+        {
+          "id": "q12-2",
+          "label": "Core processes written down in docs",
+          "score": 2,
+          "signal": "Ready for partial delegation"
+        },
+        {
+          "id": "q12-3",
+          "label": "Clear SOPs, shared templates, and automated workflows ready to hand off",
+          "score": 3,
+          "signal": "Easy to scale delivery or delegate ops"
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "area": "systems",
+      "prompt": "How connected are your email list, calendar, CRM, course/community platform, and payment tool?",
+      "options": [
+        {
+          "id": "q13-0",
+          "label": "Patchwork of tools — I manually add/remove clients everywhere",
+          "score": 0,
+          "signal": "Access errors and wasted admin time"
+        },
+        {
+          "id": "q13-1",
+          "label": "One or two links work; most updates are manual",
+          "score": 1,
+          "signal": "Fragile setup"
+        },
+        {
+          "id": "q13-2",
+          "label": "Core enrollment synced; CRM and reporting manual",
+          "score": 2,
+          "signal": "Solid baseline"
+        },
+        {
+          "id": "q13-3",
+          "label": "Connected stack where payment/booking updates CRM, access, and onboarding automatically",
+          "score": 3,
+          "signal": "Clean, low-maintenance solo/boutique stack"
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "area": "systems",
+      "prompt": "Do you track key business numbers weekly (leads, calls booked, close rate, active revenue, renewals)?",
+      "options": [
+        {
+          "id": "q14-0",
+          "label": "No — mostly look at my calendar and bank balance",
+          "score": 0,
+          "signal": "Hard to spot pipeline dips before revenue drops"
+        },
+        {
+          "id": "q14-1",
+          "label": "Check occasionally across Stripe, calendar, and email tool",
+          "score": 1,
+          "signal": "Scattered, reactive view"
+        },
+        {
+          "id": "q14-2",
+          "label": "Manual monthly spreadsheet review",
+          "score": 2,
+          "signal": "Good habit, manual effort"
+        },
+        {
+          "id": "q14-3",
+          "label": "Automated weekly business pulse (new leads, calls, revenue, upcoming renewals)",
+          "score": 3,
+          "signal": "Calm, predictable solo/firm growth"
+        }
+      ]
+    }
+  ],
+  "automations": [
+    {
+      "id": "a1",
+      "title": "Qualified Application → Discovery Call & Prep Brief",
+      "trigger": "Prospect fills short application",
+      "steps": [
+        "Scores fit",
+        "Sends calendar link + automated reminders"
+      ],
+      "result": "Compiles 1-page pre-call brief for you before the meeting",
+      "tools": "n8n / Make.com, Typeform/Tally, Calendly, HubSpot/Sheets, OpenAI API",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q3",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Protects your calendar from poor-fit calls and boosts show-up rates.",
+      "area": "sales"
+    },
+    {
+      "id": "a2",
+      "title": "Instant Paid-to-Onboarded Client Flow",
+      "trigger": "Stripe payment or signed agreement",
+      "steps": [],
+      "result": "Auto-send welcome email, intake questionnaire, shared client folder, portal access & booking link for Session 1",
+      "tools": "n8n / Make.com, Stripe, Google Workspace / M365, Notion/Drive",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q5",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q13",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Delivers a polished, high-trust onboarding experience with zero manual emails.",
+      "area": "delivery"
+    },
+    {
+      "id": "a3",
+      "title": "AI Session Recap & Action-Item Assistant",
+      "trigger": "Coaching/consulting call ends",
+      "steps": [
+        "Pull transcript",
+        "AI drafts clean recap, client homework, key insights & next-session agenda"
+      ],
+      "result": "Ready for 1-minute review & send",
+      "tools": "OpenAI API, n8n, Zoom/Meet transcript, Google Docs, Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q6",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Gives clients standout accountability while reclaiming post-call admin hours.",
+      "area": "delivery"
+    },
+    {
+      "id": "a4",
+      "title": "Voice-Note / Recording → Content Repurposing Pipeline",
+      "trigger": "Drop a 3-minute voice memo or workshop clip into a folder/Telegram",
+      "steps": [],
+      "result": "AI transcribes and drafts LinkedIn post, newsletter section & short-form outline",
+      "tools": "OpenAI API, n8n, Telegram/WhatsApp/Drive, Google Docs",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q2",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Keeps your thought leadership active every week without staring at a blank page.",
+      "area": "marketing"
+    },
+    {
+      "id": "a5",
+      "title": "Post-Call Proposal & Warm Follow-Up Sequence",
+      "trigger": "Discovery call marked \"Proposal Sent\"",
+      "steps": [
+        "Send tailored recap + 1-click sign & pay link"
+      ],
+      "result": "Automated gentle check-ins at Day 3, 7, 14 until closed",
+      "tools": "Make.com / n8n, HubSpot / Sheets, PandaDoc/Stripe, Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q4",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Closes more \"let me think about it\" prospects without manual chasing.",
+      "area": "sales"
+    },
+    {
+      "id": "a6",
+      "title": "Failed Payment & Renewal Protection Flow",
+      "trigger": "Subscription/installment fails OR retainer enters final 30 days",
+      "steps": [
+        "Send friendly card-update link or renewal check-in booking link"
+      ],
+      "result": "Notify you only if unresolved",
+      "tools": "n8n / Make.com, Stripe, Email / WhatsApp, Google Sheets",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q7",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q10",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Protects recurring cash flow and removes awkward billing follow-ups.",
+      "area": "money"
+    },
+    {
+      "id": "a7",
+      "title": "Automated Client Win & Testimonial Harvester",
+      "trigger": "Mid-program milestone or final session completes",
+      "steps": [
+        "Send short 3-question win reflection form"
+      ],
+      "result": "Happy responses trigger testimonial/video ask & referral prompt",
+      "tools": "Make.com / n8n, Tally/Forms, Google Sheets, Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q9",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Captures authentic client stories right when results are freshest.",
+      "area": "service"
+    },
+    {
+      "id": "a8",
+      "title": "Lead Magnet / Workshop → Segmented Nurture Bridge",
+      "trigger": "Visitor downloads resource or registers for webinar",
+      "steps": [
+        "Tag interest area in CRM"
+      ],
+      "result": "Deliver helpful 4-part email sequence inviting qualified readers to book a call",
+      "tools": "Make.com / n8n, HubSpot / Email tool, Google Sheets",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q1",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Builds a steady stream of warm calls even during weeks you're heads-down delivering.",
+      "area": "marketing"
+    },
+    {
+      "id": "a9",
+      "title": "Client Knowledge Base & Q\\&A Helper",
+      "trigger": "Past/current client asks a recurring question about your framework or resources",
+      "steps": [
+        "AI searches your worksheets/playbooks"
+      ],
+      "result": "Drafts accurate response with resource links",
+      "tools": "OpenAI API, n8n, Google Drive / Notion, Email / Slack",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q11",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q12",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Scales client support between sessions without adding personal inbox load.",
+      "area": "team"
+    },
+    {
+      "id": "a10",
+      "title": "Monday Solo/Boutique CEO Pulse",
+      "trigger": "Every Monday",
+      "steps": [
+        "Pull new subscribers, discovery calls booked, active clients, collected revenue, and renewals due in 30 days"
+      ],
+      "result": "Email/WhatsApp 1-page brief",
+      "tools": "n8n, Stripe, Calendar, HubSpot/Sheets, Email/WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q14",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Replaces scattered app-checking with one calm weekly overview.",
+      "area": "systems"
+    }
+  ],
+  "swot": [
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q5",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "Q6",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Automated onboarding and structured session follow-ups create a high-touch client experience without drowning your week in admin."
+    },
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q1",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "Q2",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "A repeatable content and lead-nurture engine gives you steady inbound demand instead of feast-or-famine bursts."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q11",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Repetitive scheduling, inbox, and post-call admin are absorbing hours that belong to high-value client work or business growth."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q4",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q7",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "OR"
+        ]
+      },
+      "text": "Manual follow-up on open proposals and payment plans is creating avoidable revenue friction."
+    },
+    {
+      "quadrant": "opportunity",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q9",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q10",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "OR"
+        ]
+      },
+      "text": "Adding automated win check-ins and alumni renewal triggers is a fast way to generate referrals and repeat engagements from happy clients."
+    },
+    {
+      "quadrant": "threat",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q12",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Because your workflows live mostly in your head and inbox, scaling capacity or bringing on support staff will be slow until core processes are systematized."
+    }
+  ],
+  "websiteChecks": [
+    "Crystal-clear positioning statement (who you work with, the problem you solve, and the transformation).",
+    "Low-friction primary CTA (apply/book a discovery call) plus a secondary lead magnet for visitors not ready to buy today.",
+    "Specific client testimonials, case studies, and credentials placed near booking CTAs.",
+    "Clear overview of how you work (1:1 advisory, group program, workshops, or retainers) so prospects self-qualify.",
+    "Fast, uncluttered mobile layout with direct calendar/application integration (not a dead-end \"email me\" link).",
+    "Accessible proof of expertise (articles, podcast/video clips, or sample frameworks)."
+  ]
+}

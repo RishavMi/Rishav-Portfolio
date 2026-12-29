@@ -17,7 +17,7 @@ export default function AuditPage() {
             See where time, leads, and daily work are slipping.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-[var(--color-muted)]">
-            Start with personal work or a business and team. Answer a short set of questions, preview the result, then unlock a full report built only from your answers.
+            Start with personal work or a business. Pick the closest industry, answer a short set of questions, then unlock a report on all seven areas.
           </p>
           <div className="mx-auto mt-8 max-w-3xl">
             <AuditQuiz />

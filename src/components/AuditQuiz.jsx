@@ -103,14 +103,19 @@ export default function AuditQuiz() {
 
   function update(field, value) {
     setAnswers((current) => {
-      if (field === 'path' && current.path && current.path !== value) {
-        return { ...emptyAnswers(), path: value }
+      if (field === 'path' && current.path && current.path !== value) return { ...emptyAnswers(), path: value }
+      if (field === 'industry' && current.industry && current.industry !== value) {
+        return { ...current, industry: value, scores: {} }
       }
       return { ...current, [field]: value }
     })
   }
 
   function selectSingle(id) {
+    if (question.id?.startsWith('Q') || question.id?.startsWith('PQ')) {
+      setAnswers((current) => ({ ...current, scores: { ...current.scores, [question.id]: id } }))
+      return
+    }
     update(question.id, id)
   }
 
@@ -138,13 +143,11 @@ export default function AuditQuiz() {
   async function unlockReport(event) {
     event.preventDefault()
     if (gate.hp) return
-
     const nextErrors = {}
     if (gate.name.trim().length < 2) nextErrors.name = 'Please enter your name.'
     if (!isEmail(gate.email.trim())) nextErrors.email = 'Please enter a valid email.'
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
-
     setStatus('sending')
     const result = await submitLead(leadPayload(report, gate, answers, { stage: 'initial' }), session)
     setStatus(result.ok ? 'sent' : 'error')
@@ -198,6 +201,8 @@ export default function AuditQuiz() {
     }
   }
 
+  const selectedId = question?.id?.startsWith('Q') || question?.id?.startsWith('PQ') ? answers.scores?.[question.id] : answers[question?.id]
+
   if (step < questions.length) {
     return (
       <section className="card p-5 sm:p-7" aria-labelledby="audit-question">
@@ -228,12 +233,7 @@ export default function AuditQuiz() {
                 value={answers.website}
                 disabled={answers.websiteSkip}
                 onChange={(e) => {
-                  setAnswers((current) => ({
-                    ...current,
-                    websiteSkip: false,
-                    website: e.target.value,
-                    siteCheck: null,
-                  }))
+                  setAnswers((current) => ({ ...current, websiteSkip: false, website: e.target.value, siteCheck: null }))
                   siteCheckUrl.current = ''
                 }}
               />
@@ -258,18 +258,22 @@ export default function AuditQuiz() {
           </div>
         )}
 
-        {question.type !== 'capacity' && question.type !== 'website' && (
+        {(question.type === 'single' || question.type === 'multi' || question.type === 'volume' || question.type === 'admin') && (
           <div className="mt-6 grid gap-3" role={question.type === 'multi' ? 'group' : 'radiogroup'} aria-labelledby="audit-question">
             {question.options.map((option) => {
-              const selected =
-                question.type === 'multi' ? (answers[question.id] || []).includes(option.id) : answers[question.id] === option.id
+              const selected = question.type === 'multi' ? (answers[question.id] || []).includes(option.id) : question.type === 'volume' ? answers.customers === option.id : question.type === 'admin' ? answers.hours === option.id : selectedId === option.id
               return (
                 <button
                   key={option.id}
                   type="button"
                   className="choice min-h-14"
                   aria-pressed={selected}
-                  onClick={() => (question.type === 'multi' ? toggleMulti(option.id) : selectSingle(option.id))}
+                  onClick={() => {
+                    if (question.type === 'multi') toggleMulti(option.id)
+                    else if (question.type === 'volume') update('customers', option.id)
+                    else if (question.type === 'admin') update('hours', option.id)
+                    else selectSingle(option.id)
+                  }}
                 >
                   <span className="font-semibold">{option.label}</span>
                   {option.detail && <span className="text-sm text-[var(--color-muted)]">{option.detail}</span>}
@@ -279,90 +283,79 @@ export default function AuditQuiz() {
           </div>
         )}
 
-        {question.type === 'capacity' && (
-          <div className="mt-6 grid gap-6">
-            <fieldset>
-              <legend className="mb-3 text-sm font-semibold">Hours a week the team spends on manual admin</legend>
-              <div className="grid gap-3">
-                {question.hoursOptions.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    className="choice min-h-14"
-                    aria-pressed={answers.hours === option.id}
-                    onClick={() => update('hours', option.id)}
-                  >
-                    <span className="font-semibold">{option.label}</span>
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            <div>
-              <p className="mb-3 text-sm font-semibold">
-                What is an hour of team time worth to you? <span className="font-normal text-[var(--color-muted)]">(optional)</span>
-              </p>
-              <div className="grid gap-3 sm:grid-cols-[0.7fr_1.3fr]">
-                <label className="block">
-                  <span className="mb-1.5 block text-sm">Currency</span>
-                  <input
-                    className="field"
-                    name="currency"
-                    placeholder="Any currency"
-                    value={answers.currency}
-                    disabled={answers.skipHourlyValue}
-                    onChange={(e) => update('currency', e.target.value)}
-                  />
-                </label>
-                <label className="block">
-                  <span className="mb-1.5 block text-sm">Hourly value</span>
-                  <input
-                    className="field"
-                    name="hourlyValue"
-                    inputMode="decimal"
-                    placeholder="Your own number"
-                    value={answers.hourlyValue}
-                    disabled={answers.skipHourlyValue}
-                    onChange={(e) => {
-                      update('skipHourlyValue', false)
-                      update('hourlyValue', e.target.value)
-                    }}
-                  />
-                </label>
-              </div>
-              <button
-                type="button"
-                className="choice mt-3 min-h-12"
-                aria-pressed={answers.skipHourlyValue}
-                onClick={() => {
-                  setAnswers((current) => ({
-                    ...current,
-                    skipHourlyValue: !current.skipHourlyValue,
-                    hourlyValue: current.skipHourlyValue ? current.hourlyValue : '',
-                    currency: current.skipHourlyValue ? current.currency : '',
-                  }))
+        {question.type === 'volume' && (
+          <div className="mt-5 grid gap-3 sm:grid-cols-[0.7fr_1.3fr]">
+            <label className="block">
+              <span className="mb-1.5 block text-sm">Currency (optional)</span>
+              <input className="field" name="currency" placeholder="Any currency" value={answers.currency} disabled={answers.skipCustomerValue} onChange={(e) => update('currency', e.target.value)} />
+            </label>
+            <label className="block">
+              <span className="mb-1.5 block text-sm">Value of one customer or job (optional)</span>
+              <input
+                className="field"
+                name="customerValue"
+                inputMode="decimal"
+                placeholder="Your own number"
+                value={answers.customerValue}
+                disabled={answers.skipCustomerValue}
+                onChange={(e) => {
+                  update('skipCustomerValue', false)
+                  update('customerValue', e.target.value)
                 }}
-              >
-                <span className="font-semibold">Skip this number</span>
-              </button>
-            </div>
+              />
+            </label>
+            <button
+              type="button"
+              className="choice min-h-12 sm:col-span-2"
+              aria-pressed={answers.skipCustomerValue}
+              onClick={() =>
+                setAnswers((current) => ({
+                  ...current,
+                  skipCustomerValue: !current.skipCustomerValue,
+                  customerValue: current.skipCustomerValue ? current.customerValue : '',
+                }))
+              }
+            >
+              <span className="font-semibold">Skip the customer value</span>
+            </button>
+          </div>
+        )}
 
-            <fieldset>
-              <legend className="mb-3 text-sm font-semibold">#1 growth goal</legend>
-              <div className="grid gap-3">
-                {question.goalOptions.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    className="choice min-h-14"
-                    aria-pressed={answers.goal === option.id}
-                    onClick={() => update('goal', option.id)}
-                  >
-                    <span className="font-semibold">{option.label}</span>
-                  </button>
-                ))}
-              </div>
-            </fieldset>
+        {question.type === 'admin' && (
+          <div className="mt-5 grid gap-3 sm:grid-cols-[0.7fr_1.3fr]">
+            <label className="block">
+              <span className="mb-1.5 block text-sm">Currency (optional)</span>
+              <input className="field" name="hourlyCurrency" placeholder="Any currency" value={answers.currency} disabled={answers.skipHourlyValue} onChange={(e) => update('currency', e.target.value)} />
+            </label>
+            <label className="block">
+              <span className="mb-1.5 block text-sm">Hourly value of team time (optional)</span>
+              <input
+                className="field"
+                name="hourlyValue"
+                inputMode="decimal"
+                placeholder="Your own number"
+                value={answers.hourlyValue}
+                disabled={answers.skipHourlyValue}
+                onChange={(e) => {
+                  update('skipHourlyValue', false)
+                  update('hourlyValue', e.target.value)
+                }}
+              />
+            </label>
+            <button
+              type="button"
+              className="choice min-h-12 sm:col-span-2"
+              aria-pressed={answers.skipHourlyValue}
+              onClick={() =>
+                setAnswers((current) => ({
+                  ...current,
+                  skipHourlyValue: !current.skipHourlyValue,
+                  hourlyValue: current.skipHourlyValue ? current.hourlyValue : '',
+                }))
+              }
+            >
+              <span className="font-semibold">Skip this number</span>
+            </button>
           </div>
         )}
 
@@ -392,27 +385,24 @@ export default function AuditQuiz() {
               <p className="mt-2">{preview.slip}</p>
             </article>
           )}
-          {answers.path === 'business' && !answers.websiteSkip && answers.website && siteCheckStatus === 'checking' && (
-            <p className="mt-4 text-sm text-[var(--color-muted)]">Checking your homepage in the background…</p>
-          )}
           <article className="mt-4 rounded-2xl border border-[var(--color-line)] bg-white p-5">
             <p className="text-sm font-semibold text-[var(--color-accent)]">First recommended move</p>
             <h3 className="mt-2 font-serif text-2xl tracking-tight">{preview.firstWorkflow.title}</h3>
-            <p className="mt-3 text-[var(--color-muted)]">{preview.firstWorkflow.result}</p>
+            <p className="mt-3 text-[var(--color-muted)]">{preview.firstWorkflow.benefit}</p>
           </article>
+          {answers.path === 'business' && !answers.websiteSkip && answers.website && siteCheckStatus === 'checking' && (
+            <p className="mt-4 text-sm text-[var(--color-muted)]">Checking your website in the background…</p>
+          )}
           <div className="preview-lock mt-4 rounded-2xl border border-dashed border-[var(--color-line)] p-5">
             <p className="font-semibold">The full report is ready</p>
             <p className="mt-2 text-sm text-[var(--color-muted)]">
-              Unlock the area scores, the remaining recommendations, the roadmap, and how we would do this together. Enter your name and email to see it on this page.
+              Unlock the seven-area scores, the remaining recommendations, and the 30-day plan. Enter your name and email to see it on this page.
             </p>
           </div>
         </section>
 
         <form className="card p-5 sm:p-7" onSubmit={unlockReport} noValidate>
           <h2 className="font-serif text-2xl tracking-tight">Get the full report</h2>
-          <p className="mt-2 text-sm text-[var(--color-muted)]">
-            The full report stays on this page after you submit. The same report content is included if a copy is emailed.
-          </p>
           <label className="mt-5 block">
             <span className="mb-1.5 block text-sm font-semibold">Name</span>
             <input className="field" name="name" autoComplete="name" value={gate.name} onChange={(e) => setGate((current) => ({ ...current, name: e.target.value }))} />
@@ -451,9 +441,7 @@ export default function AuditQuiz() {
               <a className="font-semibold underline" href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>{' '}
-              or{' '}
-              <BookingLink className="font-semibold underline">book a call</BookingLink>
-              .
+              or <BookingLink className="font-semibold underline">book a call</BookingLink>.
             </p>
           )}
         </form>
