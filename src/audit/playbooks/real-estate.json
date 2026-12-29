@@ -71,7 +71,8 @@
           "finding": "All portal, web, and ad leads flow automatically into one CRM with source tags. Zero dropped enquiries and clear source data.",
           "note": "All portal web and ad leads"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q2",
@@ -110,7 +111,8 @@
           "finding": "Listing details auto-generate draft copy, social assets, and buyer alert emails. Fast, consistent launch for every property.",
           "note": "Listing details auto-generate draft copy social"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q3",
@@ -149,7 +151,8 @@
           "finding": "Instant SMS/WhatsApp/email reply asking 2–3 qualifying questions + call link. Immediate engagement 24/7 while you're in appointments.",
           "note": "Instant SMS/WhatsApp/email reply asking 2 3"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q4",
@@ -188,7 +191,8 @@
           "finding": "Automated segmented nurture (buyer alerts / seller market updates) + CRM tasks. Top-of-mind the exact week they are ready.",
           "note": "Automated segmented nurture buyer alerts /"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q5",
@@ -227,7 +231,8 @@
           "finding": "Automated showing confirmations, instant post-viewing feedback & weekly seller digest. Impressed sellers with far less phone tag.",
           "note": "Automated showing confirmations instant post-viewing feedback"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q6",
@@ -266,7 +271,8 @@
           "finding": "Automated transaction workflow sending milestone alerts to clients, lenders & team. Smooth, predictable closings at scale.",
           "note": "Automated transaction workflow sending milestone alerts"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q7",
@@ -305,7 +311,8 @@
           "finding": "Automated deal-to-accounting log tracking commission, splits, and listing expenses. Real-time net profit and tax readiness.",
           "note": "Automated deal-to-accounting log tracking commission splits"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q8",
@@ -344,7 +351,8 @@
           "finding": "Auto-extracted invoice filing tied to each property address in accounting. Effortless expense capture per listing.",
           "note": "Auto-extracted invoice filing tied each property"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q9",
@@ -383,7 +391,8 @@
           "finding": "Automated closing-anniversary, home-value check-in, and referral touchpoints. Steady stream of repeat and referral deals.",
           "note": "Automated closing-anniversary home-value check-in referral touchpoints"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q10",
@@ -422,7 +431,8 @@
           "finding": "Automated post-closing celebration message with direct review links + reminder. Compounding local authority on every deal.",
           "note": "Automated post-closing celebration message direct review"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q11",
@@ -461,7 +471,8 @@
           "finding": "Automated lead routing with SLA timer (reassigns if untouched) & daily priority list. Consistent speed and accountability.",
           "note": "Automated lead routing with SLA timer"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q12",
@@ -500,7 +511,8 @@
           "finding": "Step-by-step SOPs paired with automated task templates for every deal stage. Easy to plug in a VA, TC, or new agent.",
           "note": "Step-by-step SOPs paired with automated task"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q13",
@@ -539,7 +551,8 @@
           "finding": "Two-way automated sync keeping every lead, note, and past client in one CRM. High-value, monetizable relationship asset.",
           "note": "Two-way automated sync keeping every lead"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q14",
@@ -578,7 +591,8 @@
           "finding": "Automated weekly brokerage/agent scorecard by lead source and stage. Clear data on where commissions come from.",
           "note": "Automated weekly brokerage/agent scorecard lead source"
         }
-      ]
+      ],
+      "core": false
     }
   ],
   "automations": [

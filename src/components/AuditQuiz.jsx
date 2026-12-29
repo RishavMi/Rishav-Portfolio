@@ -2,8 +2,10 @@ import { useMemo, useRef, useState } from 'react'
 import { CONTACT_EMAIL } from '../config'
 import {
   buildReport,
+  deepQuestionsFor,
   emptyAnswers,
   isAuditComplete,
+  isDeepAuditComplete,
   isQuestionAnswered,
   questionsFor,
   summarizeReport,
@@ -60,12 +62,18 @@ export default function AuditQuiz() {
   const [downloadStatus, setDownloadStatus] = useState('idle')
   const [pdfFile, setPdfFile] = useState({ base64: '', name: '' })
   const [siteCheckStatus, setSiteCheckStatus] = useState('idle')
+  const [deepening, setDeepening] = useState(false)
+  const [deepStep, setDeepStep] = useState(0)
+  const [deepStatus, setDeepStatus] = useState('idle')
   const siteCheckUrl = useRef('')
 
   const questions = questionsFor(answers)
-  const question = questions[step]
+  const deepQuestions = deepQuestionsFor(answers)
+  const activeQuestions = deepening ? deepQuestions : questions
+  const activeStep = deepening ? deepStep : step
+  const question = activeQuestions[activeStep]
   const report = useMemo(() => (isAuditComplete(answers) ? buildReport(answers) : null), [answers])
-  const progress = Math.round(((step + 1) / questions.length) * 100)
+  const progress = Math.round(((activeStep + 1) / Math.max(activeQuestions.length, 1)) * 100)
 
   function startSiteCheck(website) {
     const url = String(website || '').trim()
@@ -105,7 +113,7 @@ export default function AuditQuiz() {
     setAnswers((current) => {
       if (field === 'path' && current.path && current.path !== value) return { ...emptyAnswers(), path: value }
       if (field === 'industry' && current.industry && current.industry !== value) {
-        return { ...current, industry: value, scores: {} }
+        return { ...current, industry: value, scores: {}, deepAudit: false }
       }
       return { ...current, [field]: value }
     })
@@ -128,14 +136,53 @@ export default function AuditQuiz() {
     })
   }
 
+  async function finishDeepAudit(nextAnswers) {
+    const nextReport = buildReport(nextAnswers)
+    setDeepStatus('sending')
+    setPdfFile({ base64: '', name: '' })
+    const result = await submitLead(
+      leadPayload(nextReport, gate, nextAnswers, {
+        stage: 'followup',
+        leadId: session.leadId,
+        deepAudit: true,
+        message: `deep audit completed. ${nextReport.title}. ${nextReport.scoreLabel}: ${nextReport.overall}/100.`,
+      }),
+      session,
+    )
+    setDeepStatus(result.ok ? 'sent' : 'error')
+    if (result.ok) {
+      setEmailStatus(result.reportEmailed ? 'sent' : 'idle')
+      if (result.pdfBase64) setPdfFile({ base64: result.pdfBase64, name: result.pdfName || 'audit-report.pdf' })
+    }
+    setDeepening(false)
+  }
+
   function goNext() {
     if (!isQuestionAnswered(question, answers)) return
     if (question.id === 'website' && !answers.websiteSkip) startSiteCheck(answers.website)
+    if (deepening) {
+      if (deepStep < deepQuestions.length - 1) {
+        setDeepStep((value) => value + 1)
+        return
+      }
+      const nextAnswers = { ...answers, deepAudit: true }
+      setAnswers(nextAnswers)
+      finishDeepAudit(nextAnswers)
+      return
+    }
     if (step < questions.length - 1) setStep((value) => value + 1)
     else setStep(questions.length)
   }
 
   function goBack() {
+    if (deepening) {
+      if (deepStep === 0) {
+        setDeepening(false)
+        return
+      }
+      setDeepStep((value) => value - 1)
+      return
+    }
     if (step === 0) return
     setStep((value) => value - 1)
   }
@@ -163,7 +210,10 @@ export default function AuditQuiz() {
       leadPayload(report, gate, answers, {
         stage: 'followup',
         leadId: session.leadId,
-        message: `Please email this ${report.title} to ${gate.email.trim()}.`,
+        deepAudit: Boolean(answers.deepAudit),
+        message: answers.deepAudit
+          ? `deep audit completed. Please email this ${report.title} to ${gate.email.trim()}.`
+          : `Please email this ${report.title} to ${gate.email.trim()}.`,
       }),
       session,
     )
@@ -202,19 +252,25 @@ export default function AuditQuiz() {
   }
 
   const selectedId = question?.id?.startsWith('Q') || question?.id?.startsWith('PQ') ? answers.scores?.[question.id] : answers[question?.id]
+  const showingQuiz = deepening || step < questions.length
 
-  if (step < questions.length) {
+  if (showingQuiz && question) {
     return (
       <section className="card p-5 sm:p-7" aria-labelledby="audit-question">
         <div className="flex items-center justify-between gap-3 text-sm text-[var(--color-muted)]">
           <p>
-            Question {step + 1} of {questions.length}
+            {deepening ? 'Deeper question' : 'Question'} {activeStep + 1} of {activeQuestions.length}
           </p>
           <p>{progress}%</p>
         </div>
         <div className="progress-track mt-3" aria-hidden="true">
           <div className="progress-bar" style={{ width: `${progress}%` }} />
         </div>
+        {deepening && (
+          <p className="mt-4 text-sm text-[var(--color-muted)]">
+            Optional. These extra answers make the seven-area scores, findings, and PDF more precise.
+          </p>
+        )}
         <h2 id="audit-question" className="section-title mt-6 text-3xl">
           {question.prompt}
         </h2>
@@ -360,11 +416,17 @@ export default function AuditQuiz() {
         )}
 
         <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-          <button type="button" className="btn btn-secondary" onClick={goBack} disabled={step === 0}>
-            Back
+          <button type="button" className="btn btn-secondary" onClick={goBack} disabled={!deepening && step === 0}>
+            {deepening && deepStep === 0 ? 'Back to report' : 'Back'}
           </button>
-          <button type="button" className="btn btn-primary" onClick={goNext} disabled={!isQuestionAnswered(question, answers)}>
-            {answers.path && step === questions.length - 1 ? 'See preview' : 'Continue'}
+          <button type="button" className="btn btn-primary" onClick={goNext} disabled={!isQuestionAnswered(question, answers) || deepStatus === 'sending'}>
+            {deepening && activeStep === activeQuestions.length - 1
+              ? deepStatus === 'sending'
+                ? 'Updating report…'
+                : 'Update my report'
+              : answers.path && !deepening && step === questions.length - 1
+                ? 'See preview'
+                : 'Continue'}
           </button>
         </div>
       </section>
@@ -455,8 +517,15 @@ export default function AuditQuiz() {
       lead={gate}
       emailStatus={emailStatus}
       downloadStatus={downloadStatus}
+      deepStatus={deepStatus}
+      canDeepen={!isDeepAuditComplete(answers)}
       onEmailReport={emailReport}
       onDownloadPdf={downloadPdf}
+      onDeepen={() => {
+        setDeepening(true)
+        setDeepStep(0)
+        setDeepStatus('idle')
+      }}
     />
   )
 }

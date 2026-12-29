@@ -89,6 +89,7 @@ function validate(payload, now) {
       quizAnswers: trim(payload.quizAnswers, 8000),
       topOpportunities: trim(payload.topOpportunities, 4000),
       reportSummary: trim(payload.reportSummary, 12000),
+      deepAudit: Boolean(payload.deepAudit || payload.answers?.deepAudit),
       utmSource: trim(payload.utmSource, 120),
       utmMedium: trim(payload.utmMedium, 120),
       utmCampaign: trim(payload.utmCampaign, 120),
@@ -131,7 +132,7 @@ async function appendSheet(lead, env, fetchImpl) {
       timezone: lead.timezone,
       meetingWindow: lead.meetingWindow,
       serviceInterest: lead.serviceInterest,
-      message: `[${lead.stage}${lead.leadId ? ` ${lead.leadId}` : ''}] ${lead.message}`.trim(),
+      message: `[${lead.deepAudit ? 'deep audit completed' : lead.stage}${lead.leadId ? ` ${lead.leadId}` : ''}] ${lead.message}`.trim(),
       quizAnswers: lead.quizAnswers,
       topOpportunities: lead.topOpportunities,
       utmSource: lead.utmSource,
@@ -151,7 +152,8 @@ async function sendTelegram(lead, env, fetchImpl) {
   if (!token || !chatId) return { skipped: true }
 
   const lines = [
-    `New ${lead.source} lead (${lead.stage})`,
+    lead.deepAudit ? 'HOT LEAD — deep audit completed' : `New ${lead.source} lead (${lead.stage})`,
+    lead.deepAudit ? `Source: ${lead.source} (${lead.stage})` : '',
     `Name: ${lead.name}`,
     `Email: ${lead.email}`,
     lead.phone ? `Phone: ${lead.phone}` : '',
@@ -193,11 +195,13 @@ function notifyParams(lead) {
   return {
     name: lead.name,
     email: lead.email,
-    title:
-      lead.source === 'audit'
+    title: lead.deepAudit
+      ? `HOT LEAD: deep audit completed — ${lead.name}`
+      : lead.source === 'audit'
         ? `AI automation audit from ${lead.name}`
         : `New website inquiry from ${lead.name}`,
     message: [
+      lead.deepAudit ? 'HOT LEAD — deep audit completed' : '',
       lead.message,
       '',
       `Source: ${lead.source} (${lead.stage})`,
@@ -298,6 +302,10 @@ export async function processLeadRequest({
       lead.website = lead.website || answers.website || ''
       lead.siteCheckSummary = siteCheckLeadSummary(report.siteCheck)
       if (lead.siteCheckSummary) lead.message = `${lead.message} ${lead.siteCheckSummary}`.trim()
+      if (lead.deepAudit || report.deepAudit) {
+        lead.deepAudit = true
+        if (!/deep audit completed/i.test(lead.message)) lead.message = `deep audit completed. ${lead.message}`.trim()
+      }
       lead.reportSummary = summarizeReport(report)
       const pdf = await buildReportPdf({
         report,

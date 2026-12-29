@@ -33,7 +33,17 @@ function ScoreGauge({ value, label }) {
   )
 }
 
-export default function AuditReport({ report, lead, emailStatus, downloadStatus, onEmailReport, onDownloadPdf }) {
+export default function AuditReport({
+  report,
+  lead,
+  emailStatus,
+  downloadStatus,
+  deepStatus,
+  canDeepen,
+  onEmailReport,
+  onDownloadPdf,
+  onDeepen,
+}) {
   const business = report.path === 'business'
   const findings = report.keyFindings || report.slips || []
 
@@ -51,7 +61,24 @@ export default function AuditReport({ report, lead, emailStatus, downloadStatus,
           <p className="text-[var(--color-muted)]">{report.overallMeaning}</p>
         </div>
         {report.hook && <p className="mt-4 text-sm text-[var(--color-muted)]">{report.hook}</p>}
+        {report.deepAudit && (
+          <p className="mt-4 rounded-lg bg-[var(--color-accent-soft)] px-4 py-3 text-sm text-[var(--color-accent-dark)]" role="status">
+            This report now uses the deeper audit answers.
+          </p>
+        )}
       </section>
+
+      {canDeepen && (
+        <section className="card p-5 sm:p-7 no-print">
+          <h2 className="font-serif text-2xl tracking-tight">Make my report more accurate</h2>
+          <p className="mt-3 text-[var(--color-muted)]">
+            Optional. Answer the remaining questions, plus tools and your main goal. The scores, findings, and PDF will update from those extra answers.
+          </p>
+          <button type="button" className="btn btn-secondary mt-5" onClick={onDeepen}>
+            Make my report more accurate
+          </button>
+        </section>
+      )}
 
       <section className="card p-5 sm:p-7">
         <h2 className="font-serif text-2xl tracking-tight">{business ? 'Seven areas of the business' : 'Seven areas of your week'}</h2>
@@ -231,6 +258,11 @@ export default function AuditReport({ report, lead, emailStatus, downloadStatus,
         {emailStatus === 'error' && (
           <p className="mt-4 rounded-lg bg-[#f8e8e6] px-4 py-3 text-[#9b2c2c]" role="alert">
             The report is still on this page. Print or save it as a PDF, or email {CONTACT_EMAIL}.
+          </p>
+        )}
+        {deepStatus === 'error' && (
+          <p className="mt-4 rounded-lg bg-[#f8e8e6] px-4 py-3 text-[#9b2c2c]" role="alert">
+            The updated report is on this page. The deeper answers could not be sent. Email {CONTACT_EMAIL} if you want Rishav to see them.
           </p>
         )}
       </section>

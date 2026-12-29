@@ -184,7 +184,8 @@
           "finding": "Automated inbox triage/labeling + daily priority digest & draft replies for routine mail. Calm, controlled inbox in minutes a day.",
           "note": "Automated inbox triage/labeling + daily priority"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "PQ2",
@@ -223,7 +224,8 @@
           "finding": "AI-assisted draft replies in my tone + automated follow-up nudges on waiting threads. High responsiveness with minimal effort.",
           "note": "AI-assisted draft replies in my tone"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "PQ3",
@@ -262,7 +264,8 @@
           "finding": "Smart scheduling rules + automated morning brief summarizing who I'm meeting & last context. Focused, well-prepared meetings every day.",
           "note": "Smart scheduling rules + automated morning"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "PQ4",
@@ -301,7 +304,8 @@
           "finding": "Transcript auto-generates clean summary, tasks in my to-do app & draft follow-up email. Zero post-call scramble; nothing dropped.",
           "note": "Transcript auto-generates clean summary tasks my"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "PQ5",
@@ -340,7 +344,8 @@
           "finding": "Structured AI research workflow (multi-source brief, key takeaways & saved citations). Fast, high-clarity research on demand.",
           "note": "Structured AI research workflow multi-source brief"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "PQ6",
@@ -379,7 +384,8 @@
           "finding": "Automated daily/weekly AI digest distilling key updates from my chosen sources. High-signal awareness in 5 minutes a day.",
           "note": "Automated daily/weekly AI digest distilling key"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "PQ7",
@@ -418,7 +424,8 @@
           "finding": "Voice-to-draft or outline-to-draft workflow trained on my real writing style & examples. Fast, authentic writing at high quality.",
           "note": "Voice-to-draft or outline-to-draft workflow trained my"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "PQ8",
@@ -457,7 +464,8 @@
           "finding": "One-step repurposing template turning core notes into clean emails, posts, or decks. Multiplied output without extra hours.",
           "note": "One-step repurposing template turning core notes"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "PQ9",
@@ -496,7 +504,8 @@
           "finding": "Auto-filed emailed receipts/bills + monthly spending & renewal alert summary. Stress-free personal financial clarity.",
           "note": "Auto-filed emailed receipts/bills + monthly spending"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "PQ10",
@@ -535,7 +544,8 @@
           "finding": "Quick capture (voice/WhatsApp/Telegram/email) auto-sorted into tasks & calendar. Reliable \"second brain\" for life admin.",
           "note": "Quick capture voice/WhatsApp/Telegram/email auto-sorted into tasks"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "PQ11",
@@ -574,7 +584,8 @@
           "finding": "Auto-captured highlights/notes tagged and searchable with AI Q\\&A over my own library. Compounding personal knowledge base.",
           "note": "Auto-captured highlights/notes tagged and searchable AI"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "PQ12",
@@ -613,7 +624,8 @@
           "finding": "Dedicated AI roleplay/tutor prompts and structured learning plans tailored to my goals. Accelerated skill building and sharper thinking.",
           "note": "Dedicated AI roleplay/tutor prompts structured learning"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "PQ13",
@@ -652,7 +664,8 @@
           "finding": "Lean toolset connected by simple automations that run quietly in the background. High personal leverage with low tool sprawl.",
           "note": "Lean toolset connected by simple automations"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "PQ14",
@@ -691,7 +704,8 @@
           "finding": "Automated Friday/Sunday review brief (wins, open loops, next week's priorities & focus blocks). Intentional, calm weekly execution.",
           "note": "Automated Friday/Sunday review brief wins open"
         }
-      ]
+      ],
+      "core": false
     }
   ],
   "automations": [

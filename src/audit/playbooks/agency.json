@@ -71,7 +71,8 @@
           "finding": "Qualified intake form synced to CRM with auto-routed booking link. Predictable, pre-qualified inbound flow.",
           "note": "Qualified intake form synced CRM auto-routed"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q2",
@@ -110,7 +111,8 @@
           "finding": "Repeatable workflow turning project wins/notes into drafts & scheduled posts. Consistent pipeline building alongside delivery.",
           "note": "Repeatable workflow turning project wins/notes into"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q3",
@@ -149,7 +151,8 @@
           "finding": "Same day via call-note-to-proposal workflow + e-sign/deposit link. High close velocity while excitement is peak.",
           "note": "Same day via call-note-to-proposal workflow +"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q4",
@@ -188,7 +191,8 @@
           "finding": "Automated proposal follow-ups + scheduled 60/90-day nurture for \"later\" leads. Compounding revenue from past conversations.",
           "note": "Automated proposal follow-ups + scheduled 60/90-day"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q5",
@@ -227,7 +231,8 @@
           "finding": "Signed contract auto-triggers onboarding form, folders, Slack/workspace & tasks. Impressively smooth day-one client experience.",
           "note": "Signed contract auto-triggers onboarding form folders"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q6",
@@ -266,7 +271,8 @@
           "finding": "Automated data pull + AI-assisted executive summary ready for human polish. High-value reporting in a fraction of the time.",
           "note": "Automated data pull + AI-assisted executive"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q7",
@@ -305,7 +311,8 @@
           "finding": "Automated retainer/milestone billing + structured change-order approval flow. Protected margins and predictable cash flow.",
           "note": "Automated retainer/milestone billing + structured change-order"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q8",
@@ -344,7 +351,8 @@
           "finding": "Automated expense/time tagging synced to accounting by client. Clear real-time profitability per account.",
           "note": "Automated expense/time tagging synced accounting client"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q9",
@@ -383,7 +391,8 @@
           "finding": "Automated monthly pulse check + alert when sentiment or engagement drops. Early warning system protecting retainer MRR.",
           "note": "Automated monthly pulse check + alert"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q10",
@@ -422,7 +431,8 @@
           "finding": "Automated milestone win check-in triggering testimonial ask & expansion prompt. Systematic retention and expansion.",
           "note": "Automated milestone win check-in triggering testimonial"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q11",
@@ -461,7 +471,8 @@
           "finding": "Documented QA checklists, clear ownership, and founder focused on growth. Scalable agency operating model.",
           "note": "Documented QA checklists clear ownership founder"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q12",
@@ -500,7 +511,8 @@
           "finding": "Automated contractor/staff onboarding (NDA, access, SOPs, starter tasks). Plug-and-play delivery scaling.",
           "note": "Automated contractor/staff onboarding NDA access SOPs"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q13",
@@ -539,7 +551,8 @@
           "finding": "Connected stack where deal won → project → tasks → billing flow automatically. Clean, low-overhead agency backbone.",
           "note": "Connected stack where deal won project"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q14",
@@ -578,7 +591,8 @@
           "finding": "Automated weekly agency scorecard (pipeline, utilization, MRR, renewals). Confident, data-backed agency decisions.",
           "note": "Automated weekly agency scorecard pipeline utilization"
         }
-      ]
+      ],
+      "core": false
     }
   ],
   "automations": [

@@ -78,7 +78,11 @@ export async function submitLead(fields, session) {
           name: fields.name,
           email: fields.email,
           phone: fields.phone,
-          title: fields.source === 'audit' ? `AI automation audit from ${fields.name}` : `New website inquiry from ${fields.name}`,
+          title: fields.deepAudit
+            ? `HOT LEAD: deep audit completed — ${fields.name}`
+            : fields.source === 'audit'
+              ? `AI automation audit from ${fields.name}`
+              : `New website inquiry from ${fields.name}`,
           message: fields.fallbackMessage || fields.message || '',
         })
       } catch {
@@ -103,7 +107,7 @@ export async function submitLead(fields, session) {
           name: fields.name,
           email: fields.email,
           phone: fields.phone,
-          title: `Follow-up details from ${fields.name}`,
+          title: fields.deepAudit ? `HOT LEAD: deep audit completed — ${fields.name}` : `Follow-up details from ${fields.name}`,
           message: fields.fallbackMessage || fields.message || '',
         })
         trackLeadEvent('generate_lead_contact', { lead_source: 'contact', lead_stage: 'followup' })
@@ -118,7 +122,11 @@ export async function submitLead(fields, session) {
         name: fields.name,
         email: fields.email,
         phone: fields.phone,
-        title: fields.source === 'audit' ? `AI automation audit from ${fields.name}` : `New website inquiry from ${fields.name}`,
+        title: fields.deepAudit
+          ? `HOT LEAD: deep audit completed — ${fields.name}`
+          : fields.source === 'audit'
+            ? `AI automation audit from ${fields.name}`
+            : `New website inquiry from ${fields.name}`,
         message: fields.fallbackMessage || fields.message || '',
       })
       trackLeadEvent(fields.source === 'audit' ? 'generate_lead_audit' : 'generate_lead_contact', {

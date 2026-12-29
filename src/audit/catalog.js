@@ -37,9 +37,14 @@ export const INDUSTRY_QUESTION = {
 export const WEBSITE_QUESTION = {
   id: 'website',
   prompt: 'What is the business website?',
-  help: 'Optional. If you share a URL, we check the homepage and up to two linked pages while you continue.',
+  help: 'Optional. If you share a URL, we check the homepage and a few key pages while you continue.',
   type: 'website',
 }
+
+export const BUSINESS_CORE_IDS = ['teamSize', 'admin']
+export const BUSINESS_DEEP_IDS = ['volume', 'tools', 'goal']
+export const PERSONAL_CORE_IDS = ['hours']
+export const PERSONAL_DEEP_IDS = ['role', 'ecosystem', 'goal']
 
 export const BUSINESS_CONTEXT = [
   {
@@ -127,10 +132,17 @@ export function playbookFor(answers) {
   return PLAYBOOKS[answers.industry] || PLAYBOOKS.other
 }
 
-export function scoredQuestions(playbook) {
-  return playbook.questions.map((question) => ({
-    ...question,
-    type: 'single',
-    help: 'Tap the answer that is closest to a normal week.',
-  }))
+export function scoredQuestions(playbook, { core } = {}) {
+  return playbook.questions
+    .filter((question) => (core === true ? question.core : core === false ? !question.core : true))
+    .map((question) => ({
+      ...question,
+      type: 'single',
+      help: 'Tap the answer that is closest to a normal week.',
+    }))
+}
+
+export function contextQuestions(playbook, ids) {
+  const source = playbook.id === 'personal' ? playbook.context : BUSINESS_CONTEXT
+  return ids.map((id) => source.find((item) => item.id === id)).filter(Boolean)
 }

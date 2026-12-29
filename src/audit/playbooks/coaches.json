@@ -71,7 +71,8 @@
           "finding": "Lead magnet/workshop auto-triggers tailored email nurture & application link. Warm, pre-sold prospects arriving on your calendar.",
           "note": "Lead magnet/workshop auto-triggers tailored email nurture"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q2",
@@ -110,7 +111,8 @@
           "finding": "Repeatable pipeline turning voice notes/recordings into drafted posts & newsletters. Consistent authority with minimal weekly effort.",
           "note": "Repeatable pipeline turning voice notes/recordings into"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q3",
@@ -149,7 +151,8 @@
           "finding": "Application + booking flow with auto-reminders & pre-call prep brief. High show-up rate with qualified, ready buyers.",
           "note": "Application + booking flow auto-reminders pre-call"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q4",
@@ -188,7 +191,8 @@
           "finding": "Automated personalized recap, proposal/payment link & staged check-ins. Professional close process without feeling pushy.",
           "note": "Automated personalized recap proposal/payment link staged"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q5",
@@ -227,7 +231,8 @@
           "finding": "Payment auto-triggers contract, intake form, portal/folder access & first session link. Seamless, premium client onboarding.",
           "note": "Payment auto-triggers contract intake form portal/folder"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q6",
@@ -266,7 +271,8 @@
           "finding": "Call transcript auto-drafts structured summary, action items & next-call prep. Deep client accountability with minimal admin.",
           "note": "Call transcript auto-drafts structured summary action"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q7",
@@ -305,7 +311,8 @@
           "finding": "Automated subscriptions/payment plans, smart failed-payment retries & renewal alerts. Predictable recurring revenue with zero awkwardness.",
           "note": "Automated subscriptions/payment plans smart failed-payment retries"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q8",
@@ -344,7 +351,8 @@
           "finding": "Automated payout/expense sync with categorized receipts & monthly profit snapshot. Effortless financial clarity all year.",
           "note": "Automated payout/expense sync with categorized receipts"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q9",
@@ -383,7 +391,8 @@
           "finding": "Automated mid-point & completion win check-ins that prompt testimonials & referrals. Steady stream of authentic client proof.",
           "note": "Automated mid-point completion win check-ins that"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q10",
@@ -422,7 +431,8 @@
           "finding": "Automated 30/90-day alumni check-ins + renewal prompts before engagement ends. High repeat and referral revenue.",
           "note": "Automated 30/90-day alumni check-ins + renewal"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q11",
@@ -461,7 +471,8 @@
           "finding": "Minimal — automations and clear workflows handle routine admin. Time protected for clients and growth.",
           "note": "Minimal automations and clear workflows handle"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q12",
@@ -500,7 +511,8 @@
           "finding": "Clear SOPs, shared templates, and automated workflows ready to hand off. Easy to scale delivery or delegate ops.",
           "note": "Clear SOPs shared templates automated workflows"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q13",
@@ -539,7 +551,8 @@
           "finding": "Connected stack where payment/booking updates CRM, access, and onboarding automatically. Clean, low-maintenance solo/boutique stack.",
           "note": "Connected stack where payment/booking updates CRM"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q14",
@@ -578,7 +591,8 @@
           "finding": "Automated weekly business pulse (new leads, calls, revenue, upcoming renewals). Calm, predictable solo/firm growth.",
           "note": "Automated weekly business pulse new leads"
         }
-      ]
+      ],
+      "core": false
     }
   ],
   "automations": [

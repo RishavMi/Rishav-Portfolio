@@ -71,7 +71,8 @@
           "finding": "All channels auto-capture into one CRM with source tracking & instant acknowledgment. Reliable, measurable top-of-funnel.",
           "note": "All channels auto-capture into one CRM"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q2",
@@ -110,7 +111,8 @@
           "finding": "Lead source is tracked automatically from first enquiry to paid sale. Clear marketing ROI visibility.",
           "note": "Lead source is tracked automatically first"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q3",
@@ -149,7 +151,8 @@
           "finding": "Instant personalized reply + qualifying questions or direct booking link. Strong speed-to-lead around the clock.",
           "note": "Instant personalized reply + qualifying questions"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q4",
@@ -188,7 +191,8 @@
           "finding": "Automated timed follow-ups + CRM tasks until won, lost, or scheduled for later. Predictable sales conversion.",
           "note": "Automated timed follow-ups + CRM tasks"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q5",
@@ -227,7 +231,8 @@
           "finding": "Automated onboarding: intake form, workspace/order setup, tasks & welcome message. Fast, repeatable delivery kickoff.",
           "note": "Automated onboarding intake form workspace/order setup"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q6",
@@ -266,7 +271,8 @@
           "finding": "Standardized workflow with automated internal handoffs & milestone customer updates. Smooth operations with fewer interruptions.",
           "note": "Standardized workflow with automated internal handoffs"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q7",
@@ -305,7 +311,8 @@
           "finding": "Automated quoting/invoicing, online payments, and staged overdue reminders. Predictable cash flow with low admin.",
           "note": "Automated quoting/invoicing online payments staged overdue"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q8",
@@ -344,7 +351,8 @@
           "finding": "Automated receipt capture, bank feeds, and synced sales-to-accounting entries. Clean, near-real-time books.",
           "note": "Automated receipt capture bank feeds synced"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q9",
@@ -383,7 +391,8 @@
           "finding": "Central helpdesk/triage with AI-assisted draft replies & clear escalation rules. Fast, consistent support at scale.",
           "note": "Central helpdesk/triage with AI-assisted draft replies"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q10",
@@ -422,7 +431,8 @@
           "finding": "Automated post-delivery feedback/review request + timed repeat/referral check-ins. Compounding retention and trust.",
           "note": "Automated post-delivery feedback/review request + timed"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q11",
@@ -461,7 +471,8 @@
           "finding": "Clear ownership, SOPs, and automated workflows keep the business running smoothly. Resilient, scalable company.",
           "note": "Clear ownership SOPs and automated workflows"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q12",
@@ -500,7 +511,8 @@
           "finding": "Living SOP hub paired with automated new-hire checklists and tool provisioning. Fast, repeatable team scaling.",
           "note": "Living SOP hub paired automated new-hire"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q13",
@@ -539,7 +551,8 @@
           "finding": "Rarely — core systems sync automatically from a single source of truth. Lean, connected operations.",
           "note": "Rarely core systems sync automatically single"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q14",
@@ -578,7 +591,8 @@
           "finding": "Automated weekly KPI summary delivered directly to leadership. Proactive, data-informed decisions.",
           "note": "Automated weekly KPI summary delivered directly"
         }
-      ]
+      ],
+      "core": false
     }
   ],
   "automations": [

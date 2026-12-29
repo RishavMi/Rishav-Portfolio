@@ -71,7 +71,8 @@
           "finding": "Guided intake form that qualifies matter type and offers consult booking. Filtered, ready-to-consult prospects.",
           "note": "Guided intake form that qualifies matter"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q2",
@@ -110,7 +111,8 @@
           "finding": "Repeatable content/newsletter workflow assisted by templates & AI. Steady authority without draining partner hours.",
           "note": "Repeatable content/newsletter workflow assisted templates AI"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q3",
@@ -149,7 +151,8 @@
           "finding": "Auto-acknowledgment, pre-consult questionnaire, and instant booking. Professional first impression, zero ping-pong.",
           "note": "Auto-acknowledgment pre-consult questionnaire and instant booking"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q4",
@@ -188,7 +191,8 @@
           "finding": "Automated polite check-ins + e-signature reminders until signed or closed. Higher proposal conversion with zero nagging.",
           "note": "Automated polite check-ins + e-signature reminders"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q5",
@@ -227,7 +231,8 @@
           "finding": "Automated document request portal with scheduled reminders & auto-filing. Files arrive complete before work starts.",
           "note": "Automated document request portal scheduled reminders"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q6",
@@ -266,7 +271,8 @@
           "finding": "E-signature automatically creates folders, tasks, CRM record, and welcome pack. Instant, standardized client kickoff.",
           "note": "E-signature automatically creates folders tasks CRM"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q7",
@@ -305,7 +311,8 @@
           "finding": "Automated time/milestone capture, draft invoice generation, and online payment. Fast billing cycles with less leakage.",
           "note": "Automated time/milestone capture draft invoice generation"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q8",
@@ -344,7 +351,8 @@
           "finding": "Staged automated payment reminders with one-click payment link + escalation alert. Predictable collections without awkwardness.",
           "note": "Staged automated payment reminders one-click link"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q9",
@@ -383,7 +391,8 @@
           "finding": "Automated milestone status updates triggered when stage changes. Proactive transparency, fewer \"just checking in\" calls.",
           "note": "Automated milestone status updates triggered when"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q10",
@@ -422,7 +431,8 @@
           "finding": "Automated post-matter feedback + annual review/deadline check-in triggers. Compounding lifetime client value.",
           "note": "Automated post-matter feedback + annual review/deadline"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q11",
@@ -461,7 +471,8 @@
           "finding": "Standardized templates, AI-assisted first drafts, and clear review checklists. Partners focus on judgment, not formatting.",
           "note": "Standardized templates AI-assisted first drafts clear"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q12",
@@ -500,7 +511,8 @@
           "finding": "Living SOP library linked directly to automated task templates & deadline alerts. Reliable execution across the whole team.",
           "note": "Living SOP library linked directly automated"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q13",
@@ -539,7 +551,8 @@
           "finding": "Automated sync across intake, folders, practice management, and billing. Single source of truth for every client.",
           "note": "Automated sync across intake folders practice"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q14",
@@ -578,7 +591,8 @@
           "finding": "Automated weekly partner dashboard (pipeline, WIP, deadlines, aged AR). Clear, proactive firm management.",
           "note": "Automated weekly partner dashboard pipeline WIP"
         }
-      ]
+      ],
+      "core": false
     }
   ],
   "automations": [

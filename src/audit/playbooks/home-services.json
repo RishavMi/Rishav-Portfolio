@@ -71,7 +71,8 @@
           "finding": "Instant online quote request / booking with photo upload synced to job system. 24/7 job capture with minimal phone tag.",
           "note": "Instant online quote request / booking"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q2",
@@ -110,7 +111,8 @@
           "finding": "Every call/form tags lead source automatically through to paid invoice. Clear view of which channels fill the schedule.",
           "note": "Every call/form tags lead source automatically"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q3",
@@ -149,7 +151,8 @@
           "finding": "Instant missed-call SMS/WhatsApp asking job details & photos + booking link. Keeps the lead engaged immediately.",
           "note": "Instant missed-call SMS/WhatsApp asking job details"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q4",
@@ -188,7 +191,8 @@
           "finding": "Automated timed SMS/email follow-ups with 1-tap quote approval & deposit. Higher quote acceptance without manual chasing.",
           "note": "Automated timed SMS/email follow-ups 1-tap quote"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q5",
@@ -227,7 +231,8 @@
           "finding": "Automated dispatch + \"on the way\" SMS/WhatsApp + job-site checklist for techs. Smooth field execution and happy homeowners.",
           "note": "Automated dispatch + on way SMS/WhatsApp"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q6",
@@ -266,7 +271,8 @@
           "finding": "Mobile job completion form auto-saves photos, parts, and triggers invoice. Clean job history and instant billing handoff.",
           "note": "Mobile job completion form auto-saves photos"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q7",
@@ -305,7 +311,8 @@
           "finding": "On-site tap/link payment or auto-sent invoice upon completion + payment nudges. Fast cash collection with minimal admin.",
           "note": "On-site tap/link payment or auto-sent invoice"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q8",
@@ -344,7 +351,8 @@
           "finding": "Receipt scan auto-tags job/category in accounting + recurring plans auto-bill. Clear profit per job and predictable cash.",
           "note": "Receipt scan auto-tags job/category accounting +"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q9",
@@ -383,7 +391,8 @@
           "finding": "Auto-sent SMS/WhatsApp review request right after payment/job sign-off. Steady stream of fresh 5-star local reviews.",
           "note": "Auto-sent SMS/WhatsApp review request right after"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q10",
@@ -422,7 +431,8 @@
           "finding": "Automated 6- or 12-month maintenance/rebooking reminders by service type. Smooths out slow seasons automatically.",
           "note": "Automated 6- or 12-month maintenance/rebooking reminders"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q11",
@@ -461,7 +471,8 @@
           "finding": "Clear price books, SOPs, and automated workflows let the team run daily ops. Owner free to grow the business.",
           "note": "Clear price books SOPs automated workflows"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q12",
@@ -500,7 +511,8 @@
           "finding": "Digital mobile checklists & photo-proof SOPs required before closing a job. Consistent quality across every van/crew.",
           "note": "Digital mobile checklists photo-proof SOPs required"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q13",
@@ -539,7 +551,8 @@
           "finding": "End-to-end sync from enquiry → quote → job → invoice → accounting → review. Clean, scalable trade operation.",
           "note": "End-to-end sync from enquiry quote job"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q14",
@@ -578,7 +591,8 @@
           "finding": "Automated weekly owner summary via WhatsApp or email. Clear pulse on jobs, cash, and crew capacity.",
           "note": "Automated weekly owner summary via WhatsApp"
         }
-      ]
+      ],
+      "core": false
     }
   ],
   "automations": [

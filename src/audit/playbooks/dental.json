@@ -71,7 +71,8 @@
           "finding": "Live online booking already syncs to the clinic calendar, so first visits can be booked without a phone call.",
           "note": "Live booking on the calendar"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q2",
@@ -110,7 +111,8 @@
           "finding": "Lead source is captured automatically and tied to booked visits, so marketing can be judged on real appointments.",
           "note": "Source tied to booked visits"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q3",
@@ -149,7 +151,8 @@
           "finding": "A missed enquiry gets an instant reply with a booking link and timed follow-ups, so capture does not wait on the desk.",
           "note": "Instant reply and follow-ups"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q4",
@@ -188,7 +191,8 @@
           "finding": "Unscheduled treatment plans get a multi-step check-in until the patient books or declines.",
           "note": "Treatment follow-up until booked"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q5",
@@ -227,7 +231,8 @@
           "finding": "Digital intake is sent automatically when the visit is booked and synced to the patient record.",
           "note": "Intake auto-sent on booking"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q6",
@@ -266,7 +271,8 @@
           "finding": "Reminders run in steps and a cancelled slot is offered to the waitlist straight away.",
           "note": "Reminders plus waitlist fill"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q7",
@@ -305,7 +311,8 @@
           "finding": "Deposits, receipts, and payment nudges already run on a schedule, so cash flow needs less chasing.",
           "note": "Deposits and nudges scheduled"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q8",
@@ -344,7 +351,8 @@
           "finding": "Payments sync to accounting each day, so the books stay current with little re-typing.",
           "note": "Daily payment sync to books"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q9",
@@ -383,7 +391,8 @@
           "finding": "Recall runs as a sequence with a rebooking link, so patients can return without a call list.",
           "note": "Recall sequence with rebooking"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q10",
@@ -422,7 +431,8 @@
           "finding": "A post-visit check routes happy patients to a review and flags unhappy replies privately.",
           "note": "Post-visit review routing works"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q11",
@@ -461,7 +471,8 @@
           "finding": "Clear procedures and automated desk workflows keep routine work moving when someone is away.",
           "note": "Desk runs without one person"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q12",
@@ -500,7 +511,8 @@
           "finding": "Onboarding tasks, access, and procedures are already set up so new staff can start from one place.",
           "note": "Onboarding tasks already automated"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q13",
@@ -539,7 +551,8 @@
           "finding": "Systems sync from one source of truth, so patient details are rarely typed twice.",
           "note": "Systems sync from one record"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q14",
@@ -578,7 +591,8 @@
           "finding": "A weekly digest of bookings, no-shows, recalls, and revenue already reaches the owner or manager.",
           "note": "Weekly clinic digest automated"
         }
-      ]
+      ],
+      "core": false
     }
   ],
   "automations": [

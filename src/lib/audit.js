@@ -1,11 +1,16 @@
 import {
   AREAS,
   BUSINESS_CONTEXT,
+  BUSINESS_CORE_IDS,
+  BUSINESS_DEEP_IDS,
   INDUSTRY_QUESTION,
   PATH_QUESTION,
   PERSONAL_AREAS,
+  PERSONAL_CORE_IDS,
+  PERSONAL_DEEP_IDS,
   TOOL_LABELS,
   WEBSITE_QUESTION,
+  contextQuestions,
   playbookFor,
   scoredQuestions,
 } from '../audit/catalog.js'
@@ -92,14 +97,17 @@ function areaPick(playbook, answers, areaId) {
   const questions = playbook.questions.filter((item) => item.area === areaId)
   return questions
     .map((question) => ({ question, option: selectedOption(playbook, answers, question.id) }))
+    .filter((item) => item.option)
     .sort((a, b) => (a.option?.score ?? 3) - (b.option?.score ?? 3))[0]
 }
 
 function areaScores(playbook, answers) {
   return playbook.areas.map((area) => {
     const questions = playbook.questions.filter((item) => item.area === area.id)
-    const points = questions.reduce((sum, question) => sum + (questionScore(playbook, answers, question.id) || 0), 0)
-    const score = clamp((points / 6) * 100)
+    const answered = questions.filter((question) => questionScore(playbook, answers, question.id) != null)
+    const points = answered.reduce((sum, question) => sum + questionScore(playbook, answers, question.id), 0)
+    const maxPoints = Math.max(answered.length, 1) * 3
+    const score = clamp((points / maxPoints) * 100)
     const pick = areaPick(playbook, answers, area.id)
     return {
       ...area,
@@ -293,12 +301,29 @@ function labelForContext(question, answers) {
 export function questionsFor(answers) {
   const playbook = playbookFor(answers)
   if (answers.path === 'business') {
-    return [PATH_QUESTION, INDUSTRY_QUESTION, WEBSITE_QUESTION, ...BUSINESS_CONTEXT, ...scoredQuestions(playbook)]
+    return [
+      PATH_QUESTION,
+      INDUSTRY_QUESTION,
+      WEBSITE_QUESTION,
+      ...contextQuestions(playbook, BUSINESS_CORE_IDS),
+      ...scoredQuestions(playbook, { core: true }),
+    ]
   }
   if (answers.path === 'personal') {
-    return [PATH_QUESTION, ...playbook.context, ...scoredQuestions(playbook)]
+    return [PATH_QUESTION, ...contextQuestions(playbook, PERSONAL_CORE_IDS), ...scoredQuestions(playbook, { core: true })]
   }
   return [PATH_QUESTION]
+}
+
+export function deepQuestionsFor(answers) {
+  const playbook = playbookFor(answers)
+  if (answers.path === 'business') {
+    return [...contextQuestions(playbook, BUSINESS_DEEP_IDS), ...scoredQuestions(playbook, { core: false })]
+  }
+  if (answers.path === 'personal') {
+    return [...contextQuestions(playbook, PERSONAL_DEEP_IDS), ...scoredQuestions(playbook, { core: false })]
+  }
+  return []
 }
 
 export function emptyAnswers() {
@@ -322,6 +347,7 @@ export function emptyAnswers() {
     ecosystem: [],
     scores: {},
     company: '',
+    deepAudit: false,
   }
 }
 
@@ -341,25 +367,36 @@ export function isAuditComplete(answers) {
   return questionsFor(answers).every((question) => isQuestionAnswered(question, answers))
 }
 
+export function isDeepAuditComplete(answers) {
+  if (!isAuditComplete(answers)) return false
+  return deepQuestionsFor(answers).every((question) => isQuestionAnswered(question, answers))
+}
+
+function formatQuestionAnswer(question, answers, playbook) {
+  if (question.id?.startsWith('Q') || question.id?.startsWith('PQ')) {
+    const option = selectedOption(playbook, answers, question.id)
+    return { id: question.id, prompt: question.prompt, value: answers.scores?.[question.id], label: option?.label || '' }
+  }
+  if (question.type === 'website') {
+    return {
+      id: 'website',
+      prompt: question.prompt,
+      value: answers.websiteSkip ? '' : answers.website,
+      label: answers.websiteSkip ? 'No website was provided.' : String(answers.website || '').trim(),
+    }
+  }
+  if (question.id === 'path') {
+    return { id: 'path', prompt: question.prompt, value: answers.path, label: PATH_QUESTION.options.find((item) => item.id === answers.path)?.label || '' }
+  }
+  return { id: question.id, prompt: question.prompt, value: answers[question.id], label: labelForContext(question, answers) }
+}
+
 function formatAnswers(answers, playbook) {
-  return questionsFor(answers).map((question) => {
-    if (question.id?.startsWith('Q') || question.id?.startsWith('PQ')) {
-      const option = selectedOption(playbook, answers, question.id)
-      return { id: question.id, prompt: question.prompt, value: answers.scores?.[question.id], label: option?.label || '' }
-    }
-    if (question.type === 'website') {
-      return {
-        id: 'website',
-        prompt: question.prompt,
-        value: answers.websiteSkip ? '' : answers.website,
-        label: answers.websiteSkip ? 'No website was provided.' : String(answers.website || '').trim(),
-      }
-    }
-    if (question.id === 'path') {
-      return { id: 'path', prompt: question.prompt, value: answers.path, label: PATH_QUESTION.options.find((item) => item.id === answers.path)?.label || '' }
-    }
-    return { id: question.id, prompt: question.prompt, value: answers[question.id], label: labelForContext(question, answers) }
-  })
+  const core = questionsFor(answers).map((question) => formatQuestionAnswer(question, answers, playbook))
+  const deep = deepQuestionsFor(answers)
+    .filter((question) => isQuestionAnswered(question, answers))
+    .map((question) => formatQuestionAnswer(question, answers, playbook))
+  return [...core, ...deep]
 }
 
 export function buildReport(answers) {
@@ -405,6 +442,7 @@ export function buildReport(answers) {
 
   return {
     path: answers.path,
+    deepAudit: Boolean(answers.deepAudit) || isDeepAuditComplete(answers),
     industry: playbook.id,
     industryTitle: playbook.title,
     hook: playbook.hook,
@@ -453,6 +491,7 @@ export function buildReport(answers) {
 export function summarizeReport(report) {
   const lines = [
     report.title,
+    report.deepAudit ? 'Deep audit completed.' : '',
     report.company ? `Business: ${report.company}` : '',
     report.industryTitle ? `Industry: ${report.industryTitle}` : '',
     `${report.scoreLabel}: ${report.overall}/100. ${report.overallMeaning}`,

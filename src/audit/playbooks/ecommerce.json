@@ -71,7 +71,8 @@
           "finding": "Automated welcome series, browse abandonment & segmented email/SMS flows. Turns one-time traffic into owned audience.",
           "note": "Automated welcome series browse abandonment segmented"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q2",
@@ -110,7 +111,8 @@
           "finding": "AI-assisted product copy, feed sync & scheduled promo workflows. Fast merchandising across every channel.",
           "note": "AI-assisted product copy feed sync scheduled"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q3",
@@ -149,7 +151,8 @@
           "finding": "Multi-step cart/checkout recovery (email + SMS/WhatsApp) tailored by value/objections. Maximizes checkout conversion automatically.",
           "note": "Multi-step cart/checkout recovery email + SMS/WhatsApp"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q4",
@@ -188,7 +191,8 @@
           "finding": "AI-assisted storefront Q\\&A trained on catalog & policies + clean human handoff. Instant 24/7 buying help that lifts conversion.",
           "note": "AI-assisted storefront Q A trained catalog"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q5",
@@ -227,7 +231,8 @@
           "finding": "Automated order routing, label generation, tracking updates & delay alerts. Fast, scalable fulfillment with low errors.",
           "note": "Automated order routing label generation tracking"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q6",
@@ -266,7 +271,8 @@
           "finding": "Real-time multi-channel inventory sync + automated low-stock reorder alerts/PO drafts. Prevents stockouts and overstocking.",
           "note": "Real-time multi-channel inventory sync + automated"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q7",
@@ -305,7 +311,8 @@
           "finding": "Automated daily payout, fee, tax, refund & COGS reconciliation in accounting. Accurate, real-time net profit visibility.",
           "note": "Automated daily payout fee tax refund"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q8",
@@ -344,7 +351,8 @@
           "finding": "Automated invoice capture, B2B payment reminders & instant chargeback evidence pack. Protects cash flow and reduces dispute losses.",
           "note": "Automated invoice capture B2B payment reminders"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q9",
@@ -383,7 +391,8 @@
           "finding": "Self-serve tracking + automated return/exchange portal + AI ticket triage. Low support load and high buyer trust.",
           "note": "Self-serve tracking + automated return/exchange portal"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q10",
@@ -422,7 +431,8 @@
           "finding": "Automated post-delivery review ask, replenishment/cross-sell & win-back flows. Compounding lifetime value from existing buyers.",
           "note": "Automated post-delivery review ask replenishment/cross-sell win-back"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q11",
@@ -461,7 +471,8 @@
           "finding": "Documented SOPs + automated alerts let ops, support & marketing run smoothly. Ready to scale across products and channels.",
           "note": "Documented SOPs + automated alerts let"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q12",
@@ -500,7 +511,8 @@
           "finding": "Central searchable SOP hub linked to support helpdesk & AI reply drafts. Fast onboarding for seasonal or remote staff.",
           "note": "Central searchable SOP hub linked support"
         }
-      ]
+      ],
+      "core": false
     },
     {
       "id": "Q13",
@@ -539,7 +551,8 @@
           "finding": "Unified stack syncing orders, customers, stock, support & accounting automatically. Clean infrastructure ready for volume spikes.",
           "note": "Unified stack syncing orders customers stock"
         }
-      ]
+      ],
+      "core": true
     },
     {
       "id": "Q14",
@@ -578,7 +591,8 @@
           "finding": "Automated daily/weekly profit & KPI digest (sales, ROAS, AOV, refunds, low stock). Fast, margin-smart decisions.",
           "note": "Automated daily/weekly profit KPI digest sales"
         }
-      ]
+      ],
+      "core": false
     }
   ],
   "automations": [

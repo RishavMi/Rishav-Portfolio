@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import { PDFDocument } from 'pdf-lib'
 import { processLeadRequest, processReportRequest, processSiteCheckRequest, resetRateLimitForTests } from '../api/_handler.js'
 import { INDUSTRIES, PLAYBOOKS } from '../src/audit/catalog.js'
-import { buildReport, isAuditComplete, questionsFor, summarizeReport } from '../src/lib/audit.js'
+import { buildReport, deepQuestionsFor, isAuditComplete, isDeepAuditComplete, questionsFor, summarizeReport } from '../src/lib/audit.js'
 import { buildReportPdf } from '../api/_pdf.js'
 import { analyzeHtml, checkSite, isPrivateIp, normalizeWebsiteUrl } from '../api/_sitecheck.js'
 
@@ -24,10 +24,16 @@ function baseLead(overrides = {}) {
   }
 }
 
-function mixedScores(playbook) {
-  const pattern = [3, 2, 0, 1, 2, 1, 3, 2, 1, 0, 2, 3, 1, 0]
+function mixedScores(playbook, { deep = false } = {}) {
+  const corePattern = [3, 0, 2, 1, 2, 0, 1]
+  const deepPattern = [1, 3, 0, 2, 1, 3, 0]
+  const questions = playbook.questions.filter((question) => (deep ? true : question.core))
   return Object.fromEntries(
-    playbook.questions.map((question, index) => [question.id, question.options.find((option) => option.score === pattern[index]).id]),
+    questions.map((question) => {
+      const areaIndex = playbook.areas.findIndex((area) => area.id === question.area)
+      const score = question.core ? corePattern[areaIndex] : deepPattern[areaIndex]
+      return [question.id, question.options.find((option) => option.score === score).id]
+    }),
   )
 }
 
@@ -38,31 +44,48 @@ function businessAnswers(industry, overrides = {}) {
     industry,
     websiteSkip: true,
     teamSize: 'small',
-    customers: '10to30',
-    customerValue: '400',
-    currency: 'USD',
-    skipCustomerValue: false,
-    tools: ['google', 'sheets', 'whatsapp'],
     hours: '10to20',
     hourlyValue: '40',
+    currency: 'USD',
     skipHourlyValue: false,
-    goal: 'time',
     scores: mixedScores(playbook),
     company: 'Northwind Studio',
     ...overrides,
   }
 }
 
+function deepBusinessAnswers(industry, overrides = {}) {
+  const playbook = PLAYBOOKS[industry]
+  return businessAnswers(industry, {
+    customers: '10to30',
+    customerValue: '400',
+    skipCustomerValue: false,
+    tools: ['google', 'sheets', 'whatsapp'],
+    goal: 'time',
+    scores: mixedScores(playbook, { deep: true }),
+    deepAudit: true,
+    ...overrides,
+  })
+}
+
 function personalAnswers(overrides = {}) {
   return {
     path: 'personal',
-    role: 'freelancer',
-    ecosystem: ['google', 'notes'],
     hours: '6to12',
-    goal: 'inbox',
     scores: mixedScores(PLAYBOOKS.personal),
     ...overrides,
   }
+}
+
+function deepPersonalAnswers(overrides = {}) {
+  return personalAnswers({
+    role: 'freelancer',
+    ecosystem: ['google', 'notes'],
+    goal: 'inbox',
+    scores: mixedScores(PLAYBOOKS.personal, { deep: true }),
+    deepAudit: true,
+    ...overrides,
+  })
 }
 
 function assertReport(report, label) {
@@ -90,23 +113,47 @@ async function run() {
   resetRateLimitForTests()
 
   for (const industry of INDUSTRIES) {
+    const playbook = PLAYBOOKS[industry.id]
+    const coreQuestions = playbook.questions.filter((question) => question.core)
+    assert(coreQuestions.length === 7, `${industry.id} should mark exactly 7 core questions`)
+    assert(new Set(coreQuestions.map((question) => question.area)).size === 7, `${industry.id} core questions should cover every area once`)
     const answers = businessAnswers(industry.id)
-    assert(questionsFor(answers).length === 3 + 5 + 14, `${industry.id} flow should be path, industry, website, 5 context, 14 questions`)
-    assert(isAuditComplete(answers), `${industry.id} sample answers should be complete`)
+    const flow = questionsFor(answers)
+    const industryQuestions = flow.filter((question) => question.id?.startsWith('Q'))
+    assert(flow.length === 3 + 2 + 7, `${industry.id} core flow should be path, industry, website, 2 context, 7 questions`)
+    assert(industryQuestions.length === 7, `${industry.id} core flow should ask 7 industry questions`)
+    assert(new Set(industryQuestions.map((question) => question.area)).size === 7, `${industry.id} core industry questions should be one per area`)
+    assert(!flow.some((question) => ['volume', 'tools', 'goal'].includes(question.id)), `${industry.id} core flow should not ask moved context questions`)
+    assert(isAuditComplete(answers), `${industry.id} core answers should be complete`)
+    assert(!isDeepAuditComplete(answers), `${industry.id} core answers should not count as a deep audit`)
     const report = buildReport(answers)
     assertReport(report, industry.id)
     assert(report.cost && report.cost.monthlyLabel.includes('USD'), `${industry.id} cost should use visitor numbers`)
     const pdf = await buildReportPdf({ report, lead: { name: 'Alex Rivera', company: 'Northwind Studio' } })
     const pages = await PDFDocument.load(pdf)
     assert(pages.getPageCount() === 3, `${industry.id} PDF should be 3 pages`)
+
+    const deepAnswers = deepBusinessAnswers(industry.id)
+    const deepFlow = deepQuestionsFor(deepAnswers)
+    assert(deepFlow.filter((question) => question.id?.startsWith('Q')).length === 7, `${industry.id} deep flow should ask the remaining 7 industry questions`)
+    assert(isDeepAuditComplete(deepAnswers), `${industry.id} deep answers should be complete`)
+    const deepReport = buildReport(deepAnswers)
+    assertReport(deepReport, `${industry.id} deep`)
+    assert(deepReport.deepAudit, `${industry.id} deep report should be flagged`)
+    assert(deepReport.areas.some((area, index) => area.score !== report.areas[index].score), `${industry.id} deep answers should be able to change area scores`)
   }
 
   const personal = buildReport(personalAnswers())
-  assert(isAuditComplete(personalAnswers()), 'personal sample answers should be complete')
-  assert(questionsFor(personalAnswers()).length === 1 + 4 + 14, 'personal flow should be path, 4 context, 14 questions')
+  assert(isAuditComplete(personalAnswers()), 'personal core answers should be complete')
+  assert(questionsFor(personalAnswers()).length === 1 + 1 + 7, 'personal core flow should be path, hours, 7 questions')
+  assert(questionsFor(personalAnswers()).filter((question) => question.id?.startsWith('PQ')).length === 7, 'personal core flow should ask 7 questions, one per area')
   assertReport(personal, 'personal')
   const personalPdf = await buildReportPdf({ report: personal, lead: { name: 'Alex Rivera' } })
   assert((await PDFDocument.load(personalPdf)).getPageCount() === 2, 'personal PDF should be 2 pages')
+  const deepPersonal = buildReport(deepPersonalAnswers())
+  assert(isDeepAuditComplete(deepPersonalAnswers()), 'personal deep answers should be complete')
+  assert(deepQuestionsFor(deepPersonalAnswers()).filter((question) => question.id?.startsWith('PQ')).length === 7, 'personal deep flow should ask the remaining 7 questions')
+  assertReport(deepPersonal, 'personal deep')
 
   const skippedCost = buildReport(businessAnswers('dental', { skipHourlyValue: true, hourlyValue: '' }))
   assert(skippedCost.cost === null, 'cost should hide when hourly value is skipped')
@@ -171,6 +218,41 @@ async function run() {
   assert(calls.some((call) => call.url === 'https://example.test/sheet' && call.body.secret === 'sheet-secret'), 'sheet webhook should receive the secret')
   assert(mocked.body.reportEmailed === true, 'Resend should email the PDF when configured')
   assert(String(mocked.body.pdfBase64 || '').length > 100, 'lead API should return the PDF for download')
+
+  resetRateLimitForTests()
+  const deepCalls = []
+  const deepFetch = async (url, options) => {
+    deepCalls.push({ url, body: JSON.parse(options.body) })
+    return { ok: true, status: 200, text: async () => 'OK' }
+  }
+  const deepLead = await processLeadRequest({
+    method: 'POST',
+    headers: { 'x-forwarded-for': '203.0.113.14' },
+    body: baseLead({
+      source: 'audit',
+      stage: 'followup',
+      deepAudit: true,
+      message: 'deep audit completed. Business automation audit.',
+      company: 'Northwind Studio',
+      answers: deepBusinessAnswers('dental'),
+    }),
+    env: {
+      TELEGRAM_BOT_TOKEN: 'tg-token',
+      TELEGRAM_CHAT_ID: '123',
+      EMAILJS_SERVICE_ID: 'service_test',
+      EMAILJS_TEMPLATE_ID: 'template_notify',
+      EMAILJS_PUBLIC_KEY: 'public_test',
+      EMAILJS_PRIVATE_KEY: 'private_test',
+    },
+    now: Date.now(),
+    fetchImpl: deepFetch,
+  })
+  assert(deepLead.status === 200 && deepLead.body.ok, 'deep audit lead should be accepted')
+  const telegram = deepCalls.find((call) => String(call.url).includes('api.telegram.org'))
+  assert(telegram?.body?.text?.includes('HOT LEAD') && telegram.body.text.includes('deep audit completed'), 'telegram should highlight a completed deep audit as a hot lead')
+  const notify = deepCalls.find((call) => String(call.url).includes('emailjs.com'))
+  assert(String(notify?.body?.template_params?.title || '').includes('HOT LEAD'), 'email notification should highlight a completed deep audit as a hot lead')
+  assert(String(deepLead.body.pdfBase64 || '').length > 100, 'deep audit should regenerate the PDF')
 
   assert(isPrivateIp('127.0.0.1') && isPrivateIp('10.0.0.8') && !isPrivateIp('8.8.8.8'), 'private IP checks')
   assert(!normalizeWebsiteUrl('file:///etc/passwd').ok, 'non-http schemes must be rejected')
