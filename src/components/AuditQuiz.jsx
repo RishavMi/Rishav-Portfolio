@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { INDUSTRIES } from '../audit/catalog'
 import { CONTACT_EMAIL } from '../config'
 import {
   buildReport,
@@ -51,6 +52,19 @@ function downloadBlob(blob, filename) {
   URL.revokeObjectURL(url)
 }
 
+const PRESELECT_INDUSTRY_IDS = new Set(INDUSTRIES.map((item) => item.id).filter((id) => id !== 'other'))
+
+function industryFromSearch(search) {
+  const id = new URLSearchParams(search).get('industry')
+  return PRESELECT_INDUSTRY_IDS.has(id) ? id : ''
+}
+
+function firstOpenStep(answers) {
+  const questions = questionsFor(answers)
+  const index = questions.findIndex((question) => !isQuestionAnswered(question, answers))
+  return index < 0 ? 0 : index
+}
+
 export default function AuditQuiz() {
   const [session] = useState(() => newLeadSession())
   const [step, setStep] = useState(0)
@@ -66,6 +80,14 @@ export default function AuditQuiz() {
   const [deepStep, setDeepStep] = useState(0)
   const [deepStatus, setDeepStatus] = useState('idle')
   const siteCheckUrl = useRef('')
+
+  useEffect(() => {
+    const industry = industryFromSearch(window.location.search)
+    if (!industry) return
+    const next = { ...emptyAnswers(), path: 'business', industry }
+    setAnswers(next)
+    setStep(firstOpenStep(next))
+  }, [])
 
   const questions = questionsFor(answers)
   const deepQuestions = deepQuestionsFor(answers)

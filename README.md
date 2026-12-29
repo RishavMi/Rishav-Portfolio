@@ -21,7 +21,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` creates the Vite production bundle, then pre-renders `/` and `/audit` into static HTML so crawlers can read both pages without executing JavaScript.
+`npm run build` creates the Vite production bundle, then pre-renders `/`, `/audit`, and the industry audit pages under `/audit/<slug>` into static HTML so crawlers can read each page without executing JavaScript.
 
 ## Configuration
 
@@ -146,4 +146,4 @@ Use this only if you are not using Resend.
 
 The enquiry form is two steps. Step 1 sends name, email, and the time-consuming task immediately. Step 2 is optional and sends phone, company, website, time zone, meeting window, and service interest as a follow-up linked by lead ID.
 
-The audit lives at `/audit`. Visitors choose personal work or a business/team path, answer a short branched quiz, see a preview, then enter name and email to unlock the full report on the page. The same report content is sent to `/api/lead` as `report_summary`.
+The audit lives at `/audit`. Visitors choose personal work or a business/team path, answer a short branched quiz, see a preview, then enter name and email to unlock the full report on the page. The same report content is sent to `/api/lead` as `report_summary`. Industry landing pages live at `/audit/law-accounting`, `/audit/real-estate`, `/audit/home-services`, `/audit/dental`, `/audit/agency`, `/audit/coaches`, and `/audit/ecommerce`. Each page’s call to action opens `/audit?industry=<id>` with the business path and that industry already selected.
