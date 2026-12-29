@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 import {
   CONTACT_EMAIL,
@@ -41,29 +41,22 @@ function validate(form) {
   return errors
 }
 
-function buildMailto(form) {
-  const subject = encodeURIComponent(`Project inquiry from ${form.name}`)
-  const body = encodeURIComponent(
-    [
-      `Name: ${form.name}`,
-      `Work email: ${form.email}`,
-      `Company / website: ${form.company || 'Not provided'}`,
-      `Phone: ${form.phone || 'Not provided'}`,
-      `Project type: ${form.projectType}`,
-      `Time zone: ${form.timezone || 'Not specified'}`,
-      `Preferred window: ${form.window || 'Not specified'}`,
-      '',
-      form.message,
-    ].join('\n'),
-  )
-  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
+function buildInquiryMessage(form) {
+  return [
+    form.message.trim(),
+    '',
+    `Company / website: ${form.company.trim() || 'Not provided'}`,
+    `Service interest: ${form.projectType}`,
+    `Time zone: ${form.timezone || 'Not specified'}`,
+    `Preferred meeting window: ${form.window || 'Not specified'}`,
+    `Phone: ${form.phone.trim() || 'Not provided'}`,
+  ].join('\n')
 }
 
 export default function Contact() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
-  const mailtoHref = useMemo(() => buildMailto(form), [form])
 
   function update(field, value) {
     setForm((current) => ({ ...current, [field]: value }))
@@ -82,25 +75,24 @@ export default function Contact() {
 
     setStatus('sending')
 
-    const composedMessage = [
-      form.message.trim(),
-      '',
-      `Company / website: ${form.company.trim() || 'Not provided'}`,
-      `Project type: ${form.projectType}`,
-      `Time zone: ${form.timezone || 'Not specified'}`,
-      `Preferred window: ${form.window || 'Not specified'}`,
-      `Phone: ${form.phone.trim() || 'Not provided'}`,
-    ].join('\n')
+    const senderName = form.name.trim()
+    const senderEmail = form.email.trim()
+    const senderPhone = form.phone.trim() || 'Not provided'
+    const composedMessage = buildInquiryMessage(form)
 
     try {
       await emailjs.send(
         EMAILJS.serviceId,
         EMAILJS.templateId,
         {
-          from_name: form.name.trim(),
-          from_email: form.email.trim(),
-          from_phone: form.phone.trim() || 'Not provided',
+          name: senderName,
+          email: senderEmail,
+          title: `New website inquiry from ${senderName}`,
           message: composedMessage,
+          from_name: senderName,
+          from_email: senderEmail,
+          from_phone: senderPhone,
+          reply_to: senderEmail,
         },
         EMAILJS.publicKey,
       )
@@ -240,10 +232,12 @@ export default function Contact() {
           )}
           {status === 'error' && (
             <p className="mt-4 rounded-lg bg-[#f8e8e6] px-4 py-3 text-[#9b2c2c]" role="alert">
-              The form could not send just now.{' '}
-              <a className="font-semibold underline" href={mailtoHref}>
-                Send the same inquiry by email
-              </a>
+              Couldn't send. Email{' '}
+              <a className="font-semibold underline" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>{' '}
+              or{' '}
+              <BookingLink className="font-semibold underline">book a call</BookingLink>
               .
             </p>
           )}
