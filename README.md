@@ -34,4 +34,4 @@ Copy `.env.example` to `.env` if you need to override defaults.
 
 **Book a 30-Min Discovery Call** opens `https://calendly.com/rishavmishra1/discovery-call-with-rishav` in a new tab. The contact section keeps a separate inquiry form for visitors who prefer to send a message.
 
-The inquiry form keeps EmailJS compatibility with the existing template fields: `from_name`, `from_email`, `from_phone`, and `message`. Time zone, meeting window, company, and project type are included in the message body. Phone is optional and accepts international formats.
+The inquiry form sends both EmailJS default Contact Us fields (`name`, `email`, `title`, `message`) and the previous template fields (`from_name`, `from_email`, `from_phone`, `reply_to`). Phone, company, time zone, meeting window, and service interest are included in the message body. Phone is optional and accepts international formats. If send fails, the form points visitors to email or the Calendly booking link.
