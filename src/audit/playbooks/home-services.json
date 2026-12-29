@@ -43,25 +43,33 @@
           "id": "q1-0",
           "label": "Phone call only — if we're on a job, it goes to voicemail",
           "score": 0,
-          "signal": "Callers immediately dial the next tradesperson"
+          "signal": "Callers immediately dial the next tradesperson",
+          "finding": "Phone call only — if we're on a job, it goes to voicemail. Callers immediately dial the next tradesperson.",
+          "note": "Phone call only if we're job"
         },
         {
           "id": "q1-1",
           "label": "Basic web form or WhatsApp; we reply at night after work",
           "score": 1,
-          "signal": "Slow turnaround loses urgent jobs"
+          "signal": "Slow turnaround loses urgent jobs",
+          "finding": "Basic web form or WhatsApp; we reply at night after work. Slow turnaround loses urgent jobs.",
+          "note": "Basic web form or WhatsApp we"
         },
         {
           "id": "q1-2",
           "label": "Structured quote form capturing job type, postcode/area & photos",
           "score": 2,
-          "signal": "Good info upfront, manual scheduling"
+          "signal": "Good info upfront, manual scheduling",
+          "finding": "Structured quote form capturing job type, postcode/area & photos. Good info upfront, manual scheduling.",
+          "note": "Structured quote form capturing job type"
         },
         {
           "id": "q1-3",
           "label": "Instant online quote request / booking with photo upload synced to job system",
           "score": 3,
-          "signal": "24/7 job capture with minimal phone tag"
+          "signal": "24/7 job capture with minimal phone tag",
+          "finding": "Instant online quote request / booking with photo upload synced to job system. 24/7 job capture with minimal phone tag.",
+          "note": "Instant online quote request / booking"
         }
       ]
     },
@@ -74,25 +82,33 @@
           "id": "q2-0",
           "label": "No idea — we just see if the phone is ringing",
           "score": 0,
-          "signal": "Risk of wasting budget on low-return directories"
+          "signal": "Risk of wasting budget on low-return directories",
+          "finding": "No idea — we just see if the phone is ringing. Risk of wasting budget on low-return directories.",
+          "note": "No idea we just see if"
         },
         {
           "id": "q2-1",
           "label": "We ask customers casually on the phone",
           "score": 1,
-          "signal": "Incomplete, untracked attribution"
+          "signal": "Incomplete, untracked attribution",
+          "finding": "We ask customers casually on the phone. Incomplete, untracked attribution.",
+          "note": "We ask customers casually phone Incomplete"
         },
         {
           "id": "q2-2",
           "label": "Office logs source manually in a spreadsheet",
           "score": 2,
-          "signal": "Usable, depends on manual discipline"
+          "signal": "Usable, depends on manual discipline",
+          "finding": "Office logs source manually in a spreadsheet. Usable, depends on manual discipline.",
+          "note": "Office logs source manually spreadsheet Usable"
         },
         {
           "id": "q2-3",
           "label": "Every call/form tags lead source automatically through to paid invoice",
           "score": 3,
-          "signal": "Clear view of which channels fill the schedule"
+          "signal": "Clear view of which channels fill the schedule",
+          "finding": "Every call/form tags lead source automatically through to paid invoice. Clear view of which channels fill the schedule.",
+          "note": "Every call/form tags lead source automatically"
         }
       ]
     },
@@ -105,25 +121,33 @@
           "id": "q3-0",
           "label": "Missed call or voicemail — we call back hours later",
           "score": 0,
-          "signal": "High loss of ready-to-book local customers"
+          "signal": "High loss of ready-to-book local customers",
+          "finding": "Missed call or voicemail — we call back hours later. High loss of ready-to-book local customers.",
+          "note": "Missed call or voicemail we back"
         },
         {
           "id": "q3-1",
           "label": "Office tries to call back same day when free",
           "score": 1,
-          "signal": "Still misses fast-moving urgent requests"
+          "signal": "Still misses fast-moving urgent requests",
+          "finding": "Office tries to call back same day when free. Still misses fast-moving urgent requests.",
+          "note": "Office tries to call back same"
         },
         {
           "id": "q3-2",
           "label": "Basic voicemail or auto-reply saying \"we'll call back\"",
           "score": 2,
-          "signal": "Acknowledges call, doesn't capture job details"
+          "signal": "Acknowledges call, doesn't capture job details",
+          "finding": "Basic voicemail or auto-reply saying \"we'll call back\". Acknowledges call, doesn't capture job details.",
+          "note": "Basic voicemail or auto-reply saying we'll"
         },
         {
           "id": "q3-3",
           "label": "Instant missed-call SMS/WhatsApp asking job details & photos + booking link",
           "score": 3,
-          "signal": "Keeps the lead engaged immediately"
+          "signal": "Keeps the lead engaged immediately",
+          "finding": "Instant missed-call SMS/WhatsApp asking job details & photos + booking link. Keeps the lead engaged immediately.",
+          "note": "Instant missed-call SMS/WhatsApp asking job details"
         }
       ]
     },
@@ -136,25 +160,33 @@
           "id": "q4-0",
           "label": "Send it once and wait for them to call back",
           "score": 0,
-          "signal": "Many ready jobs stall simply because life gets busy"
+          "signal": "Many ready jobs stall simply because life gets busy",
+          "finding": "Send it once and wait for them to call back. Many ready jobs stall simply because life gets busy.",
+          "note": "Send it once and wait them"
         },
         {
           "id": "q4-1",
           "label": "Call or text once if I remember on the weekend",
           "score": 1,
-          "signal": "Inconsistent quote close rate"
+          "signal": "Inconsistent quote close rate",
+          "finding": "Call or text once if I remember on the weekend. Inconsistent quote close rate.",
+          "note": "Call or text once if I"
         },
         {
           "id": "q4-2",
           "label": "Manual weekly review of open quotes",
           "score": 2,
-          "signal": "Better recovery, eats evening admin time"
+          "signal": "Better recovery, eats evening admin time",
+          "finding": "Manual weekly review of open quotes. Better recovery, eats evening admin time.",
+          "note": "Manual weekly review of open quotes"
         },
         {
           "id": "q4-3",
           "label": "Automated timed SMS/email follow-ups with 1-tap quote approval & deposit",
           "score": 3,
-          "signal": "Higher quote acceptance without manual chasing"
+          "signal": "Higher quote acceptance without manual chasing",
+          "finding": "Automated timed SMS/email follow-ups with 1-tap quote approval & deposit. Higher quote acceptance without manual chasing.",
+          "note": "Automated timed SMS/email follow-ups 1-tap quote"
         }
       ]
     },
@@ -167,25 +199,33 @@
           "id": "q5-0",
           "label": "Texts/calls to techs each morning; customers guess arrival times",
           "score": 0,
-          "signal": "Wasted drive time and \"where are you?\" calls"
+          "signal": "Wasted drive time and \"where are you?\" calls",
+          "finding": "Texts/calls to techs each morning; customers guess arrival times. Wasted drive time and \"where are you?\" calls.",
+          "note": "Texts/calls to techs each morning customers"
         },
         {
           "id": "q5-1",
           "label": "Shared calendar or whiteboard; manual customer texts",
           "score": 1,
-          "signal": "Breaks down as soon as a job runs late"
+          "signal": "Breaks down as soon as a job runs late",
+          "finding": "Shared calendar or whiteboard; manual customer texts. Breaks down as soon as a job runs late.",
+          "note": "Shared calendar or whiteboard manual customer"
         },
         {
           "id": "q5-2",
           "label": "Field software assigns jobs; customer reminders sent manually",
           "score": 2,
-          "signal": "Good internal dispatch, manual comms"
+          "signal": "Good internal dispatch, manual comms",
+          "finding": "Field software assigns jobs; customer reminders sent manually. Good internal dispatch, manual comms.",
+          "note": "Field software assigns jobs customer reminders"
         },
         {
           "id": "q5-3",
           "label": "Automated dispatch + \"on the way\" SMS/WhatsApp + job-site checklist for techs",
           "score": 3,
-          "signal": "Smooth field execution and happy homeowners"
+          "signal": "Smooth field execution and happy homeowners",
+          "finding": "Automated dispatch + \"on the way\" SMS/WhatsApp + job-site checklist for techs. Smooth field execution and happy homeowners.",
+          "note": "Automated dispatch + on way SMS/WhatsApp"
         }
       ]
     },
@@ -198,25 +238,33 @@
           "id": "q6-0",
           "label": "Paper job sheets or random WhatsApp photos sorted later",
           "score": 0,
-          "signal": "Lost parts billing and missing proof of work"
+          "signal": "Lost parts billing and missing proof of work",
+          "finding": "Paper job sheets or random WhatsApp photos sorted later. Lost parts billing and missing proof of work.",
+          "note": "Paper job sheets or random WhatsApp"
         },
         {
           "id": "q6-1",
           "label": "Techs text notes to the office to type up",
           "score": 1,
-          "signal": "Double handling and billing delays"
+          "signal": "Double handling and billing delays",
+          "finding": "Techs text notes to the office to type up. Double handling and billing delays.",
+          "note": "Techs text notes to office type"
         },
         {
           "id": "q6-2",
           "label": "Digital form filled inconsistently",
           "score": 2,
-          "signal": "Partial records"
+          "signal": "Partial records",
+          "finding": "Digital form filled inconsistently. Partial records.",
+          "note": "Digital form filled inconsistently Partial records"
         },
         {
           "id": "q6-3",
           "label": "Mobile job completion form auto-saves photos, parts, and triggers invoice",
           "score": 3,
-          "signal": "Clean job history and instant billing handoff"
+          "signal": "Clean job history and instant billing handoff",
+          "finding": "Mobile job completion form auto-saves photos, parts, and triggers invoice. Clean job history and instant billing handoff.",
+          "note": "Mobile job completion form auto-saves photos"
         }
       ]
     },
@@ -229,25 +277,33 @@
           "id": "q7-0",
           "label": "Invoices written on evenings/weekends and emailed days later",
           "score": 0,
-          "signal": "Slow cash flow and owner evening burnout"
+          "signal": "Slow cash flow and owner evening burnout",
+          "finding": "Invoices written on evenings/weekends and emailed days later. Slow cash flow and owner evening burnout.",
+          "note": "Invoices written on evenings/weekends emailed days"
         },
         {
           "id": "q7-1",
           "label": "Office manually types invoice from tech notes next day",
           "score": 1,
-          "signal": "Admin bottleneck and occasional missed parts"
+          "signal": "Admin bottleneck and occasional missed parts",
+          "finding": "Office manually types invoice from tech notes next day. Admin bottleneck and occasional missed parts.",
+          "note": "Office manually types invoice tech notes"
         },
         {
           "id": "q7-2",
           "label": "Digital invoice sent on completion; manual follow-up for late payers",
           "score": 2,
-          "signal": "Faster billing, manual collections"
+          "signal": "Faster billing, manual collections",
+          "finding": "Digital invoice sent on completion; manual follow-up for late payers. Faster billing, manual collections.",
+          "note": "Digital invoice sent on completion manual"
         },
         {
           "id": "q7-3",
           "label": "On-site tap/link payment or auto-sent invoice upon completion + payment nudges",
           "score": 3,
-          "signal": "Fast cash collection with minimal admin"
+          "signal": "Fast cash collection with minimal admin",
+          "finding": "On-site tap/link payment or auto-sent invoice upon completion + payment nudges. Fast cash collection with minimal admin.",
+          "note": "On-site tap/link payment or auto-sent invoice"
         }
       ]
     },
@@ -260,25 +316,33 @@
           "id": "q8-0",
           "label": "Box of receipts sorted at tax time",
           "score": 0,
-          "signal": "Blind to true job margins"
+          "signal": "Blind to true job margins",
+          "finding": "Box of receipts sorted at tax time. Blind to true job margins.",
+          "note": "Box of receipts sorted tax time"
         },
         {
           "id": "q8-1",
           "label": "Receipts photographed and emailed to bookkeeper monthly",
           "score": 1,
-          "signal": "Lagging cost visibility"
+          "signal": "Lagging cost visibility",
+          "finding": "Receipts photographed and emailed to bookkeeper monthly. Lagging cost visibility.",
+          "note": "Receipts photographed and emailed bookkeeper monthly"
         },
         {
           "id": "q8-2",
           "label": "Logged manually in accounting weekly",
           "score": 2,
-          "signal": "Clean books, manual effort"
+          "signal": "Clean books, manual effort",
+          "finding": "Logged manually in accounting weekly. Clean books, manual effort.",
+          "note": "Logged manually in accounting weekly Clean"
         },
         {
           "id": "q8-3",
           "label": "Receipt scan auto-tags job/category in accounting + recurring plans auto-bill",
           "score": 3,
-          "signal": "Clear profit per job and predictable cash"
+          "signal": "Clear profit per job and predictable cash",
+          "finding": "Receipt scan auto-tags job/category in accounting + recurring plans auto-bill. Clear profit per job and predictable cash.",
+          "note": "Receipt scan auto-tags job/category accounting +"
         }
       ]
     },
@@ -291,25 +355,33 @@
           "id": "q9-0",
           "label": "Rarely ask",
           "score": 0,
-          "signal": "Invisible in local search compared to competitors"
+          "signal": "Invisible in local search compared to competitors",
+          "finding": "Rarely ask. Invisible in local search compared to competitors.",
+          "note": "Rarely ask Invisible in local search"
         },
         {
           "id": "q9-1",
           "label": "Techs ask verbally if they remember",
           "score": 1,
-          "signal": "Very few customers actually leave a review"
+          "signal": "Very few customers actually leave a review",
+          "finding": "Techs ask verbally if they remember. Very few customers actually leave a review.",
+          "note": "Techs ask verbally if they remember"
         },
         {
           "id": "q9-2",
           "label": "Office sends review links in batches occasionally",
           "score": 2,
-          "signal": "Delayed ask lowers response rate"
+          "signal": "Delayed ask lowers response rate",
+          "finding": "Office sends review links in batches occasionally. Delayed ask lowers response rate.",
+          "note": "Office sends review links batches occasionally"
         },
         {
           "id": "q9-3",
           "label": "Auto-sent SMS/WhatsApp review request right after payment/job sign-off",
           "score": 3,
-          "signal": "Steady stream of fresh 5-star local reviews"
+          "signal": "Steady stream of fresh 5-star local reviews",
+          "finding": "Auto-sent SMS/WhatsApp review request right after payment/job sign-off. Steady stream of fresh 5-star local reviews.",
+          "note": "Auto-sent SMS/WhatsApp review request right after"
         }
       ]
     },
@@ -322,25 +394,33 @@
           "id": "q10-0",
           "label": "Wait for them to call when something breaks",
           "score": 0,
-          "signal": "Leaves predictable recurring revenue untouched"
+          "signal": "Leaves predictable recurring revenue untouched",
+          "finding": "Wait for them to call when something breaks. Leaves predictable recurring revenue untouched.",
+          "note": "Wait for them to call when"
         },
         {
           "id": "q10-1",
           "label": "Occasional seasonal blast sent manually",
           "score": 1,
-          "signal": "Untargeted and sporadic"
+          "signal": "Untargeted and sporadic",
+          "finding": "Occasional seasonal blast sent manually. Untargeted and sporadic.",
+          "note": "Occasional seasonal blast sent manually Untargeted"
         },
         {
           "id": "q10-2",
           "label": "Spreadsheet reminders checked manually",
           "score": 2,
-          "signal": "Good intent, hard to keep up in peak season"
+          "signal": "Good intent, hard to keep up in peak season",
+          "finding": "Spreadsheet reminders checked manually. Good intent, hard to keep up in peak season.",
+          "note": "Spreadsheet reminders checked manually Good intent"
         },
         {
           "id": "q10-3",
           "label": "Automated 6- or 12-month maintenance/rebooking reminders by service type",
           "score": 3,
-          "signal": "Smooths out slow seasons automatically"
+          "signal": "Smooths out slow seasons automatically",
+          "finding": "Automated 6- or 12-month maintenance/rebooking reminders by service type. Smooths out slow seasons automatically.",
+          "note": "Automated 6- or 12-month maintenance/rebooking reminders"
         }
       ]
     },
@@ -353,25 +433,33 @@
           "id": "q11-0",
           "label": "No — every quote, call, and problem comes through the owner",
           "score": 0,
-          "signal": "Owner trapped in daily firefighting"
+          "signal": "Owner trapped in daily firefighting",
+          "finding": "No — every quote, call, and problem comes through the owner. Owner trapped in daily firefighting.",
+          "note": "No every quote call problem comes"
         },
         {
           "id": "q11-1",
           "label": "Crew can do jobs, but owner handles all quoting and billing",
           "score": 1,
-          "signal": "Evening/weekend admin trap"
+          "signal": "Evening/weekend admin trap",
+          "finding": "Crew can do jobs, but owner handles all quoting and billing. Evening/weekend admin trap.",
+          "note": "Crew can do jobs but owner"
         },
         {
           "id": "q11-2",
           "label": "Office admin handles most scheduling; owner handles tricky quotes",
           "score": 2,
-          "signal": "Manageable delegation"
+          "signal": "Manageable delegation",
+          "finding": "Office admin handles most scheduling; owner handles tricky quotes. Manageable delegation.",
+          "note": "Office admin handles most scheduling owner"
         },
         {
           "id": "q11-3",
           "label": "Clear price books, SOPs, and automated workflows let the team run daily ops",
           "score": 3,
-          "signal": "Owner free to grow the business"
+          "signal": "Owner free to grow the business",
+          "finding": "Clear price books, SOPs, and automated workflows let the team run daily ops. Owner free to grow the business.",
+          "note": "Clear price books SOPs automated workflows"
         }
       ]
     },
@@ -384,25 +472,33 @@
           "id": "q12-0",
           "label": "Ride-along only — nothing written down",
           "score": 0,
-          "signal": "Quality drops whenever you hire"
+          "signal": "Quality drops whenever you hire",
+          "finding": "Ride-along only — nothing written down. Quality drops whenever you hire.",
+          "note": "Ride-along only nothing written down Quality"
         },
         {
           "id": "q12-1",
           "label": "Verbal instructions plus occasional WhatsApp reminders",
           "score": 1,
-          "signal": "Repeated callbacks and rework"
+          "signal": "Repeated callbacks and rework",
+          "finding": "Verbal instructions plus occasional WhatsApp reminders. Repeated callbacks and rework.",
+          "note": "Verbal instructions plus occasional WhatsApp reminders"
         },
         {
           "id": "q12-2",
           "label": "Printed checklists in vans",
           "score": 2,
-          "signal": "Helpful, hard to verify completion"
+          "signal": "Helpful, hard to verify completion",
+          "finding": "Printed checklists in vans. Helpful, hard to verify completion.",
+          "note": "Printed checklists in vans Helpful hard"
         },
         {
           "id": "q12-3",
           "label": "Digital mobile checklists & photo-proof SOPs required before closing a job",
           "score": 3,
-          "signal": "Consistent quality across every van/crew"
+          "signal": "Consistent quality across every van/crew",
+          "finding": "Digital mobile checklists & photo-proof SOPs required before closing a job. Consistent quality across every van/crew.",
+          "note": "Digital mobile checklists photo-proof SOPs required"
         }
       ]
     },
@@ -415,25 +511,33 @@
           "id": "q13-0",
           "label": "Phone notes, WhatsApp, paper, and a separate accounting tool",
           "score": 0,
-          "signal": "Constant double entry and lost history"
+          "signal": "Constant double entry and lost history",
+          "finding": "Phone notes, WhatsApp, paper, and a separate accounting tool. Constant double entry and lost history.",
+          "note": "Phone notes WhatsApp paper separate accounting"
         },
         {
           "id": "q13-1",
           "label": "Field tool used for scheduling, invoices re-entered in accounting",
           "score": 1,
-          "signal": "Unnecessary weekly admin"
+          "signal": "Unnecessary weekly admin",
+          "finding": "Field tool used for scheduling, invoices re-entered in accounting. Unnecessary weekly admin.",
+          "note": "Field tool used for scheduling invoices"
         },
         {
           "id": "q13-2",
           "label": "Core tools synced, leads and reviews handled separately",
           "score": 2,
-          "signal": "Mostly connected"
+          "signal": "Mostly connected",
+          "finding": "Core tools synced, leads and reviews handled separately. Mostly connected.",
+          "note": "Core tools synced leads reviews handled"
         },
         {
           "id": "q13-3",
           "label": "End-to-end sync from enquiry → quote → job → invoice → accounting → review",
           "score": 3,
-          "signal": "Clean, scalable trade operation"
+          "signal": "Clean, scalable trade operation",
+          "finding": "End-to-end sync from enquiry → quote → job → invoice → accounting → review. Clean, scalable trade operation.",
+          "note": "End-to-end sync from enquiry quote job"
         }
       ]
     },
@@ -446,25 +550,33 @@
           "id": "q14-0",
           "label": "Mostly check the bank account",
           "score": 0,
-          "signal": "Hard to spot margin leaks or slow weeks early"
+          "signal": "Hard to spot margin leaks or slow weeks early",
+          "finding": "Mostly check the bank account. Hard to spot margin leaks or slow weeks early.",
+          "note": "Mostly check the bank account Hard"
         },
         {
           "id": "q14-1",
           "label": "Reviewed once a quarter with bookkeeper",
           "score": 1,
-          "signal": "Too slow to adjust pricing or marketing"
+          "signal": "Too slow to adjust pricing or marketing",
+          "finding": "Reviewed once a quarter with bookkeeper. Too slow to adjust pricing or marketing.",
+          "note": "Reviewed once a quarter bookkeeper Too"
         },
         {
           "id": "q14-2",
           "label": "Pulled manually from software once a month",
           "score": 2,
-          "signal": "Useful, manual effort"
+          "signal": "Useful, manual effort",
+          "finding": "Pulled manually from software once a month. Useful, manual effort.",
+          "note": "Pulled manually from software once month"
         },
         {
           "id": "q14-3",
           "label": "Automated weekly owner summary via WhatsApp or email",
           "score": 3,
-          "signal": "Clear pulse on jobs, cash, and crew capacity"
+          "signal": "Clear pulse on jobs, cash, and crew capacity",
+          "finding": "Automated weekly owner summary via WhatsApp or email. Clear pulse on jobs, cash, and crew capacity.",
+          "note": "Automated weekly owner summary via WhatsApp"
         }
       ]
     }

@@ -47,8 +47,13 @@ function toolsLead(answers) {
   return `Start in ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}, which you already use.`
 }
 
-function buildHow(automation) {
-  return `How it can be built: ${automation.tools}.`
+function buildHow(automation, answers) {
+  const names = toolNames(answers)
+  const stack = names.length ? names.join(' and ') : 'the tools you already use'
+  const needsAi = /openai/i.test(automation.tools || '')
+  return needsAi
+    ? `Built with Make.com connecting ${stack}, using OpenAI only where a draft needs AI.`
+    : `Built with Make.com connecting ${stack}.`
 }
 
 function questionScore(playbook, answers, questionId) {
@@ -83,21 +88,26 @@ function matchesRule(playbook, answers, when) {
   return result
 }
 
+function areaPick(playbook, answers, areaId) {
+  const questions = playbook.questions.filter((item) => item.area === areaId)
+  return questions
+    .map((question) => ({ question, option: selectedOption(playbook, answers, question.id) }))
+    .sort((a, b) => (a.option?.score ?? 3) - (b.option?.score ?? 3))[0]
+}
+
 function areaScores(playbook, answers) {
   return playbook.areas.map((area) => {
     const questions = playbook.questions.filter((item) => item.area === area.id)
     const points = questions.reduce((sum, question) => sum + (questionScore(playbook, answers, question.id) || 0), 0)
     const score = clamp((points / 6) * 100)
+    const pick = areaPick(playbook, answers, area.id)
     return {
       ...area,
       score,
       band: score <= 33 ? 'High friction' : score <= 66 ? 'Partial' : 'Strong',
-      meaning:
-        score <= 33
-          ? 'This area looks mostly manual from the answers you gave.'
-          : score <= 66
-            ? 'Some structure is already here, and gaps still depend on people remembering.'
-            : 'This area looks comparatively repeatable from the answers you gave.',
+      note: pick?.option?.note || '',
+      finding: pick?.option?.finding || '',
+      meaning: pick?.option?.finding || '',
     }
   })
 }
@@ -150,7 +160,7 @@ function rankAutomations(playbook, answers, areas) {
       rankScore: impact * ease,
       matched: triggerMatches(playbook, answers, automation),
       toolsLead: toolsLead(answers),
-      howBuilt: buildHow(automation),
+      howBuilt: buildHow(automation, answers),
       oneLiner: `${automation.trigger} → ${automation.result}`,
       benefit: automation.benefit,
     }
@@ -197,16 +207,13 @@ function websiteSwot(siteCheck) {
   if (!siteCheck?.ok) return { strengths, weaknesses }
   const flags = siteCheck.flags || {}
   const date = siteCheck.dateLabel
-  if (flags.booking) strengths.push(`We checked your homepage on ${date}. Online booking is already on the site.`)
+  if (flags.booking) strengths.push(`We checked the site on ${date}. Online booking is already linked.`)
   if (flags.contactForm || flags.whatsapp || flags.liveChat) {
-    strengths.push(`We checked your homepage on ${date}. A visitor already has a way to start a conversation.`)
+    strengths.push(`We checked the site on ${date}. A visitor already has a way to start a conversation.`)
   }
-  if (!flags.contactForm && !flags.whatsapp && !flags.liveChat && !flags.booking) {
-    weaknesses.push(`We checked your homepage on ${date}. There is no form, chat, WhatsApp, or booking link, so visitors outside office hours have no way to leave a request.`)
-  } else if (!flags.booking) {
-    weaknesses.push(`We checked your homepage on ${date}. No online booking link was found.`)
+  for (const issue of siteCheck.topIssues || siteCheck.issues || []) {
+    weaknesses.push(issue.text)
   }
-  if (!flags.https) weaknesses.push(`We checked your homepage on ${date}. The page was not served over HTTPS.`)
   return { strengths, weaknesses }
 }
 
@@ -224,26 +231,27 @@ function buildSwot(playbook, answers, areas, workflows, siteCheck) {
   const uniqueStrongest = areas.filter((area) => area.score === strongest.score).length === 1
   fillQuadrant(buckets.strength, [
     uniqueStrongest
-      ? `${strongest.title} is the strongest area on this report, at ${strongest.score}/100.`
+      ? strongest.finding || toolsLead(answers)
       : toolsLead(answers),
-    'You finished this audit, which is enough to choose a first change across the business.',
+    [...areas].sort((a, b) => b.score - a.score)[1]?.finding || toolsLead(answers),
   ])
-  fillQuadrant(buckets.weakness, weakest.slice(0, 2).map((area) => `${area.title} scored ${area.score}/100 from your answers.`))
+  fillQuadrant(
+    buckets.weakness,
+    weakest.slice(0, 2).map((area) => area.finding),
+  )
   fillQuadrant(
     buckets.opportunity,
     workflows.map((item) => item.benefit),
   )
   fillQuadrant(buckets.threat, [
-    `${weakest[0].title} is the area most likely to slip when the week gets busy.`,
-    answers.path === 'business' && (answers.teamSize === 'solo' || questionScore(playbook, answers, 'Q11') <= 1)
-      ? 'If key work lives with one person, an absence can stall the rest of the business.'
-      : 'A process that depends on memory tends to drop steps in a busy week.',
+    weakest[0]?.finding,
+    weakest[1]?.finding,
   ])
 
   return {
     note:
       siteCheck?.ok
-        ? `Based on your answers and a homepage check on ${siteCheck.dateLabel}. These points are not industry benchmarks.`
+        ? `Based on your answers and a website check on ${siteCheck.dateLabel}. These points are not industry benchmarks.`
         : 'Based on your answers. These points are not industry benchmarks.',
     strengths: buckets.strength.slice(0, 3),
     weaknesses: buckets.weakness.slice(0, 3),
@@ -252,23 +260,14 @@ function buildSwot(playbook, answers, areas, workflows, siteCheck) {
   }
 }
 
-function keyFindings(playbook, answers, areas) {
-  const weakest = [...areas].sort((a, b) => a.score - b.score).slice(0, 3)
-  return weakest.map((area) => {
-    const questions = playbook.questions.filter((item) => item.area === area.id)
-    const ranked = questions
-      .map((question) => ({ question, option: selectedOption(playbook, answers, question.id) }))
-      .sort((a, b) => (a.option?.score ?? 3) - (b.option?.score ?? 3))
-    const pick = ranked[0]
-    const score = pick.option?.score ?? 0
-    const detail =
-      score <= 0
-        ? 'The answers in this area show the work is still mostly manual.'
-        : score === 1
-          ? 'The answers in this area show the work still depends on someone remembering the next step.'
-          : 'The answers in this area show some structure, with gaps that still take manual effort.'
-    return `${area.title} scored ${area.score}/100. ${detail}`
-  })
+function keyFindings(areas, siteCheck) {
+  const areaFindings = [...areas]
+    .sort((a, b) => a.score - b.score)
+    .map((area) => area.finding)
+    .filter(Boolean)
+  const siteIssue = siteCheck?.topIssues?.[0]?.text || siteCheck?.issues?.[0]?.text
+  if (siteIssue) return [siteIssue, ...areaFindings].slice(0, 3)
+  return areaFindings.slice(0, 3)
 }
 
 function labelForContext(question, answers) {
@@ -372,7 +371,7 @@ export function buildReport(answers) {
     answers.path === 'business'
       ? answers.siteCheck || (answers.websiteSkip ? { skipped: true, ok: false, checks: [], note: 'No website was provided, so this report uses your answers only.' } : null)
       : null
-  const findings = keyFindings(playbook, answers, areas)
+  const findings = keyFindings(areas, siteCheck)
   const cost = costOfDoingNothing(answers, playbook)
   const hours = hoursMeta(playbook, answers)
   const swot = buildSwot(playbook, answers, areas, workflows, siteCheck)

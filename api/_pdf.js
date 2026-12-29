@@ -150,7 +150,8 @@ function drawHeatmap(ui, fonts, report) {
       color: scoreColor(area.score),
     })
     ui.text(String(area.score), barX + barW + 6, ui.y - 11, 8.5, fonts.semibold, scoreColor(area.score))
-    ui.y -= 16
+    if (area.note) ui.text(area.note, MARGIN, ui.y - 21, 7.5, fonts.regular, MUTED)
+    ui.y -= area.note ? 26 : 16
   }
   ui.y -= 8
 }
@@ -243,7 +244,7 @@ function drawAutomations(ui, fonts, report) {
   ui.text(report.path === 'business' ? 'Top 3 automations' : 'Three setups', MARGIN, ui.y - 14, 13, fonts.semibold, NAVY)
   ui.y -= 22
   for (const item of report.workflows) {
-    const benefit = `${item.oneLiner || item.trigger || ''} ${item.benefit || item.result || ''}`.trim()
+    const benefit = `${item.oneLiner || item.trigger || ''} ${item.benefit || item.result || ''} ${item.howBuilt || ''}`.trim()
     const lines = wrapText(benefit, fonts.regular, 9, ui.contentWidth - 20).slice(0, 3)
     const h = 34 + lines.length * 12
     ui.page.drawRectangle({ x: MARGIN, y: ui.y - h, width: ui.contentWidth, height: h, color: PAPER })
@@ -278,6 +279,9 @@ function drawWebsiteCheck(ui, fonts, report) {
   ui.y -= 20
   ui.paragraph(site.note || site.summary, { size: 8.5, color: MUTED, after: 6 })
   if (!site.ok) return
+  for (const issue of (site.topIssues || []).slice(0, 3)) {
+    ui.paragraph(issue.text, { size: 8.5, after: 3 })
+  }
   const checks = (site.checks || []).filter((item) => item.id !== 'ecommerce' || item.passed)
   const colW = ui.contentWidth / 2
   checks.forEach((item, index) => {

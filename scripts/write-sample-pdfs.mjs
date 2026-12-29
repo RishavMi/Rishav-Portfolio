@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import { PLAYBOOKS } from '../src/audit/catalog.js'
 import { buildReport } from '../src/lib/audit.js'
 import { buildReportPdf } from '../api/_pdf.js'
-import { analyzeHtml, buildSiteCheckResult } from '../api/_sitecheck.js'
+import { analyzeHtml, buildSiteCheckResult, detectSiteIssues } from '../api/_sitecheck.js'
 
 const outDir = '/opt/cursor/artifacts'
 fs.mkdirSync(outDir, { recursive: true })
@@ -10,20 +10,34 @@ fs.mkdirSync(outDir, { recursive: true })
 function scores(playbook, pattern) {
   return Object.fromEntries(
     playbook.questions.map((question, index) => {
-      const score = pattern[index % pattern.length]
+      const score = pattern[index]
       return [question.id, question.options.find((option) => option.score === score).id]
     }),
   )
 }
 
-const homepage = fs.readFileSync(new URL('./fixtures/northwind-homepage.html', import.meta.url), 'utf8')
-const contact = fs.readFileSync(new URL('./fixtures/northwind-contact.html', import.meta.url), 'utf8')
+const readFixture = (name) => fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8')
+const checkedOn = new Date('2026-12-29T00:00:00Z')
+const fixturePages = [
+  { role: 'homepage', url: 'https://northwind-dental.example/', status: 200, html: readFixture('dental-home.html'), elapsedMs: 480 },
+  { role: 'contact', url: 'https://northwind-dental.example/contact', status: 200, html: readFixture('dental-contact.html'), elapsedMs: 220 },
+  { role: 'about', url: 'https://northwind-dental.example/about', status: 200, html: readFixture('dental-about.html'), elapsedMs: 180 },
+  { role: 'pricing', url: 'https://northwind-dental.example/services', status: 200, html: readFixture('dental-services.html'), elapsedMs: 190 },
+  { role: 'listing', url: 'https://northwind-dental.example/work', status: 200, html: readFixture('dental-work.html'), elapsedMs: 170 },
+  { role: 'booking', url: 'https://northwind-dental.example/book', status: 404, html: '', elapsedMs: 90 },
+]
 const siteCheck = buildSiteCheckResult({
-  url: 'https://northwind.example/',
-  finalUrl: 'https://northwind.example/',
-  analysis: analyzeHtml(homepage, { url: 'https://northwind.example/', extraHtml: contact, elapsedMs: 420 }),
-  checkedOn: new Date('2026-12-29T00:00:00Z'),
+  url: 'https://northwind-dental.example/',
+  finalUrl: 'https://northwind-dental.example/',
+  analysis: analyzeHtml(fixturePages[0].html, {
+    url: fixturePages[0].url,
+    extraHtml: fixturePages.map((page) => page.html).join('\n'),
+    elapsedMs: 480,
+  }),
+  checkedOn,
   contactChecked: true,
+  pagesChecked: ['homepage', '/contact', '/about', '/services', '/work', '/book'],
+  issues: detectSiteIssues(fixturePages, { industry: 'dental', checkedOn }),
 })
 
 const samples = [
@@ -33,7 +47,7 @@ const samples = [
     answers: {
       path: 'business',
       industry: 'dental',
-      website: 'https://northwind.example/',
+      website: 'https://northwind-dental.example/',
       websiteSkip: false,
       siteCheck,
       teamSize: 'small',
@@ -44,7 +58,7 @@ const samples = [
       hours: '10to20',
       hourlyValue: '35',
       goal: 'enquiries',
-      scores: scores(PLAYBOOKS.dental, [0, 1, 1, 0]),
+      scores: scores(PLAYBOOKS.dental, [1, 2, 0, 1, 2, 0, 3, 2, 1, 2, 0, 1, 2, 3]),
       company: 'Northwind Dental',
     },
   },
@@ -63,7 +77,7 @@ const samples = [
       hours: '20to40',
       hourlyValue: '50',
       goal: 'time',
-      scores: scores(PLAYBOOKS.agency, [1, 0, 2, 1]),
+      scores: scores(PLAYBOOKS.agency, [2, 1, 0, 1, 3, 2, 1, 0, 2, 1, 0, 2, 3, 1]),
       company: 'Northwind Studio',
     },
   },
@@ -82,7 +96,7 @@ const samples = [
       hours: '5to10',
       skipHourlyValue: true,
       goal: 'convert',
-      scores: scores(PLAYBOOKS['home-services'], [0, 1, 0, 2]),
+      scores: scores(PLAYBOOKS['home-services'], [0, 1, 1, 0, 2, 1, 3, 2, 1, 2, 0, 1, 2, 3]),
       company: 'Northwind Home Services',
     },
   },
@@ -95,7 +109,7 @@ const samples = [
       ecosystem: ['google', 'notes'],
       hours: '6to12',
       goal: 'inbox',
-      scores: scores(PLAYBOOKS.personal, [0, 1, 1, 2]),
+      scores: scores(PLAYBOOKS.personal, [0, 1, 2, 1, 3, 2, 1, 0, 2, 1, 0, 2, 1, 3]),
     },
   },
 ]

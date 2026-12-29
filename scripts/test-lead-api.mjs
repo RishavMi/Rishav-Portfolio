@@ -4,7 +4,7 @@ import { processLeadRequest, processReportRequest, processSiteCheckRequest, rese
 import { INDUSTRIES, PLAYBOOKS } from '../src/audit/catalog.js'
 import { buildReport, isAuditComplete, questionsFor, summarizeReport } from '../src/lib/audit.js'
 import { buildReportPdf } from '../api/_pdf.js'
-import { analyzeHtml, buildSiteCheckResult, checkSite, isPrivateIp, normalizeWebsiteUrl } from '../api/_sitecheck.js'
+import { analyzeHtml, checkSite, isPrivateIp, normalizeWebsiteUrl } from '../api/_sitecheck.js'
 
 function assert(condition, message) {
   if (!condition) throw new Error(message)
@@ -24,8 +24,11 @@ function baseLead(overrides = {}) {
   }
 }
 
-function lowScores(playbook, score = 0) {
-  return Object.fromEntries(playbook.questions.map((question) => [question.id, question.options.find((option) => option.score === score).id]))
+function mixedScores(playbook) {
+  const pattern = [3, 2, 0, 1, 2, 1, 3, 2, 1, 0, 2, 3, 1, 0]
+  return Object.fromEntries(
+    playbook.questions.map((question, index) => [question.id, question.options.find((option) => option.score === pattern[index]).id]),
+  )
 }
 
 function businessAnswers(industry, overrides = {}) {
@@ -44,7 +47,7 @@ function businessAnswers(industry, overrides = {}) {
     hourlyValue: '40',
     skipHourlyValue: false,
     goal: 'time',
-    scores: lowScores(playbook, 1),
+    scores: mixedScores(playbook),
     company: 'Northwind Studio',
     ...overrides,
   }
@@ -57,7 +60,7 @@ function personalAnswers(overrides = {}) {
     ecosystem: ['google', 'notes'],
     hours: '6to12',
     goal: 'inbox',
-    scores: lowScores(PLAYBOOKS.personal, 1),
+    scores: mixedScores(PLAYBOOKS.personal),
     ...overrides,
   }
 }
@@ -66,7 +69,10 @@ function assertReport(report, label) {
   assert(report.areas.length === 7, `${label} needs 7 areas`)
   assert(report.areas.every((area) => area.title && Number.isFinite(area.score)), `${label} areas need titles and scores`)
   assert(report.keyFindings.length === 3, `${label} needs 3 findings`)
-  assert(new Set(report.keyFindings.map((item) => item.split(' scored ')[0])).size === 3, `${label} findings should come from different areas`)
+  assert(new Set(report.keyFindings).size === 3, `${label} findings should be three distinct sentences`)
+  assert(report.keyFindings.every((item) => !/scored\s+\d+\/100/i.test(item)), `${label} findings must not use the scored template`)
+  assert(report.areas.every((area) => area.note && area.note.split(/\s+/).length >= 4 && area.note.split(/\s+/).length <= 6), `${label} heat-map notes should be 4-6 words`)
+  assert(new Set(report.areas.map((area) => area.score)).size >= 3, `${label} mixed answers should produce differing area scores`)
   assert(report.workflows.length === 3, `${label} needs 3 automations`)
   assert(new Set(report.workflows.map((item) => item.area)).size === 3, `${label} top 3 must come from different areas`)
   assert(report.swot.strengths.length >= 2 && report.swot.weaknesses.length >= 2, `${label} SWOT should not be empty`)
@@ -174,16 +180,36 @@ async function run() {
   const contact = fs.readFileSync(new URL('./fixtures/northwind-contact.html', import.meta.url), 'utf8')
   const analysis = analyzeHtml(homepage, { url: 'https://northwind.example/', extraHtml: contact, elapsedMs: 420 })
   assert(analysis.flags.contactForm && !analysis.flags.booking, 'fixture site check detections')
-  const siteCheck = buildSiteCheckResult({
-    url: 'https://northwind.example/',
-    finalUrl: 'https://northwind.example/',
-    analysis,
-    checkedOn: new Date('2026-12-29T00:00:00Z'),
-    contactChecked: true,
+
+  const dentalPages = {
+    '/': fs.readFileSync(new URL('./fixtures/dental-home.html', import.meta.url), 'utf8'),
+    '/contact': fs.readFileSync(new URL('./fixtures/dental-contact.html', import.meta.url), 'utf8'),
+    '/about': fs.readFileSync(new URL('./fixtures/dental-about.html', import.meta.url), 'utf8'),
+    '/services': fs.readFileSync(new URL('./fixtures/dental-services.html', import.meta.url), 'utf8'),
+    '/work': fs.readFileSync(new URL('./fixtures/dental-work.html', import.meta.url), 'utf8'),
+  }
+  const live = await checkSite('https://northwind-dental.example/', {
+    now: Date.parse('2026-12-29T00:00:00Z'),
+    industry: 'dental',
+    lookup: async () => [{ address: '93.184.216.34', family: 4 }],
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname
+      if (path === '/book') {
+        return { status: 404, headers: { get: () => 'text/html' }, text: async () => 'missing' }
+      }
+      return { status: 200, headers: { get: () => 'text/html' }, text: async () => dentalPages[path] || dentalPages['/'] }
+    },
   })
-  const withSite = buildReport(businessAnswers('dental', { websiteSkip: false, website: 'https://northwind.example/', siteCheck }))
-  assert(withSite.swot.weaknesses.some((item) => item.includes('We checked your homepage on')), 'SWOT should merge website findings')
-  assert(summarizeReport(withSite).includes('northwind.example'), 'summary should include the website')
+  assert(live.ok, 'dental fixture check should succeed')
+  assert(live.pagesChecked.includes('/contact') && live.pagesChecked.includes('/book'), 'site check should name the pages it checked')
+  assert(live.topIssues.length >= 2, 'site check should rank major issues')
+  assert(live.issues.some((item) => /contact page/i.test(item.text) && /no form|no detectable form/i.test(item.text)), 'contact page without a form should be reported')
+  assert(live.issues.some((item) => /404/.test(item.text)), 'broken booking link should be reported')
+  const withSite = buildReport(businessAnswers('dental', { websiteSkip: false, website: 'https://northwind-dental.example/', siteCheck: live }))
+  assert(withSite.keyFindings.some((item) => live.topIssues.some((issue) => item === issue.text)), 'a top website issue should appear in the findings')
+  assert(withSite.workflows.every((item) => item.howBuilt.includes('Make.com')), 'recommendations should name Make.com')
+  assert(withSite.keyFindings.every((item) => !/scored\s+\d+\/100/i.test(item)), 'findings must stay specific')
+  assert(summarizeReport(withSite).includes('northwind-dental.example'), 'summary should include the website')
 
   const blocked = await checkSite('http://127.0.0.1/', {
     lookup: async () => [{ address: '127.0.0.1', family: 4 }],
@@ -192,21 +218,6 @@ async function run() {
     },
   })
   assert(!blocked.ok && blocked.reason === 'blocked', 'localhost must be blocked before fetch')
-
-  const fetched = []
-  const live = await checkSite('northwind.example', {
-    now: Date.parse('2026-12-29T00:00:00Z'),
-    lookup: async () => [{ address: '93.184.216.34', family: 4 }],
-    fetchImpl: async (url) => {
-      fetched.push(String(url))
-      return {
-        status: 200,
-        headers: { get: () => 'text/html' },
-        text: async () => (String(url).includes('/contact') ? contact : homepage),
-      }
-    },
-  })
-  assert(live.ok && fetched.some((url) => url.includes('/contact')), 'site check should fetch a linked contact page')
 
   resetRateLimitForTests()
   const endpoint = await processSiteCheckRequest({

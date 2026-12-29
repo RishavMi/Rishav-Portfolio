@@ -67,6 +67,7 @@ export default function AuditReport({ report, lead, emailStatus, downloadStatus,
               <div className="progress-track mt-3" aria-hidden="true">
                 <div className="progress-bar" style={{ width: `${area.score}%` }} />
               </div>
+              {area.note && <p className="mt-2 text-sm text-[var(--color-muted)]">{area.note}</p>}
             </article>
           ))}
         </div>
@@ -115,6 +116,15 @@ export default function AuditReport({ report, lead, emailStatus, downloadStatus,
         <section className="card p-5 sm:p-7">
           <h2 className="font-serif text-2xl tracking-tight">Your website check</h2>
           <p className="mt-2 text-sm text-[var(--color-muted)]">{report.siteCheck.note}</p>
+          {(report.siteCheck.topIssues || []).length > 0 && (
+            <ul className="mt-4 space-y-2">
+              {report.siteCheck.topIssues.slice(0, 3).map((issue) => (
+                <li key={issue.id} className="rounded-2xl bg-[var(--color-accent-soft)] px-4 py-3 text-sm text-[var(--color-accent-dark)]">
+                  {issue.text}
+                </li>
+              ))}
+            </ul>
+          )}
           {report.siteCheck.ok && (
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {report.siteCheck.checks

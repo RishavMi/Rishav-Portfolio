@@ -43,25 +43,33 @@
           "id": "q1-0",
           "label": "DMs, emails, and calls scattered across founder inboxes",
           "score": 0,
-          "signal": "Leads slip through cracks when delivery gets busy"
+          "signal": "Leads slip through cracks when delivery gets busy",
+          "finding": "DMs, emails, and calls scattered across founder inboxes. Leads slip through cracks when delivery gets busy.",
+          "note": "DMs emails and calls scattered across"
         },
         {
           "id": "q1-1",
           "label": "Simple contact form with manual email back-and-forth",
           "score": 1,
-          "signal": "High time spent on unqualified budget/scope fits"
+          "signal": "High time spent on unqualified budget/scope fits",
+          "finding": "Simple contact form with manual email back-and-forth. High time spent on unqualified budget/scope fits.",
+          "note": "Simple contact form with manual email"
         },
         {
           "id": "q1-2",
           "label": "Discovery form capturing budget, timeline, and goals",
           "score": 2,
-          "signal": "Good qualification, manual CRM logging"
+          "signal": "Good qualification, manual CRM logging",
+          "finding": "Discovery form capturing budget, timeline, and goals. Good qualification, manual CRM logging.",
+          "note": "Discovery form capturing budget timeline goals"
         },
         {
           "id": "q1-3",
           "label": "Qualified intake form synced to CRM with auto-routed booking link",
           "score": 3,
-          "signal": "Predictable, pre-qualified inbound flow"
+          "signal": "Predictable, pre-qualified inbound flow",
+          "finding": "Qualified intake form synced to CRM with auto-routed booking link. Predictable, pre-qualified inbound flow.",
+          "note": "Qualified intake form synced CRM auto-routed"
         }
       ]
     },
@@ -74,25 +82,33 @@
           "id": "q2-0",
           "label": "Almost never — client work always pushes it off",
           "score": 0,
-          "signal": "Feast-or-famine pipeline cycle"
+          "signal": "Feast-or-famine pipeline cycle",
+          "finding": "Almost never — client work always pushes it off. Feast-or-famine pipeline cycle.",
+          "note": "Almost never client work always pushes"
         },
         {
           "id": "q2-1",
           "label": "Occasionally write a case study or LinkedIn post manually",
           "score": 1,
-          "signal": "Unpredictable inbound authority"
+          "signal": "Unpredictable inbound authority",
+          "finding": "Occasionally write a case study or LinkedIn post manually. Unpredictable inbound authority.",
+          "note": "Occasionally write a case study LinkedIn"
         },
         {
           "id": "q2-2",
           "label": "Monthly content calendar executed manually",
           "score": 2,
-          "signal": "Steady effort, heavy team time"
+          "signal": "Steady effort, heavy team time",
+          "finding": "Monthly content calendar executed manually. Steady effort, heavy team time.",
+          "note": "Monthly content calendar executed manually Steady"
         },
         {
           "id": "q2-3",
           "label": "Repeatable workflow turning project wins/notes into drafts & scheduled posts",
           "score": 3,
-          "signal": "Consistent pipeline building alongside delivery"
+          "signal": "Consistent pipeline building alongside delivery",
+          "finding": "Repeatable workflow turning project wins/notes into drafts & scheduled posts. Consistent pipeline building alongside delivery.",
+          "note": "Repeatable workflow turning project wins/notes into"
         }
       ]
     },
@@ -105,25 +121,33 @@
           "id": "q3-0",
           "label": "5+ days — built from scratch in slides/docs each time",
           "score": 0,
-          "signal": "Prospect momentum cools before proposal lands"
+          "signal": "Prospect momentum cools before proposal lands",
+          "finding": "5+ days — built from scratch in slides/docs each time. Prospect momentum cools before proposal lands.",
+          "note": "5+ days built from scratch slides/docs"
         },
         {
           "id": "q3-1",
           "label": "2–4 days using an old proposal edited manually",
           "score": 1,
-          "signal": "Risk of copy-paste errors and founder bottleneck"
+          "signal": "Risk of copy-paste errors and founder bottleneck",
+          "finding": "2–4 days using an old proposal edited manually. Risk of copy-paste errors and founder bottleneck.",
+          "note": "2 4 days using old proposal"
         },
         {
           "id": "q3-2",
           "label": "Within 24–48 hours using clean modular templates",
           "score": 2,
-          "signal": "Good speed, still manual assembly"
+          "signal": "Good speed, still manual assembly",
+          "finding": "Within 24–48 hours using clean modular templates. Good speed, still manual assembly.",
+          "note": "Within 24 48 hours using clean"
         },
         {
           "id": "q3-3",
           "label": "Same day via call-note-to-proposal workflow + e-sign/deposit link",
           "score": 3,
-          "signal": "High close velocity while excitement is peak"
+          "signal": "High close velocity while excitement is peak",
+          "finding": "Same day via call-note-to-proposal workflow + e-sign/deposit link. High close velocity while excitement is peak.",
+          "note": "Same day via call-note-to-proposal workflow +"
         }
       ]
     },
@@ -136,25 +160,33 @@
           "id": "q4-0",
           "label": "Mostly in memory or buried email threads",
           "score": 0,
-          "signal": "Warm pipeline goes cold permanently"
+          "signal": "Warm pipeline goes cold permanently",
+          "finding": "Mostly in memory or buried email threads. Warm pipeline goes cold permanently.",
+          "note": "Mostly in memory or buried email"
         },
         {
           "id": "q4-1",
           "label": "Spreadsheet or CRM updated sporadically",
           "score": 1,
-          "signal": "Inconsistent follow-up cadence"
+          "signal": "Inconsistent follow-up cadence",
+          "finding": "Spreadsheet or CRM updated sporadically. Inconsistent follow-up cadence.",
+          "note": "Spreadsheet or CRM updated sporadically Inconsistent"
         },
         {
           "id": "q4-2",
           "label": "CRM pipeline reviewed weekly with manual outreach",
           "score": 2,
-          "signal": "Good visibility, manual nudging"
+          "signal": "Good visibility, manual nudging",
+          "finding": "CRM pipeline reviewed weekly with manual outreach. Good visibility, manual nudging.",
+          "note": "CRM pipeline reviewed weekly manual outreach"
         },
         {
           "id": "q4-3",
           "label": "Automated proposal follow-ups + scheduled 60/90-day nurture for \"later\" leads",
           "score": 3,
-          "signal": "Compounding revenue from past conversations"
+          "signal": "Compounding revenue from past conversations",
+          "finding": "Automated proposal follow-ups + scheduled 60/90-day nurture for \"later\" leads. Compounding revenue from past conversations.",
+          "note": "Automated proposal follow-ups + scheduled 60/90-day"
         }
       ]
     },
@@ -167,25 +199,33 @@
           "id": "q5-0",
           "label": "Manual scramble: chase logins, assets, brief, Slack invite, folders",
           "score": 0,
-          "signal": "Clumsy first impression and delayed kickoff"
+          "signal": "Clumsy first impression and delayed kickoff",
+          "finding": "Manual scramble: chase logins, assets, brief, Slack invite, folders. Clumsy first impression and delayed kickoff.",
+          "note": "Manual scramble chase logins assets brief"
         },
         {
           "id": "q5-1",
           "label": "Account manager runs through a manual checklist",
           "score": 1,
-          "signal": "Takes hours per client and misses occasional steps"
+          "signal": "Takes hours per client and misses occasional steps",
+          "finding": "Account manager runs through a manual checklist. Takes hours per client and misses occasional steps.",
+          "note": "Account manager runs through manual checklist"
         },
         {
           "id": "q5-2",
           "label": "Standard onboarding form sent manually",
           "score": 2,
-          "signal": "Organized intake, manual project setup"
+          "signal": "Organized intake, manual project setup",
+          "finding": "Standard onboarding form sent manually. Organized intake, manual project setup.",
+          "note": "Standard onboarding form sent manually Organized"
         },
         {
           "id": "q5-3",
           "label": "Signed contract auto-triggers onboarding form, folders, Slack/workspace & tasks",
           "score": 3,
-          "signal": "Impressively smooth day-one client experience"
+          "signal": "Impressively smooth day-one client experience",
+          "finding": "Signed contract auto-triggers onboarding form, folders, Slack/workspace & tasks. Impressively smooth day-one client experience.",
+          "note": "Signed contract auto-triggers onboarding form folders"
         }
       ]
     },
@@ -198,25 +238,33 @@
           "id": "q6-0",
           "label": "Screenshots and manual copy-paste into slides/PDFs every month",
           "score": 0,
-          "signal": "Huge recurring margin drain"
+          "signal": "Huge recurring margin drain",
+          "finding": "Screenshots and manual copy-paste into slides/PDFs every month. Huge recurring margin drain.",
+          "note": "Screenshots and manual copy-paste into slides/PDFs"
         },
         {
           "id": "q6-1",
           "label": "Export CSVs from each platform and build sheets manually",
           "score": 1,
-          "signal": "Repetitive monthly crunch across accounts"
+          "signal": "Repetitive monthly crunch across accounts",
+          "finding": "Export CSVs from each platform and build sheets manually. Repetitive monthly crunch across accounts.",
+          "note": "Export CSVs from each platform build"
         },
         {
           "id": "q6-2",
           "label": "Live dashboard exists, but commentary is written from scratch",
           "score": 2,
-          "signal": "Faster data, still manual narrative"
+          "signal": "Faster data, still manual narrative",
+          "finding": "Live dashboard exists, but commentary is written from scratch. Faster data, still manual narrative.",
+          "note": "Live dashboard exists but commentary written"
         },
         {
           "id": "q6-3",
           "label": "Automated data pull + AI-assisted executive summary ready for human polish",
           "score": 3,
-          "signal": "High-value reporting in a fraction of the time"
+          "signal": "High-value reporting in a fraction of the time",
+          "finding": "Automated data pull + AI-assisted executive summary ready for human polish. High-value reporting in a fraction of the time.",
+          "note": "Automated data pull + AI-assisted executive"
         }
       ]
     },
@@ -229,25 +277,33 @@
           "id": "q7-0",
           "label": "Manual invoices; extra requests often go unbilled",
           "score": 0,
-          "signal": "Silent scope creep eroding agency profit"
+          "signal": "Silent scope creep eroding agency profit",
+          "finding": "Manual invoices; extra requests often go unbilled. Silent scope creep eroding agency profit.",
+          "note": "Manual invoices extra requests often go"
         },
         {
           "id": "q7-1",
           "label": "Recurring invoices sent manually; scope changes tracked in email",
           "score": 1,
-          "signal": "Frequent billing delays and awkward conversations"
+          "signal": "Frequent billing delays and awkward conversations",
+          "finding": "Recurring invoices sent manually; scope changes tracked in email. Frequent billing delays and awkward conversations.",
+          "note": "Recurring invoices sent manually scope changes"
         },
         {
           "id": "q7-2",
           "label": "Automated retainer billing; out-of-scope logged manually",
           "score": 2,
-          "signal": "Clean base billing, partial scope protection"
+          "signal": "Clean base billing, partial scope protection",
+          "finding": "Automated retainer billing; out-of-scope logged manually. Clean base billing, partial scope protection.",
+          "note": "Automated retainer billing out-of-scope logged manually"
         },
         {
           "id": "q7-3",
           "label": "Automated retainer/milestone billing + structured change-order approval flow",
           "score": 3,
-          "signal": "Protected margins and predictable cash flow"
+          "signal": "Protected margins and predictable cash flow",
+          "finding": "Automated retainer/milestone billing + structured change-order approval flow. Protected margins and predictable cash flow.",
+          "note": "Automated retainer/milestone billing + structured change-order"
         }
       ]
     },
@@ -260,25 +316,33 @@
           "id": "q8-0",
           "label": "End-of-quarter accounting surprise",
           "score": 0,
-          "signal": "Unclear which clients actually make money"
+          "signal": "Unclear which clients actually make money",
+          "finding": "End-of-quarter accounting surprise. Unclear which clients actually make money.",
+          "note": "End-of-quarter accounting surprise Unclear which clients"
         },
         {
           "id": "q8-1",
           "label": "Manual spreadsheets updated monthly",
           "score": 1,
-          "signal": "Slow, error-prone margin tracking"
+          "signal": "Slow, error-prone margin tracking",
+          "finding": "Manual spreadsheets updated monthly. Slow, error-prone margin tracking.",
+          "note": "Manual spreadsheets updated monthly Slow error-prone"
         },
         {
           "id": "q8-2",
           "label": "Time/expenses logged in tools, reconciled manually",
           "score": 2,
-          "signal": "Decent data, manual synthesis"
+          "signal": "Decent data, manual synthesis",
+          "finding": "Time/expenses logged in tools, reconciled manually. Decent data, manual synthesis.",
+          "note": "Time/expenses logged in tools reconciled manually"
         },
         {
           "id": "q8-3",
           "label": "Automated expense/time tagging synced to accounting by client",
           "score": 3,
-          "signal": "Clear real-time profitability per account"
+          "signal": "Clear real-time profitability per account",
+          "finding": "Automated expense/time tagging synced to accounting by client. Clear real-time profitability per account.",
+          "note": "Automated expense/time tagging synced accounting client"
         }
       ]
     },
@@ -291,25 +355,33 @@
           "id": "q9-0",
           "label": "We usually find out when they send a cancellation email",
           "score": 0,
-          "signal": "Reactive churn with no recovery window"
+          "signal": "Reactive churn with no recovery window",
+          "finding": "We usually find out when they send a cancellation email. Reactive churn with no recovery window.",
+          "note": "We usually find out when they"
         },
         {
           "id": "q9-1",
           "label": "Account managers rely on gut feel during calls",
           "score": 1,
-          "signal": "Easy to miss quiet dissatisfaction"
+          "signal": "Easy to miss quiet dissatisfaction",
+          "finding": "Account managers rely on gut feel during calls. Easy to miss quiet dissatisfaction.",
+          "note": "Account managers rely on gut feel"
         },
         {
           "id": "q9-2",
           "label": "Periodic manual check-in calls or quarterly reviews",
           "score": 2,
-          "signal": "Helpful, depends on manager consistency"
+          "signal": "Helpful, depends on manager consistency",
+          "finding": "Periodic manual check-in calls or quarterly reviews. Helpful, depends on manager consistency.",
+          "note": "Periodic manual check-in calls quarterly reviews"
         },
         {
           "id": "q9-3",
           "label": "Automated monthly pulse check + alert when sentiment or engagement drops",
           "score": 3,
-          "signal": "Early warning system protecting retainer MRR"
+          "signal": "Early warning system protecting retainer MRR",
+          "finding": "Automated monthly pulse check + alert when sentiment or engagement drops. Early warning system protecting retainer MRR.",
+          "note": "Automated monthly pulse check + alert"
         }
       ]
     },
@@ -322,25 +394,33 @@
           "id": "q10-0",
           "label": "Rarely ask unless we remember",
           "score": 0,
-          "signal": "Leaves warmest growth channel unused"
+          "signal": "Leaves warmest growth channel unused",
+          "finding": "Rarely ask unless we remember. Leaves warmest growth channel unused.",
+          "note": "Rarely ask unless we remember Leaves"
         },
         {
           "id": "q10-1",
           "label": "Founder asks informally when a campaign goes well",
           "score": 1,
-          "signal": "Sporadic social proof"
+          "signal": "Sporadic social proof",
+          "finding": "Founder asks informally when a campaign goes well. Sporadic social proof.",
+          "note": "Founder asks informally when campaign goes"
         },
         {
           "id": "q10-2",
           "label": "Manual quarterly review includes upsell discussion",
           "score": 2,
-          "signal": "Good structure, manual tracking"
+          "signal": "Good structure, manual tracking",
+          "finding": "Manual quarterly review includes upsell discussion. Good structure, manual tracking.",
+          "note": "Manual quarterly review includes upsell discussion"
         },
         {
           "id": "q10-3",
           "label": "Automated milestone win check-in triggering testimonial ask & expansion prompt",
           "score": 3,
-          "signal": "Systematic retention and expansion"
+          "signal": "Systematic retention and expansion",
+          "finding": "Automated milestone win check-in triggering testimonial ask & expansion prompt. Systematic retention and expansion.",
+          "note": "Automated milestone win check-in triggering testimonial"
         }
       ]
     },
@@ -353,25 +433,33 @@
           "id": "q11-0",
           "label": "Almost everything flows through the founder",
           "score": 0,
-          "signal": "Agency cannot grow beyond founder's calendar"
+          "signal": "Agency cannot grow beyond founder's calendar",
+          "finding": "Almost everything flows through the founder. Agency cannot grow beyond founder's calendar.",
+          "note": "Almost everything flows through founder Agency"
         },
         {
           "id": "q11-1",
           "label": "Team executes, but founder still reviews every deliverable",
           "score": 1,
-          "signal": "Founder bottleneck slows delivery"
+          "signal": "Founder bottleneck slows delivery",
+          "finding": "Team executes, but founder still reviews every deliverable. Founder bottleneck slows delivery.",
+          "note": "Team executes but founder still reviews"
         },
         {
           "id": "q11-2",
           "label": "Account leads handle day-to-day; founder steps in for escalations",
           "score": 2,
-          "signal": "Healthy delegation on routine work"
+          "signal": "Healthy delegation on routine work",
+          "finding": "Account leads handle day-to-day; founder steps in for escalations. Healthy delegation on routine work.",
+          "note": "Account leads handle day-to-day founder steps"
         },
         {
           "id": "q11-3",
           "label": "Documented QA checklists, clear ownership, and founder focused on growth",
           "score": 3,
-          "signal": "Scalable agency operating model"
+          "signal": "Scalable agency operating model",
+          "finding": "Documented QA checklists, clear ownership, and founder focused on growth. Scalable agency operating model.",
+          "note": "Documented QA checklists clear ownership founder"
         }
       ]
     },
@@ -384,25 +472,33 @@
           "id": "q12-0",
           "label": "Ad-hoc walkthroughs and hunting for links/logins",
           "score": 0,
-          "signal": "Slow ramp-up and inconsistent quality"
+          "signal": "Slow ramp-up and inconsistent quality",
+          "finding": "Ad-hoc walkthroughs and hunting for links/logins. Slow ramp-up and inconsistent quality.",
+          "note": "Ad-hoc walkthroughs and hunting links/logins Slow"
         },
         {
           "id": "q12-1",
           "label": "Shared folder with outdated docs",
           "score": 1,
-          "signal": "Frequent interruptions to senior staff"
+          "signal": "Frequent interruptions to senior staff",
+          "finding": "Shared folder with outdated docs. Frequent interruptions to senior staff.",
+          "note": "Shared folder with outdated docs Frequent"
         },
         {
           "id": "q12-2",
           "label": "Checklist tracked manually per hire",
           "score": 2,
-          "signal": "Organized, still manual access setup"
+          "signal": "Organized, still manual access setup",
+          "finding": "Checklist tracked manually per hire. Organized, still manual access setup.",
+          "note": "Checklist tracked manually per hire Organized"
         },
         {
           "id": "q12-3",
           "label": "Automated contractor/staff onboarding (NDA, access, SOPs, starter tasks)",
           "score": 3,
-          "signal": "Plug-and-play delivery scaling"
+          "signal": "Plug-and-play delivery scaling",
+          "finding": "Automated contractor/staff onboarding (NDA, access, SOPs, starter tasks). Plug-and-play delivery scaling.",
+          "note": "Automated contractor/staff onboarding NDA access SOPs"
         }
       ]
     },
@@ -415,25 +511,33 @@
           "id": "q13-0",
           "label": "Not at all — team constantly copies info between tools",
           "score": 0,
-          "signal": "Friction across every client handoff"
+          "signal": "Friction across every client handoff",
+          "finding": "Not at all — team constantly copies info between tools. Friction across every client handoff.",
+          "note": "Not at all team constantly copies"
         },
         {
           "id": "q13-1",
           "label": "A few ad-hoc zaps; mostly manual updates",
           "score": 1,
-          "signal": "Fragile workflows and duplicate entry"
+          "signal": "Fragile workflows and duplicate entry",
+          "finding": "A few ad-hoc zaps; mostly manual updates. Fragile workflows and duplicate entry.",
+          "note": "A few ad-hoc zaps mostly manual"
         },
         {
           "id": "q13-2",
           "label": "Core tools linked, reporting still manual",
           "score": 2,
-          "signal": "Solid operational base"
+          "signal": "Solid operational base",
+          "finding": "Core tools linked, reporting still manual. Solid operational base.",
+          "note": "Core tools linked reporting still manual"
         },
         {
           "id": "q13-3",
           "label": "Connected stack where deal won → project → tasks → billing flow automatically",
           "score": 3,
-          "signal": "Clean, low-overhead agency backbone"
+          "signal": "Clean, low-overhead agency backbone",
+          "finding": "Connected stack where deal won → project → tasks → billing flow automatically. Clean, low-overhead agency backbone.",
+          "note": "Connected stack where deal won project"
         }
       ]
     },
@@ -446,25 +550,33 @@
           "id": "q14-0",
           "label": "No — requires digging through multiple tools",
           "score": 0,
-          "signal": "Hiring and cash decisions made on guesswork"
+          "signal": "Hiring and cash decisions made on guesswork",
+          "finding": "No — requires digging through multiple tools. Hiring and cash decisions made on guesswork.",
+          "note": "No requires digging through multiple tools"
         },
         {
           "id": "q14-1",
           "label": "Someone builds a leadership spreadsheet monthly",
           "score": 1,
-          "signal": "Lagging view of capacity and cash"
+          "signal": "Lagging view of capacity and cash",
+          "finding": "Someone builds a leadership spreadsheet monthly. Lagging view of capacity and cash.",
+          "note": "Someone builds a leadership spreadsheet monthly"
         },
         {
           "id": "q14-2",
           "label": "Weekly manual check across PM and accounting tools",
           "score": 2,
-          "signal": "Good visibility, manual compilation"
+          "signal": "Good visibility, manual compilation",
+          "finding": "Weekly manual check across PM and accounting tools. Good visibility, manual compilation.",
+          "note": "Weekly manual check across PM accounting"
         },
         {
           "id": "q14-3",
           "label": "Automated weekly agency scorecard (pipeline, utilization, MRR, renewals)",
           "score": 3,
-          "signal": "Confident, data-backed agency decisions"
+          "signal": "Confident, data-backed agency decisions",
+          "finding": "Automated weekly agency scorecard (pipeline, utilization, MRR, renewals). Confident, data-backed agency decisions.",
+          "note": "Automated weekly agency scorecard pipeline utilization"
         }
       ]
     }

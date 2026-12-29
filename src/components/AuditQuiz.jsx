@@ -75,7 +75,7 @@ export default function AuditQuiz() {
     fetch('/api/site-check', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ website: url }),
+      body: JSON.stringify({ website: url, industry: answers.industry }),
     })
       .then((response) => response.json())
       .then((data) => {

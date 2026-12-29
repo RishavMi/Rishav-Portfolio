@@ -249,7 +249,7 @@ async function resolveSiteCheck(answers, { now, fetchSiteImpl, lookup } = {}) {
   if (existing?.ok || existing?.skipped) return { ...answers, siteCheck: existing }
   const website = trim(answers.website, 200)
   if (!website) return { ...answers, siteCheck: existing || skippedSiteCheck() }
-  const siteCheck = await checkSite(website, { now, fetchImpl: fetchSiteImpl, lookup })
+  const siteCheck = await checkSite(website, { now, fetchImpl: fetchSiteImpl, lookup, industry: answers.industry })
   return { ...answers, website, siteCheck }
 }
 
@@ -369,7 +369,7 @@ export async function processSiteCheckRequest({ method, headers, body, now = Dat
   const payload = body && typeof body === 'object' ? body : {}
   const website = trim(payload.website, 200)
   if (!website) return json(400, { ok: false, error: 'Website is required' })
-  const siteCheck = await checkSite(website, { now, fetchImpl, lookup })
+  const siteCheck = await checkSite(website, { now, fetchImpl, lookup, industry: trim(payload.industry, 40) })
   return json(200, { ok: true, siteCheck })
 }
 

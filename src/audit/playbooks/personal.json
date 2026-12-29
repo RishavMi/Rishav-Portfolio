@@ -156,25 +156,33 @@
           "id": "pq1-0",
           "label": "Read everything as it arrives; inbox acts as a messy to-do list",
           "score": 0,
-          "signal": "Constant context-switching and missed replies"
+          "signal": "Constant context-switching and missed replies",
+          "finding": "Read everything as it arrives; inbox acts as a messy to-do list. Constant context-switching and missed replies.",
+          "note": "Read everything as it arrives inbox"
         },
         {
           "id": "pq1-1",
           "label": "Manually star or flag messages, often falling behind",
           "score": 1,
-          "signal": "High mental load"
+          "signal": "High mental load",
+          "finding": "Manually star or flag messages, often falling behind. High mental load.",
+          "note": "Manually star or flag messages often"
         },
         {
           "id": "pq1-2",
           "label": "Rules/filters sort newsletters; replies written manually",
           "score": 2,
-          "signal": "Cleaner inbox, manual triage"
+          "signal": "Cleaner inbox, manual triage",
+          "finding": "Rules/filters sort newsletters; replies written manually. Cleaner inbox, manual triage.",
+          "note": "Rules/filters sort newsletters replies written manually"
         },
         {
           "id": "pq1-3",
           "label": "Automated inbox triage/labeling + daily priority digest & draft replies for routine mail",
           "score": 3,
-          "signal": "Calm, controlled inbox in minutes a day"
+          "signal": "Calm, controlled inbox in minutes a day",
+          "finding": "Automated inbox triage/labeling + daily priority digest & draft replies for routine mail. Calm, controlled inbox in minutes a day.",
+          "note": "Automated inbox triage/labeling + daily priority"
         }
       ]
     },
@@ -187,25 +195,33 @@
           "id": "pq2-0",
           "label": "Retype similar emails from scratch and try to remember who owes a reply",
           "score": 0,
-          "signal": "Wasted typing and dropped threads"
+          "signal": "Wasted typing and dropped threads",
+          "finding": "Retype similar emails from scratch and try to remember who owes a reply. Wasted typing and dropped threads.",
+          "note": "Retype similar emails from scratch try"
         },
         {
           "id": "pq2-1",
           "label": "Copy-paste from old sent emails",
           "score": 1,
-          "signal": "Clunky and slow"
+          "signal": "Clunky and slow",
+          "finding": "Copy-paste from old sent emails. Clunky and slow.",
+          "note": "Copy-paste from old sent emails Clunky"
         },
         {
           "id": "pq2-2",
           "label": "Saved templates/snippets used manually",
           "score": 2,
-          "signal": "Faster drafting, manual follow-up tracking"
+          "signal": "Faster drafting, manual follow-up tracking",
+          "finding": "Saved templates/snippets used manually. Faster drafting, manual follow-up tracking.",
+          "note": "Saved templates/snippets used manually Faster drafting"
         },
         {
           "id": "pq2-3",
           "label": "AI-assisted draft replies in my tone + automated follow-up nudges on waiting threads",
           "score": 3,
-          "signal": "High responsiveness with minimal effort"
+          "signal": "High responsiveness with minimal effort",
+          "finding": "AI-assisted draft replies in my tone + automated follow-up nudges on waiting threads. High responsiveness with minimal effort.",
+          "note": "AI-assisted draft replies in my tone"
         }
       ]
     },
@@ -218,25 +234,33 @@
           "id": "pq3-0",
           "label": "Back-and-forth emails to pick times; scramble to remember context 2 minutes before",
           "score": 0,
-          "signal": "Scheduling friction and reactive calls"
+          "signal": "Scheduling friction and reactive calls",
+          "finding": "Back-and-forth emails to pick times; scramble to remember context 2 minutes before. Scheduling friction and reactive calls.",
+          "note": "Back-and-forth emails to pick times scramble"
         },
         {
           "id": "pq3-1",
           "label": "Share calendar link manually; skim old emails before calls",
           "score": 1,
-          "signal": "Partial relief, manual prep"
+          "signal": "Partial relief, manual prep",
+          "finding": "Share calendar link manually; skim old emails before calls. Partial relief, manual prep.",
+          "note": "Share calendar link manually skim old"
         },
         {
           "id": "pq3-2",
           "label": "Scheduling link with buffers; manual prep notes",
           "score": 2,
-          "signal": "Good boundaries, manual context lookup"
+          "signal": "Good boundaries, manual context lookup",
+          "finding": "Scheduling link with buffers; manual prep notes. Good boundaries, manual context lookup.",
+          "note": "Scheduling link with buffers manual prep"
         },
         {
           "id": "pq3-3",
           "label": "Smart scheduling rules + automated morning brief summarizing who I'm meeting & last context",
           "score": 3,
-          "signal": "Focused, well-prepared meetings every day"
+          "signal": "Focused, well-prepared meetings every day",
+          "finding": "Smart scheduling rules + automated morning brief summarizing who I'm meeting & last context. Focused, well-prepared meetings every day.",
+          "note": "Smart scheduling rules + automated morning"
         }
       ]
     },
@@ -249,25 +273,33 @@
           "id": "pq4-0",
           "label": "Scribbled notes or memory — action items often slip",
           "score": 0,
-          "signal": "Decisions get lost after calls"
+          "signal": "Decisions get lost after calls",
+          "finding": "Scribbled notes or memory — action items often slip. Decisions get lost after calls.",
+          "note": "Scribbled notes or memory action items"
         },
         {
           "id": "pq4-1",
           "label": "Manually type up notes and follow-up email afterwards",
           "score": 1,
-          "signal": "Heavy post-meeting admin drag"
+          "signal": "Heavy post-meeting admin drag",
+          "finding": "Manually type up notes and follow-up email afterwards. Heavy post-meeting admin drag.",
+          "note": "Manually type up notes follow-up email"
         },
         {
           "id": "pq4-2",
           "label": "Recording/transcript saved, but I still extract tasks manually",
           "score": 2,
-          "signal": "Good record, manual synthesis"
+          "signal": "Good record, manual synthesis",
+          "finding": "Recording/transcript saved, but I still extract tasks manually. Good record, manual synthesis.",
+          "note": "Recording/transcript saved but I still extract"
         },
         {
           "id": "pq4-3",
           "label": "Transcript auto-generates clean summary, tasks in my to-do app & draft follow-up email",
           "score": 3,
-          "signal": "Zero post-call scramble; nothing dropped"
+          "signal": "Zero post-call scramble; nothing dropped",
+          "finding": "Transcript auto-generates clean summary, tasks in my to-do app & draft follow-up email. Zero post-call scramble; nothing dropped.",
+          "note": "Transcript auto-generates clean summary tasks my"
         }
       ]
     },
@@ -280,25 +312,33 @@
           "id": "pq5-0",
           "label": "Open 20 browser tabs and read line by line manually",
           "score": 0,
-          "signal": "Slow synthesis and information overload"
+          "signal": "Slow synthesis and information overload",
+          "finding": "Open 20 browser tabs and read line by line manually. Slow synthesis and information overload.",
+          "note": "Open 20 browser tabs read line"
         },
         {
           "id": "pq5-1",
           "label": "Occasionally paste snippets into an AI chat without a repeatable method",
           "score": 1,
-          "signal": "Ad-hoc use, inconsistent quality"
+          "signal": "Ad-hoc use, inconsistent quality",
+          "finding": "Occasionally paste snippets into an AI chat without a repeatable method. Ad-hoc use, inconsistent quality.",
+          "note": "Occasionally paste snippets into AI chat"
         },
         {
           "id": "pq5-2",
           "label": "Use AI prompts to summarize docs and compare options manually",
           "score": 2,
-          "signal": "Solid speed-up, manual workflow"
+          "signal": "Solid speed-up, manual workflow",
+          "finding": "Use AI prompts to summarize docs and compare options manually. Solid speed-up, manual workflow.",
+          "note": "Use AI prompts to summarize docs"
         },
         {
           "id": "pq5-3",
           "label": "Structured AI research workflow (multi-source brief, key takeaways & saved citations)",
           "score": 3,
-          "signal": "Fast, high-clarity research on demand"
+          "signal": "Fast, high-clarity research on demand",
+          "finding": "Structured AI research workflow (multi-source brief, key takeaways & saved citations). Fast, high-clarity research on demand.",
+          "note": "Structured AI research workflow multi-source brief"
         }
       ]
     },
@@ -311,25 +351,33 @@
           "id": "pq6-0",
           "label": "Subscribed to dozens of feeds; unread pile grows endlessly",
           "score": 0,
-          "signal": "Guilt and noise instead of insight"
+          "signal": "Guilt and noise instead of insight",
+          "finding": "Subscribed to dozens of feeds; unread pile grows endlessly. Guilt and noise instead of insight.",
+          "note": "Subscribed to dozens of feeds unread"
         },
         {
           "id": "pq6-1",
           "label": "Skim headlines randomly when procrastinating",
           "score": 1,
-          "signal": "Low signal-to-noise ratio"
+          "signal": "Low signal-to-noise ratio",
+          "finding": "Skim headlines randomly when procrastinating. Low signal-to-noise ratio.",
+          "note": "Skim headlines randomly when procrastinating Low"
         },
         {
           "id": "pq6-2",
           "label": "Curated read-later list reviewed manually on weekends",
           "score": 2,
-          "signal": "Disciplined, time-consuming"
+          "signal": "Disciplined, time-consuming",
+          "finding": "Curated read-later list reviewed manually on weekends. Disciplined, time-consuming.",
+          "note": "Curated read-later list reviewed manually weekends"
         },
         {
           "id": "pq6-3",
           "label": "Automated daily/weekly AI digest distilling key updates from my chosen sources",
           "score": 3,
-          "signal": "High-signal awareness in 5 minutes a day"
+          "signal": "High-signal awareness in 5 minutes a day",
+          "finding": "Automated daily/weekly AI digest distilling key updates from my chosen sources. High-signal awareness in 5 minutes a day.",
+          "note": "Automated daily/weekly AI digest distilling key"
         }
       ]
     },
@@ -342,25 +390,33 @@
           "id": "pq7-0",
           "label": "Stare at a blank page and write/edit everything from scratch",
           "score": 0,
-          "signal": "Slow output and frequent procrastination"
+          "signal": "Slow output and frequent procrastination",
+          "finding": "Stare at a blank page and write/edit everything from scratch. Slow output and frequent procrastination.",
+          "note": "Stare at a blank page write/edit"
         },
         {
           "id": "pq7-1",
           "label": "Ask AI for generic drafts, then spend ages rewriting because it doesn't sound like me",
           "score": 1,
-          "signal": "Uncalibrated AI usage"
+          "signal": "Uncalibrated AI usage",
+          "finding": "Ask AI for generic drafts, then spend ages rewriting because it doesn't sound like me. Uncalibrated AI usage.",
+          "note": "Ask AI for generic drafts then"
         },
         {
           "id": "pq7-2",
           "label": "Use personal outlines and custom prompts to draft and refine",
           "score": 2,
-          "signal": "Good leverage, manual repurposing"
+          "signal": "Good leverage, manual repurposing",
+          "finding": "Use personal outlines and custom prompts to draft and refine. Good leverage, manual repurposing.",
+          "note": "Use personal outlines and custom prompts"
         },
         {
           "id": "pq7-3",
           "label": "Voice-to-draft or outline-to-draft workflow trained on my real writing style & examples",
           "score": 3,
-          "signal": "Fast, authentic writing at high quality"
+          "signal": "Fast, authentic writing at high quality",
+          "finding": "Voice-to-draft or outline-to-draft workflow trained on my real writing style & examples. Fast, authentic writing at high quality.",
+          "note": "Voice-to-draft or outline-to-draft workflow trained my"
         }
       ]
     },
@@ -373,25 +429,33 @@
           "id": "pq8-0",
           "label": "Rarely — each document or post starts over",
           "score": 0,
-          "signal": "Missed leverage from work already done"
+          "signal": "Missed leverage from work already done",
+          "finding": "Rarely — each document or post starts over. Missed leverage from work already done.",
+          "note": "Rarely each document or post starts"
         },
         {
           "id": "pq8-1",
           "label": "Manually rewrite the same points for email, slides, and posts",
           "score": 1,
-          "signal": "Repetitive formatting effort"
+          "signal": "Repetitive formatting effort",
+          "finding": "Manually rewrite the same points for email, slides, and posts. Repetitive formatting effort.",
+          "note": "Manually rewrite the same points email"
         },
         {
           "id": "pq8-2",
           "label": "Paste into AI chat ad hoc to reformat",
           "score": 2,
-          "signal": "Helpful, inconsistent output"
+          "signal": "Helpful, inconsistent output",
+          "finding": "Paste into AI chat ad hoc to reformat. Helpful, inconsistent output.",
+          "note": "Paste into AI chat ad hoc"
         },
         {
           "id": "pq8-3",
           "label": "One-step repurposing template turning core notes into clean emails, posts, or decks",
           "score": 3,
-          "signal": "Multiplied output without extra hours"
+          "signal": "Multiplied output without extra hours",
+          "finding": "One-step repurposing template turning core notes into clean emails, posts, or decks. Multiplied output without extra hours.",
+          "note": "One-step repurposing template turning core notes"
         }
       ]
     },
@@ -404,25 +468,33 @@
           "id": "pq9-0",
           "label": "Scattered across email and bank statements; reviewed rarely",
           "score": 0,
-          "signal": "Forgotten subscriptions and tax-time stress"
+          "signal": "Forgotten subscriptions and tax-time stress",
+          "finding": "Scattered across email and bank statements; reviewed rarely. Forgotten subscriptions and tax-time stress.",
+          "note": "Scattered across email and bank statements"
         },
         {
           "id": "pq9-1",
           "label": "Manual spreadsheet updated once in a while",
           "score": 1,
-          "signal": "Quickly falls out of date"
+          "signal": "Quickly falls out of date",
+          "finding": "Manual spreadsheet updated once in a while. Quickly falls out of date.",
+          "note": "Manual spreadsheet updated once while Quickly"
         },
         {
           "id": "pq9-2",
           "label": "Banking app categories checked monthly",
           "score": 2,
-          "signal": "Good overview, receipts still manual"
+          "signal": "Good overview, receipts still manual",
+          "finding": "Banking app categories checked monthly. Good overview, receipts still manual.",
+          "note": "Banking app categories checked monthly Good"
         },
         {
           "id": "pq9-3",
           "label": "Auto-filed emailed receipts/bills + monthly spending & renewal alert summary",
           "score": 3,
-          "signal": "Stress-free personal financial clarity"
+          "signal": "Stress-free personal financial clarity",
+          "finding": "Auto-filed emailed receipts/bills + monthly spending & renewal alert summary. Stress-free personal financial clarity.",
+          "note": "Auto-filed emailed receipts/bills + monthly spending"
         }
       ]
     },
@@ -435,25 +507,33 @@
           "id": "pq10-0",
           "label": "Sticky notes, mental reminders, and last-minute scrambles",
           "score": 0,
-          "signal": "High background stress and missed dates"
+          "signal": "High background stress and missed dates",
+          "finding": "Sticky notes, mental reminders, and last-minute scrambles. High background stress and missed dates.",
+          "note": "Sticky notes mental reminders last-minute scrambles"
         },
         {
           "id": "pq10-1",
           "label": "Basic phone reminders or notes app",
           "score": 1,
-          "signal": "Fragmented across apps"
+          "signal": "Fragmented across apps",
+          "finding": "Basic phone reminders or notes app. Fragmented across apps.",
+          "note": "Basic phone reminders or notes app"
         },
         {
           "id": "pq10-2",
           "label": "One task manager updated manually every day",
           "score": 2,
-          "signal": "Organized, manual capture"
+          "signal": "Organized, manual capture",
+          "finding": "One task manager updated manually every day. Organized, manual capture.",
+          "note": "One task manager updated manually every"
         },
         {
           "id": "pq10-3",
           "label": "Quick capture (voice/WhatsApp/Telegram/email) auto-sorted into tasks & calendar",
           "score": 3,
-          "signal": "Reliable \"second brain\" for life admin"
+          "signal": "Reliable \"second brain\" for life admin",
+          "finding": "Quick capture (voice/WhatsApp/Telegram/email) auto-sorted into tasks & calendar. Reliable \"second brain\" for life admin.",
+          "note": "Quick capture voice/WhatsApp/Telegram/email auto-sorted into tasks"
         }
       ]
     },
@@ -466,25 +546,33 @@
           "id": "pq11-0",
           "label": "Rarely — highlights and notes disappear into old notebooks/apps",
           "score": 0,
-          "signal": "Learning evaporates quickly"
+          "signal": "Learning evaporates quickly",
+          "finding": "Rarely — highlights and notes disappear into old notebooks/apps. Learning evaporates quickly.",
+          "note": "Rarely highlights and notes disappear into"
         },
         {
           "id": "pq11-1",
           "label": "Stored across 3–4 apps; takes digging to find anything",
           "score": 1,
-          "signal": "Fragmented knowledge"
+          "signal": "Fragmented knowledge",
+          "finding": "Stored across 3–4 apps; takes digging to find anything. Fragmented knowledge.",
+          "note": "Stored across 3 4 apps takes"
         },
         {
           "id": "pq11-2",
           "label": "Saved in one notes app (Notion/Obsidian/Drive), organized manually",
           "score": 2,
-          "signal": "Good archive, manual tagging"
+          "signal": "Good archive, manual tagging",
+          "finding": "Saved in one notes app (Notion/Obsidian/Drive), organized manually. Good archive, manual tagging.",
+          "note": "Saved in one notes app Notion/Obsidian/Drive"
         },
         {
           "id": "pq11-3",
           "label": "Auto-captured highlights/notes tagged and searchable with AI Q\\&A over my own library",
           "score": 3,
-          "signal": "Compounding personal knowledge base"
+          "signal": "Compounding personal knowledge base",
+          "finding": "Auto-captured highlights/notes tagged and searchable with AI Q\\&A over my own library. Compounding personal knowledge base.",
+          "note": "Auto-captured highlights/notes tagged and searchable AI"
         }
       ]
     },
@@ -497,25 +585,33 @@
           "id": "pq12-0",
           "label": "Hardly ever — mostly use AI as a search replacement",
           "score": 0,
-          "signal": "Underusing AI's highest-leverage personal role"
+          "signal": "Underusing AI's highest-leverage personal role",
+          "finding": "Hardly ever — mostly use AI as a search replacement. Underusing AI's highest-leverage personal role.",
+          "note": "Hardly ever mostly use AI search"
         },
         {
           "id": "pq12-1",
           "label": "Occasional one-off questions",
           "score": 1,
-          "signal": "Surface-level benefit"
+          "signal": "Surface-level benefit",
+          "finding": "Occasional one-off questions. Surface-level benefit.",
+          "note": "Occasional one-off questions Surface-level benefit"
         },
         {
           "id": "pq12-2",
           "label": "Use AI regularly to explain concepts and critique drafts",
           "score": 2,
-          "signal": "Strong personal habit"
+          "signal": "Strong personal habit",
+          "finding": "Use AI regularly to explain concepts and critique drafts. Strong personal habit.",
+          "note": "Use AI regularly to explain concepts"
         },
         {
           "id": "pq12-3",
           "label": "Dedicated AI roleplay/tutor prompts and structured learning plans tailored to my goals",
           "score": 3,
-          "signal": "Accelerated skill building and sharper thinking"
+          "signal": "Accelerated skill building and sharper thinking",
+          "finding": "Dedicated AI roleplay/tutor prompts and structured learning plans tailored to my goals. Accelerated skill building and sharper thinking.",
+          "note": "Dedicated AI roleplay/tutor prompts structured learning"
         }
       ]
     },
@@ -528,25 +624,33 @@
           "id": "pq13-0",
           "label": "Completely separate — I copy-paste between them constantly",
           "score": 0,
-          "signal": "Daily death by a thousand tiny clicks"
+          "signal": "Daily death by a thousand tiny clicks",
+          "finding": "Completely separate — I copy-paste between them constantly. Daily death by a thousand tiny clicks.",
+          "note": "Completely separate I copy-paste between them"
         },
         {
           "id": "pq13-1",
           "label": "Mostly manual, with 1–2 built-in integrations",
           "score": 1,
-          "signal": "Plenty of low-hanging fruit"
+          "signal": "Plenty of low-hanging fruit",
+          "finding": "Mostly manual, with 1–2 built-in integrations. Plenty of low-hanging fruit.",
+          "note": "Mostly manual with 1 2 built-in"
         },
         {
           "id": "pq13-2",
           "label": "Clean core toolset, but still doing repetitive manual steps weekly",
           "score": 2,
-          "signal": "Ready for lightweight automation"
+          "signal": "Ready for lightweight automation",
+          "finding": "Clean core toolset, but still doing repetitive manual steps weekly. Ready for lightweight automation.",
+          "note": "Clean core toolset but still doing"
         },
         {
           "id": "pq13-3",
           "label": "Lean toolset connected by simple automations that run quietly in the background",
           "score": 3,
-          "signal": "High personal leverage with low tool sprawl"
+          "signal": "High personal leverage with low tool sprawl",
+          "finding": "Lean toolset connected by simple automations that run quietly in the background. High personal leverage with low tool sprawl.",
+          "note": "Lean toolset connected by simple automations"
         }
       ]
     },
@@ -559,25 +663,33 @@
           "id": "pq14-0",
           "label": "Mostly reactive — calendar fills up with other people's urgencies",
           "score": 0,
-          "signal": "Busy weeks with slow progress on big goals"
+          "signal": "Busy weeks with slow progress on big goals",
+          "finding": "Mostly reactive — calendar fills up with other people's urgencies. Busy weeks with slow progress on big goals.",
+          "note": "Mostly reactive calendar fills up other"
         },
         {
           "id": "pq14-1",
           "label": "Occasional mental check-in when things feel overwhelming",
           "score": 1,
-          "signal": "Inconsistent focus"
+          "signal": "Inconsistent focus",
+          "finding": "Occasional mental check-in when things feel overwhelming. Inconsistent focus.",
+          "note": "Occasional mental check-in when things feel"
         },
         {
           "id": "pq14-2",
           "label": "Manual weekly review on Fridays or Sundays",
           "score": 2,
-          "signal": "Strong habit, manual prep"
+          "signal": "Strong habit, manual prep",
+          "finding": "Manual weekly review on Fridays or Sundays. Strong habit, manual prep.",
+          "note": "Manual weekly review on Fridays Sundays"
         },
         {
           "id": "pq14-3",
           "label": "Automated Friday/Sunday review brief (wins, open loops, next week's priorities & focus blocks)",
           "score": 3,
-          "signal": "Intentional, calm weekly execution"
+          "signal": "Intentional, calm weekly execution",
+          "finding": "Automated Friday/Sunday review brief (wins, open loops, next week's priorities & focus blocks). Intentional, calm weekly execution.",
+          "note": "Automated Friday/Sunday review brief wins open"
         }
       ]
     }

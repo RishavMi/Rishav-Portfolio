@@ -318,22 +318,54 @@ function visibleText(html) {
     .replace(/<[^>]+>/g, ' ')
 }
 
+const PAGE_HINTS = [
+  { role: 'contact', re: /contact|enquir|inquir|quote/i },
+  { role: 'booking', re: /book|appointment|schedule|reserv/i },
+  { role: 'pricing', re: /pricing|price|fees|services|treatment/i },
+  { role: 'about', re: /about|team|practice/i },
+  { role: 'listing', re: /product|shop|listing|work|portfolio|propert/i },
+]
+
 function findInternalHrefs(html, baseUrl) {
   const matches = [...html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)]
   const found = []
   const seen = new Set()
+  for (const hint of PAGE_HINTS) {
+    for (const match of matches) {
+      const href = match[1]
+      if (!hint.re.test(href)) continue
+      try {
+        const next = new URL(href, baseUrl)
+        if (next.hostname !== baseUrl.hostname) continue
+        if (next.protocol !== 'http:' && next.protocol !== 'https:') continue
+        next.hash = ''
+        if (next.href === baseUrl.href || seen.has(next.href)) continue
+        seen.add(next.href)
+        found.push({ url: next, role: hint.role })
+        break
+      } catch {
+        // Ignore malformed links.
+      }
+    }
+    if (found.length === 5) break
+  }
+  return found
+}
+
+function findProbeHrefs(html, baseUrl, already) {
+  const matches = [...html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)]
+  const found = []
+  const seen = new Set(already)
   for (const match of matches) {
-    const href = match[1]
-    if (!/(contact|book|pricing|appointment|schedule)/i.test(href)) continue
     try {
-      const next = new URL(href, baseUrl)
+      const next = new URL(match[1], baseUrl)
       if (next.hostname !== baseUrl.hostname) continue
       if (next.protocol !== 'http:' && next.protocol !== 'https:') continue
       next.hash = ''
-      if (next.href === baseUrl.href || seen.has(next.href)) continue
+      if (seen.has(next.href) || next.href === baseUrl.href) continue
       seen.add(next.href)
       found.push(next)
-      if (found.length === 2) break
+      if (found.length === 6) break
     } catch {
       // Ignore malformed links.
     }
@@ -450,12 +482,99 @@ export function skippedSiteCheck() {
   }
 }
 
-export function buildSiteCheckResult({ url, finalUrl, analysis, checkedOn = new Date(), contactChecked = false }) {
+function pageLabel(url) {
+  try {
+    const parsed = new URL(url)
+    return parsed.pathname === '/' ? 'homepage' : parsed.pathname
+  } catch {
+    return url
+  }
+}
+
+export function detectSiteIssues(pages, { industry = '', checkedOn = new Date() } = {}) {
+  const issues = []
+  const home = pages.find((page) => page.role === 'homepage') || pages[0]
+  const contact = pages.find((page) => page.role === 'contact')
+  const pricing = pages.find((page) => page.role === 'pricing')
+  const homeHtml = home?.html || ''
+  const homeText = visibleText(homeHtml).slice(0, 900).toLowerCase()
+  const year = checkedOn.getFullYear()
+
+  const push = (id, impact, text) => {
+    if (!issues.some((item) => item.id === id)) issues.push({ id, impact, text })
+  }
+
+  if (home && !/(contact|book|quote|appointment|enquir|schedule|get started)/i.test(homeHtml)) {
+    push('no-path', 5, 'The homepage has no contact, quote, or booking link within one click, so a ready visitor has nowhere obvious to go.')
+  }
+  if (contact && contact.status < 400) {
+    const contactAnalysis = analyzeHtml(contact.html, { url: contact.url })
+    if (!contactAnalysis.flags.contactForm && contactAnalysis.flags.emailOrPhone) {
+      push('contact-email-only', 5, `The contact page at ${pageLabel(contact.url)} shows an email or phone number but no form, so a visitor outside opening hours cannot leave a request.`)
+    } else if (!contactAnalysis.flags.contactForm) {
+      push('contact-no-form', 5, `The contact page at ${pageLabel(contact.url)} has no detectable form, so a visitor cannot leave a request there.`)
+    }
+    if (!contactAnalysis.flags.whatsapp && !contactAnalysis.flags.liveChat) {
+      push('contact-no-chat', 3, `The contact page at ${pageLabel(contact.url)} has no WhatsApp or chat link.`)
+    }
+  }
+  const broken = pages.filter((page) => page.status >= 400)
+  if (broken.length) {
+    push('broken', 4, `A linked page returned an error: ${broken.map((page) => `${pageLabel(page.url)} (${page.status})`).join(', ')}.`)
+  }
+  const forms = pages.filter((page) => /<form[\s\S]*?<\/form>/i.test(page.html || ''))
+  if (forms.length && !pages.some((page) => /thank|success|confirm|received/i.test(page.html || ''))) {
+    push('no-thanks', 2, 'A form was found, but no thank-you or confirmation wording was detectable on the checked pages.')
+  }
+  if (home && !/<meta[^>]+name=["']viewport["']/i.test(homeHtml)) {
+    push('viewport', 4, 'The homepage has no mobile viewport tag, so the page is hard to use on a phone.')
+  }
+  if (home && home.elapsedMs > 3500) {
+    push('slow', 3, `The homepage took about ${Math.round(home.elapsedMs / 100) / 10} seconds to respond.`)
+  }
+  for (const page of pages.filter((item) => item.status < 400)) {
+    const analysis = analyzeHtml(page.html, { url: page.url })
+    if (!analysis.flags.title || !analysis.flags.description) {
+      push(`meta-${pageLabel(page.url)}`, 2, `${pageLabel(page.url)} is missing a page title or meta description.`)
+    }
+  }
+  if (home && !/(book|contact|quote|call|enquir|appointment|schedule|get started)/i.test(homeText)) {
+    push('cta', 4, 'The opening text of the homepage does not mention booking, a quote, a call, or contact.')
+  }
+  const copyright = `${homeHtml}`.match(/(?:©|&copy;|copyright)\s*(?:©|&copy;)?\s*(20\d{2})/i)
+  if (copyright && Number(copyright[1]) < year) {
+    push('copyright', 1, `The homepage copyright year is ${copyright[1]}, which is earlier than ${year}.`)
+  }
+  if (pages.some((page) => String(page.url).startsWith('http://'))) {
+    push('http', 4, 'At least one checked page was served over HTTP rather than HTTPS.')
+  }
+  const expectsPricing = ['dental', 'home-services', 'law-accounting', 'agency', 'coaches', 'real-estate', 'ecommerce'].includes(industry)
+  if (expectsPricing) {
+    const pricingText = `${homeHtml}\n${pricing?.html || ''}`
+    if (!/(price|pricing|fee|from \$|cost|package)/i.test(visibleText(pricingText))) {
+      push('pricing', 3, 'No pricing or fee information was found on the homepage or a linked services page.')
+    }
+  }
+
+  return issues.sort((a, b) => b.impact - a.impact).slice(0, 6)
+}
+
+export function buildSiteCheckResult({
+  url,
+  finalUrl,
+  analysis,
+  checkedOn = new Date(),
+  contactChecked = false,
+  pagesChecked = [],
+  issues = [],
+}) {
   const dateLabel = checkedOn.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   const checks = checksFromFlags(analysis.flags)
   const missing = checks.filter((item) => !item.passed && item.id !== 'ecommerce').map((item) => item.label)
   const present = checks.filter((item) => item.passed).map((item) => item.label)
-  const summary = `We checked your homepage on ${dateLabel}. Found: ${present.slice(0, 6).join(', ') || 'none of the listed items'}. Not found: ${missing.slice(0, 6).join(', ') || 'none of the listed items'}.`
+  const pageList = pagesChecked.length ? pagesChecked.join(', ') : 'homepage'
+  const topIssues = issues.slice(0, 3)
+  const summary = `We checked ${pageList} on ${dateLabel}. Found: ${present.slice(0, 6).join(', ') || 'none of the listed items'}. Not found: ${missing.slice(0, 6).join(', ') || 'none of the listed items'}.`
   return {
     ok: true,
     skipped: false,
@@ -467,9 +586,12 @@ export function buildSiteCheckResult({ url, finalUrl, analysis, checkedOn = new 
     description: analysis.description,
     elapsedMs: analysis.elapsedMs,
     contactChecked,
+    pagesChecked,
+    issues,
+    topIssues,
     checks,
     flags: analysis.flags,
-    note: `We checked your homepage on ${dateLabel}. These marks come only from that page${contactChecked ? ' and up to two linked pages' : ''}.`,
+    note: `We checked ${pageList} on ${dateLabel}. These marks and issues come only from those pages.`,
     summary,
   }
 }
@@ -498,6 +620,14 @@ export function sanitizeSiteCheck(input) {
     analysis,
     checkedOn: input.checkedOn ? new Date(input.checkedOn) : new Date(),
     contactChecked: Boolean(input.contactChecked),
+    pagesChecked: Array.isArray(input.pagesChecked) ? input.pagesChecked.map((item) => trim(item, 80)).slice(0, 8) : [],
+    issues: Array.isArray(input.issues)
+      ? input.issues.slice(0, 6).map((item) => ({
+          id: trim(item.id, 40),
+          impact: Number(item.impact) || 1,
+          text: trim(item.text, 280),
+        }))
+      : [],
   })
 }
 
@@ -518,23 +648,57 @@ export async function checkSite(rawUrl, options = {}) {
     if (homepage.status >= 400) {
       return failedSiteCheck({ url: normalized.url.href, reason: 'failed', checkedOn })
     }
+    const started = Date.now()
+    const budgetMs = options.budgetMs || 11000
+    const pages = [
+      {
+        role: 'homepage',
+        url: homepage.finalUrl.href,
+        status: homepage.status,
+        html: homepage.html,
+        elapsedMs: homepage.elapsedMs,
+      },
+    ]
     let extraHtml = ''
-    let contactChecked = false
-    const pageUrls = findInternalHrefs(homepage.html, homepage.finalUrl)
-    for (const pageUrl of pageUrls) {
+    const keyPages = findInternalHrefs(homepage.html, homepage.finalUrl)
+    for (const item of keyPages) {
+      const remaining = budgetMs - (Date.now() - started)
+      if (remaining < 800) break
       try {
-        const extra = await fetchPublicHtml(pageUrl, {
+        const extra = await fetchPublicHtml(item.url, {
           fetchImpl,
           lookup,
-          timeoutMs: Math.min(3000, options.timeoutMs || SITE_CHECK_TIMEOUT_MS),
+          timeoutMs: Math.min(2500, remaining),
           maxBytes: options.maxBytes || SITE_CHECK_MAX_BYTES,
         })
-        if (extra.status < 400) {
-          extraHtml += `\n${extra.html}`
-          contactChecked = true
+        pages.push({
+          role: item.role,
+          url: extra.finalUrl.href,
+          status: extra.status,
+          html: extra.html || '',
+          elapsedMs: extra.elapsedMs,
+        })
+        if (extra.status < 400) extraHtml += `\n${extra.html}`
+      } catch {
+        pages.push({ role: item.role, url: item.url.href, status: 0, html: '', elapsedMs: 0 })
+      }
+    }
+    const probed = new Set(pages.map((page) => page.url))
+    for (const href of findProbeHrefs(homepage.html, homepage.finalUrl, probed)) {
+      const remaining = budgetMs - (Date.now() - started)
+      if (remaining < 600) break
+      try {
+        const extra = await fetchPublicHtml(href, {
+          fetchImpl,
+          lookup,
+          timeoutMs: Math.min(2000, remaining),
+          maxBytes: options.maxBytes || SITE_CHECK_MAX_BYTES,
+        })
+        if (extra.status >= 400) {
+          pages.push({ role: 'linked', url: extra.finalUrl?.href || href.href, status: extra.status, html: '', elapsedMs: extra.elapsedMs })
         }
       } catch {
-        // A missing internal page should not fail the homepage check.
+        // A failed probe is not reported unless a status was returned.
       }
     }
     const analysis = analyzeHtml(homepage.html, {
@@ -543,12 +707,16 @@ export async function checkSite(rawUrl, options = {}) {
       elapsedMs: homepage.elapsedMs,
       extraHtml,
     })
+    const pagesChecked = pages.filter((page) => page.status).map((page) => pageLabel(page.url))
+    const issues = detectSiteIssues(pages, { industry: options.industry || '', checkedOn })
     return buildSiteCheckResult({
       url: normalized.url.href,
       finalUrl: homepage.finalUrl.href,
       analysis,
       checkedOn,
-      contactChecked,
+      contactChecked: pages.length > 1,
+      pagesChecked,
+      issues,
     })
   } catch (error) {
     const reason = error?.name === 'AbortError' ? 'timeout' : error?.code === 'blocked' ? 'blocked' : 'failed'

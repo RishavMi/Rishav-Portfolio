@@ -43,25 +43,33 @@
           "id": "q1-0",
           "label": "Scattered across portal emails, texts, WhatsApp, and voicemails",
           "score": 0,
-          "signal": "High lead loss during busy showing days"
+          "signal": "High lead loss during busy showing days",
+          "finding": "Scattered across portal emails, texts, WhatsApp, and voicemails. High lead loss during busy showing days.",
+          "note": "Scattered across portal emails texts WhatsApp"
         },
         {
           "id": "q1-1",
           "label": "Forwarded to one inbox and copied into a sheet manually",
           "score": 1,
-          "signal": "Slow handoff and frequent missed leads"
+          "signal": "Slow handoff and frequent missed leads",
+          "finding": "Forwarded to one inbox and copied into a sheet manually. Slow handoff and frequent missed leads.",
+          "note": "Forwarded to one inbox copied into"
         },
         {
           "id": "q1-2",
           "label": "Some portals feed a CRM; others are logged manually",
           "score": 2,
-          "signal": "Partial visibility, inconsistent capture"
+          "signal": "Partial visibility, inconsistent capture",
+          "finding": "Some portals feed a CRM; others are logged manually. Partial visibility, inconsistent capture.",
+          "note": "Some portals feed a CRM others"
         },
         {
           "id": "q1-3",
           "label": "All portal, web, and ad leads flow automatically into one CRM with source tags",
           "score": 3,
-          "signal": "Zero dropped enquiries and clear source data"
+          "signal": "Zero dropped enquiries and clear source data",
+          "finding": "All portal, web, and ad leads flow automatically into one CRM with source tags. Zero dropped enquiries and clear source data.",
+          "note": "All portal web and ad leads"
         }
       ]
     },
@@ -74,25 +82,33 @@
           "id": "q2-0",
           "label": "Written and posted manually on each channel every time",
           "score": 0,
-          "signal": "Hours spent per listing on repetitive formatting"
+          "signal": "Hours spent per listing on repetitive formatting",
+          "finding": "Written and posted manually on each channel every time. Hours spent per listing on repetitive formatting.",
+          "note": "Written and posted manually each channel"
         },
         {
           "id": "q2-1",
           "label": "Basic templates copied and pasted manually",
           "score": 1,
-          "signal": "Better consistency, still time-heavy"
+          "signal": "Better consistency, still time-heavy",
+          "finding": "Basic templates copied and pasted manually. Better consistency, still time-heavy.",
+          "note": "Basic templates copied and pasted manually"
         },
         {
           "id": "q2-2",
           "label": "Admin/VA builds assets manually from a brief",
           "score": 2,
-          "signal": "Delegated, still manual turnaround"
+          "signal": "Delegated, still manual turnaround",
+          "finding": "Admin/VA builds assets manually from a brief. Delegated, still manual turnaround.",
+          "note": "Admin/VA builds assets manually brief Delegated"
         },
         {
           "id": "q2-3",
           "label": "Listing details auto-generate draft copy, social assets, and buyer alert emails",
           "score": 3,
-          "signal": "Fast, consistent launch for every property"
+          "signal": "Fast, consistent launch for every property",
+          "finding": "Listing details auto-generate draft copy, social assets, and buyer alert emails. Fast, consistent launch for every property.",
+          "note": "Listing details auto-generate draft copy social"
         }
       ]
     },
@@ -105,25 +121,33 @@
           "id": "q3-0",
           "label": "Whenever I finish showings — often hours or next day",
           "score": 0,
-          "signal": "Competing agents reach the prospect first"
+          "signal": "Competing agents reach the prospect first",
+          "finding": "Whenever I finish showings — often hours or next day. Competing agents reach the prospect first.",
+          "note": "Whenever I finish showings often hours"
         },
         {
           "id": "q3-1",
           "label": "Within an hour or two during workdays only",
           "score": 1,
-          "signal": "Misses evening and weekend peak browsing"
+          "signal": "Misses evening and weekend peak browsing",
+          "finding": "Within an hour or two during workdays only. Misses evening and weekend peak browsing.",
+          "note": "Within an hour or two during"
         },
         {
           "id": "q3-2",
           "label": "Generic auto-reply email, then manual follow-up later",
           "score": 2,
-          "signal": "Acknowledges receipt, doesn't start conversation"
+          "signal": "Acknowledges receipt, doesn't start conversation",
+          "finding": "Generic auto-reply email, then manual follow-up later. Acknowledges receipt, doesn't start conversation.",
+          "note": "Generic auto-reply email then manual follow-up"
         },
         {
           "id": "q3-3",
           "label": "Instant SMS/WhatsApp/email reply asking 2–3 qualifying questions + call link",
           "score": 3,
-          "signal": "Immediate engagement 24/7 while you're in appointments"
+          "signal": "Immediate engagement 24/7 while you're in appointments",
+          "finding": "Instant SMS/WhatsApp/email reply asking 2–3 qualifying questions + call link. Immediate engagement 24/7 while you're in appointments.",
+          "note": "Instant SMS/WhatsApp/email reply asking 2 3"
         }
       ]
     },
@@ -136,25 +160,33 @@
           "id": "q4-0",
           "label": "They get forgotten after 1–2 follow-ups",
           "score": 0,
-          "signal": "Massive future commission pipeline abandoned"
+          "signal": "Massive future commission pipeline abandoned",
+          "finding": "They get forgotten after 1–2 follow-ups. Massive future commission pipeline abandoned.",
+          "note": "They get forgotten after 1 2"
         },
         {
           "id": "q4-1",
           "label": "Occasional manual check-in when I remember",
           "score": 1,
-          "signal": "Random coverage, easy to miss timing"
+          "signal": "Random coverage, easy to miss timing",
+          "finding": "Occasional manual check-in when I remember. Random coverage, easy to miss timing.",
+          "note": "Occasional manual check-in when I remember"
         },
         {
           "id": "q4-2",
           "label": "Basic monthly newsletter sent to everyone",
           "score": 2,
-          "signal": "Stays visible, not personalized to stage"
+          "signal": "Stays visible, not personalized to stage",
+          "finding": "Basic monthly newsletter sent to everyone. Stays visible, not personalized to stage.",
+          "note": "Basic monthly newsletter sent everyone Stays"
         },
         {
           "id": "q4-3",
           "label": "Automated segmented nurture (buyer alerts / seller market updates) + CRM tasks",
           "score": 3,
-          "signal": "Top-of-mind the exact week they are ready"
+          "signal": "Top-of-mind the exact week they are ready",
+          "finding": "Automated segmented nurture (buyer alerts / seller market updates) + CRM tasks. Top-of-mind the exact week they are ready.",
+          "note": "Automated segmented nurture buyer alerts /"
         }
       ]
     },
@@ -167,25 +199,33 @@
           "id": "q5-0",
           "label": "Manual texts/calls for every viewing and manual seller recaps",
           "score": 0,
-          "signal": "Constant phone tag consuming your evenings"
+          "signal": "Constant phone tag consuming your evenings",
+          "finding": "Manual texts/calls for every viewing and manual seller recaps. Constant phone tag consuming your evenings.",
+          "note": "Manual texts/calls for every viewing manual"
         },
         {
           "id": "q5-1",
           "label": "Calendar tool for some bookings; feedback chased manually",
           "score": 1,
-          "signal": "Partial relief, sellers still ask for updates"
+          "signal": "Partial relief, sellers still ask for updates",
+          "finding": "Calendar tool for some bookings; feedback chased manually. Partial relief, sellers still ask for updates.",
+          "note": "Calendar tool for some bookings feedback"
         },
         {
           "id": "q5-2",
           "label": "Standard weekly seller update written manually",
           "score": 2,
-          "signal": "Good communication, repetitive prep"
+          "signal": "Good communication, repetitive prep",
+          "finding": "Standard weekly seller update written manually. Good communication, repetitive prep.",
+          "note": "Standard weekly seller update written manually"
         },
         {
           "id": "q5-3",
           "label": "Automated showing confirmations, instant post-viewing feedback & weekly seller digest",
           "score": 3,
-          "signal": "Impressed sellers with far less phone tag"
+          "signal": "Impressed sellers with far less phone tag",
+          "finding": "Automated showing confirmations, instant post-viewing feedback & weekly seller digest. Impressed sellers with far less phone tag.",
+          "note": "Automated showing confirmations instant post-viewing feedback"
         }
       ]
     },
@@ -198,25 +238,33 @@
           "id": "q6-0",
           "label": "Paper checklists, inbox search, and memory",
           "score": 0,
-          "signal": "Stressful closings and missed deadline risk"
+          "signal": "Stressful closings and missed deadline risk",
+          "finding": "Paper checklists, inbox search, and memory. Stressful closings and missed deadline risk.",
+          "note": "Paper checklists inbox search memory Stressful"
         },
         {
           "id": "q6-1",
           "label": "Spreadsheet checklist updated manually per deal",
           "score": 1,
-          "signal": "Works at low volume, breaks when busy"
+          "signal": "Works at low volume, breaks when busy",
+          "finding": "Spreadsheet checklist updated manually per deal. Works at low volume, breaks when busy.",
+          "note": "Spreadsheet checklist updated manually per deal"
         },
         {
           "id": "q6-2",
           "label": "Coordinator or agent uses a manual task template",
           "score": 2,
-          "signal": "Structured, manual client reminders"
+          "signal": "Structured, manual client reminders",
+          "finding": "Coordinator or agent uses a manual task template. Structured, manual client reminders.",
+          "note": "Coordinator or agent uses manual task"
         },
         {
           "id": "q6-3",
           "label": "Automated transaction workflow sending milestone alerts to clients, lenders & team",
           "score": 3,
-          "signal": "Smooth, predictable closings at scale"
+          "signal": "Smooth, predictable closings at scale",
+          "finding": "Automated transaction workflow sending milestone alerts to clients, lenders & team. Smooth, predictable closings at scale.",
+          "note": "Automated transaction workflow sending milestone alerts"
         }
       ]
     },
@@ -229,25 +277,33 @@
           "id": "q7-0",
           "label": "End-of-year spreadsheet scramble for tax season",
           "score": 0,
-          "signal": "Unclear net income per deal"
+          "signal": "Unclear net income per deal",
+          "finding": "End-of-year spreadsheet scramble for tax season. Unclear net income per deal.",
+          "note": "End-of-year spreadsheet scramble for tax season"
         },
         {
           "id": "q7-1",
           "label": "Manual spreadsheet updated every few weeks",
           "score": 1,
-          "signal": "Delayed view of real cash flow"
+          "signal": "Delayed view of real cash flow",
+          "finding": "Manual spreadsheet updated every few weeks. Delayed view of real cash flow.",
+          "note": "Manual spreadsheet updated every few weeks"
         },
         {
           "id": "q7-2",
           "label": "Bookkeeper enters data monthly from statements",
           "score": 2,
-          "signal": "Accurate eventually, lagging"
+          "signal": "Accurate eventually, lagging",
+          "finding": "Bookkeeper enters data monthly from statements. Accurate eventually, lagging.",
+          "note": "Bookkeeper enters data monthly statements Accurate"
         },
         {
           "id": "q7-3",
           "label": "Automated deal-to-accounting log tracking commission, splits, and listing expenses",
           "score": 3,
-          "signal": "Real-time net profit and tax readiness"
+          "signal": "Real-time net profit and tax readiness",
+          "finding": "Automated deal-to-accounting log tracking commission, splits, and listing expenses. Real-time net profit and tax readiness.",
+          "note": "Automated deal-to-accounting log tracking commission splits"
         }
       ]
     },
@@ -260,25 +316,33 @@
           "id": "q8-0",
           "label": "Paid from email attachments and tracked loosely",
           "score": 0,
-          "signal": "Easy to miss reimbursable or deductible costs"
+          "signal": "Easy to miss reimbursable or deductible costs",
+          "finding": "Paid from email attachments and tracked loosely. Easy to miss reimbursable or deductible costs.",
+          "note": "Paid from email attachments tracked loosely"
         },
         {
           "id": "q8-1",
           "label": "Saved in a folder and sent to bookkeeper monthly",
           "score": 1,
-          "signal": "Manual filing overhead"
+          "signal": "Manual filing overhead",
+          "finding": "Saved in a folder and sent to bookkeeper monthly. Manual filing overhead.",
+          "note": "Saved in a folder sent bookkeeper"
         },
         {
           "id": "q8-2",
           "label": "Logged manually into accounting software",
           "score": 2,
-          "signal": "Clean books, manual entry"
+          "signal": "Clean books, manual entry",
+          "finding": "Logged manually into accounting software. Clean books, manual entry.",
+          "note": "Logged manually into accounting software Clean"
         },
         {
           "id": "q8-3",
           "label": "Auto-extracted invoice filing tied to each property address in accounting",
           "score": 3,
-          "signal": "Effortless expense capture per listing"
+          "signal": "Effortless expense capture per listing",
+          "finding": "Auto-extracted invoice filing tied to each property address in accounting. Effortless expense capture per listing.",
+          "note": "Auto-extracted invoice filing tied each property"
         }
       ]
     },
@@ -291,25 +355,33 @@
           "id": "q9-0",
           "label": "Rarely — mostly move on to the next transaction",
           "score": 0,
-          "signal": "Lose repeat listings and referral goldmine"
+          "signal": "Lose repeat listings and referral goldmine",
+          "finding": "Rarely — mostly move on to the next transaction. Lose repeat listings and referral goldmine.",
+          "note": "Rarely mostly move on next transaction"
         },
         {
           "id": "q9-1",
           "label": "Holiday cards or occasional personal texts",
           "score": 1,
-          "signal": "Warm intent, misses most of the database"
+          "signal": "Warm intent, misses most of the database",
+          "finding": "Holiday cards or occasional personal texts. Warm intent, misses most of the database.",
+          "note": "Holiday cards or occasional personal texts"
         },
         {
           "id": "q9-2",
           "label": "General email newsletter sent manually",
           "score": 2,
-          "signal": "Basic visibility, low personalization"
+          "signal": "Basic visibility, low personalization",
+          "finding": "General email newsletter sent manually. Basic visibility, low personalization.",
+          "note": "General email newsletter sent manually Basic"
         },
         {
           "id": "q9-3",
           "label": "Automated closing-anniversary, home-value check-in, and referral touchpoints",
           "score": 3,
-          "signal": "Steady stream of repeat and referral deals"
+          "signal": "Steady stream of repeat and referral deals",
+          "finding": "Automated closing-anniversary, home-value check-in, and referral touchpoints. Steady stream of repeat and referral deals.",
+          "note": "Automated closing-anniversary home-value check-in referral touchpoints"
         }
       ]
     },
@@ -322,25 +394,33 @@
           "id": "q10-0",
           "label": "Ask verbally at closing if I remember",
           "score": 0,
-          "signal": "Few reviews despite happy clients"
+          "signal": "Few reviews despite happy clients",
+          "finding": "Ask verbally at closing if I remember. Few reviews despite happy clients.",
+          "note": "Ask verbally at closing if I"
         },
         {
           "id": "q10-1",
           "label": "Send a manual email a few weeks later",
           "score": 1,
-          "signal": "Inconsistent follow-through"
+          "signal": "Inconsistent follow-through",
+          "finding": "Send a manual email a few weeks later. Inconsistent follow-through.",
+          "note": "Send a manual email few weeks"
         },
         {
           "id": "q10-2",
           "label": "Standard email sent manually upon closing",
           "score": 2,
-          "signal": "Good habit, still depends on memory"
+          "signal": "Good habit, still depends on memory",
+          "finding": "Standard email sent manually upon closing. Good habit, still depends on memory.",
+          "note": "Standard email sent manually upon closing"
         },
         {
           "id": "q10-3",
           "label": "Automated post-closing celebration message with direct review links + reminder",
           "score": 3,
-          "signal": "Compounding local authority on every deal"
+          "signal": "Compounding local authority on every deal",
+          "finding": "Automated post-closing celebration message with direct review links + reminder. Compounding local authority on every deal.",
+          "note": "Automated post-closing celebration message direct review"
         }
       ]
     },
@@ -353,25 +433,33 @@
           "id": "q11-0",
           "label": "Free-for-all inbox or whoever sees it first / no daily routine",
           "score": 0,
-          "signal": "Slow response and lost leads"
+          "signal": "Slow response and lost leads",
+          "finding": "Free-for-all inbox or whoever sees it first / no daily routine. Slow response and lost leads.",
+          "note": "Free-for-all inbox or whoever sees it"
         },
         {
           "id": "q11-1",
           "label": "Lead broker forwards leads manually / ad-hoc sticky notes",
           "score": 1,
-          "signal": "Bottleneck on broker or solo memory"
+          "signal": "Bottleneck on broker or solo memory",
+          "finding": "Lead broker forwards leads manually / ad-hoc sticky notes. Bottleneck on broker or solo memory.",
+          "note": "Lead broker forwards leads manually /"
         },
         {
           "id": "q11-2",
           "label": "Basic round-robin or manual daily call list",
           "score": 2,
-          "signal": "Fairer distribution, no speed enforcement"
+          "signal": "Fairer distribution, no speed enforcement",
+          "finding": "Basic round-robin or manual daily call list. Fairer distribution, no speed enforcement.",
+          "note": "Basic round-robin or manual daily call"
         },
         {
           "id": "q11-3",
           "label": "Automated lead routing with SLA timer (reassigns if untouched) & daily priority list",
           "score": 3,
-          "signal": "Consistent speed and accountability"
+          "signal": "Consistent speed and accountability",
+          "finding": "Automated lead routing with SLA timer (reassigns if untouched) & daily priority list. Consistent speed and accountability.",
+          "note": "Automated lead routing with SLA timer"
         }
       ]
     },
@@ -384,25 +472,33 @@
           "id": "q12-0",
           "label": "All in my head — hard to hand off to an assistant or new agent",
           "score": 0,
-          "signal": "Impossible to scale beyond personal hours"
+          "signal": "Impossible to scale beyond personal hours",
+          "finding": "All in my head — hard to hand off to an assistant or new agent. Impossible to scale beyond personal hours.",
+          "note": "All in my head hard hand"
         },
         {
           "id": "q12-1",
           "label": "Rough notes in emails or phone notes",
           "score": 1,
-          "signal": "Assistants constantly ask what's next"
+          "signal": "Assistants constantly ask what's next",
+          "finding": "Rough notes in emails or phone notes. Assistants constantly ask what's next.",
+          "note": "Rough notes in emails phone Assistants"
         },
         {
           "id": "q12-2",
           "label": "Written checklists exist for core stages",
           "score": 2,
-          "signal": "Delegatable with supervision"
+          "signal": "Delegatable with supervision",
+          "finding": "Written checklists exist for core stages. Delegatable with supervision.",
+          "note": "Written checklists exist for core stages"
         },
         {
           "id": "q12-3",
           "label": "Step-by-step SOPs paired with automated task templates for every deal stage",
           "score": 3,
-          "signal": "Easy to plug in a VA, TC, or new agent"
+          "signal": "Easy to plug in a VA, TC, or new agent",
+          "finding": "Step-by-step SOPs paired with automated task templates for every deal stage. Easy to plug in a VA, TC, or new agent.",
+          "note": "Step-by-step SOPs paired with automated task"
         }
       ]
     },
@@ -415,25 +511,33 @@
           "id": "q13-0",
           "label": "Contacts are scattered across phone, Gmail, portals, and spreadsheets",
           "score": 0,
-          "signal": "Database cannot be marketed or nurtured"
+          "signal": "Database cannot be marketed or nurtured",
+          "finding": "Contacts are scattered across phone, Gmail, portals, and spreadsheets. Database cannot be marketed or nurtured.",
+          "note": "Contacts are scattered across phone Gmail"
         },
         {
           "id": "q13-1",
           "label": "CRM exists, but half of contacts never make it in",
           "score": 1,
-          "signal": "Incomplete view of relationships"
+          "signal": "Incomplete view of relationships",
+          "finding": "CRM exists, but half of contacts never make it in. Incomplete view of relationships.",
+          "note": "CRM exists but half contacts never"
         },
         {
           "id": "q13-2",
           "label": "Monthly manual CSV cleanup and import",
           "score": 2,
-          "signal": "Usable, always slightly stale"
+          "signal": "Usable, always slightly stale",
+          "finding": "Monthly manual CSV cleanup and import. Usable, always slightly stale.",
+          "note": "Monthly manual CSV cleanup import Usable"
         },
         {
           "id": "q13-3",
           "label": "Two-way automated sync keeping every lead, note, and past client in one CRM",
           "score": 3,
-          "signal": "High-value, monetizable relationship asset"
+          "signal": "High-value, monetizable relationship asset",
+          "finding": "Two-way automated sync keeping every lead, note, and past client in one CRM. High-value, monetizable relationship asset.",
+          "note": "Two-way automated sync keeping every lead"
         }
       ]
     },
@@ -446,25 +550,33 @@
           "id": "q14-0",
           "label": "No — I mostly judge by how busy I feel",
           "score": 0,
-          "signal": "Hard to know which ads or portals pay off"
+          "signal": "Hard to know which ads or portals pay off",
+          "finding": "No — I mostly judge by how busy I feel. Hard to know which ads or portals pay off.",
+          "note": "No I mostly judge how busy"
         },
         {
           "id": "q14-1",
           "label": "Checked occasionally inside separate portals",
           "score": 1,
-          "signal": "Fragmented picture"
+          "signal": "Fragmented picture",
+          "finding": "Checked occasionally inside separate portals. Fragmented picture.",
+          "note": "Checked occasionally inside separate portals Fragmented"
         },
         {
           "id": "q14-2",
           "label": "Manual spreadsheet updated monthly",
           "score": 2,
-          "signal": "Helpful, time-consuming"
+          "signal": "Helpful, time-consuming",
+          "finding": "Manual spreadsheet updated monthly. Helpful, time-consuming.",
+          "note": "Manual spreadsheet updated monthly Helpful time-consuming"
         },
         {
           "id": "q14-3",
           "label": "Automated weekly brokerage/agent scorecard by lead source and stage",
           "score": 3,
-          "signal": "Clear data on where commissions come from"
+          "signal": "Clear data on where commissions come from",
+          "finding": "Automated weekly brokerage/agent scorecard by lead source and stage. Clear data on where commissions come from.",
+          "note": "Automated weekly brokerage/agent scorecard lead source"
         }
       ]
     }
