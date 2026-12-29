@@ -112,4 +112,7 @@ function leadApiPlugin() {
 export default defineConfig({
   plugins: [react(), tailwindcss(), leadApiPlugin()],
   appType: 'mpa',
+  preview: {
+    allowedHosts: ['rishavmishra.com', 'www.rishavmishra.com'],
+  },
 })
