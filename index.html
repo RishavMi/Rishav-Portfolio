@@ -211,6 +211,47 @@
         ]
       }
     </script>
+    <script>
+      (function () {
+        var MEASUREMENT_ID = 'G-52GPE3353Y'
+        var CONSENT_KEY = 'rm_analytics_consent'
+        var host = location.hostname
+        var isProd = host === 'rishavmishra.com' || host === 'www.rishavmishra.com'
+
+        window.dataLayer = window.dataLayer || []
+        function gtag() {
+          window.dataLayer.push(arguments)
+        }
+        window.gtag = window.gtag || gtag
+        if (!window.__rmConsentDefaulted) {
+          window.__rmConsentDefaulted = true
+          window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+            wait_for_update: 500,
+          })
+        }
+
+        var consent = null
+        try {
+          consent = localStorage.getItem(CONSENT_KEY)
+        } catch (e) {}
+
+        if (!isProd || consent !== 'granted' || window.__rmGaLoaded) return
+
+        window.__rmGaLoaded = true
+        window.__rmGaLastPath = location.pathname + location.search
+        window.gtag('consent', 'update', { analytics_storage: 'granted' })
+        var script = document.createElement('script')
+        script.async = true
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID
+        document.head.appendChild(script)
+        window.gtag('js', new Date())
+        window.gtag('config', MEASUREMENT_ID, { send_page_view: true })
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

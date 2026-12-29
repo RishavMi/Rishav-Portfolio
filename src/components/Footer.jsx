@@ -44,6 +44,9 @@ export default function Footer() {
           <a className="mt-3 block text-white no-underline" href="/#faq">
             FAQ
           </a>
+          <a className="mt-3 block text-white no-underline" href="/privacy">
+            Privacy
+          </a>
           <a className="mt-3 block text-white no-underline" href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
           </a>

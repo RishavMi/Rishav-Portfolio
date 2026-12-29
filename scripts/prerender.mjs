@@ -126,6 +126,26 @@ async function prerender() {
         jsonLd: faqJsonLd(page),
         faqQuestion: page.faqs[0].question,
       })),
+      {
+        url: '/privacy',
+        outFile: path.join(distDir, 'privacy', 'index.html'),
+        mustInclude: 'What this site collects',
+        meta: {
+          title: 'Privacy | Rishav Mishra',
+          description:
+            'What rishavmishra.com collects: enquiry and audit form details used to reply and email the report, plus optional analytics cookies that stay off until you accept them.',
+          canonical: 'https://rishavmishra.com/privacy',
+        },
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: 'Privacy',
+          url: 'https://rishavmishra.com/privacy',
+          description:
+            'What rishavmishra.com collects: enquiry and audit form details used to reply and email the report, plus optional analytics cookies that stay off until you accept them.',
+          isPartOf: { '@id': 'https://rishavmishra.com/#website' },
+        },
+      },
     ]
 
     for (const page of pages) {
@@ -135,6 +155,9 @@ async function prerender() {
       }
 
       let html = applyMeta(template, page.meta).replace(emptyRoot, `<div id="root">${appHtml}</div>`)
+      if (!html.includes('G-52GPE3353Y') || !html.includes("analytics_storage: 'denied'")) {
+        throw new Error(`Pre-render output for ${page.url} is missing the consent-gated Google tag.`)
+      }
       if (page.url === '/audit') {
         html = html.replace(
           '</head>',
@@ -151,8 +174,10 @@ async function prerender() {
       }
       if (page.jsonLd) {
         html = replaceJsonLd(html, page.jsonLd)
-        if (!html.includes(page.faqQuestion) || !html.includes('"FAQPage"')) {
-          throw new Error(`Pre-render output for ${page.url} is missing FAQ JSON-LD.`)
+        if (page.faqQuestion) {
+          if (!html.includes(page.faqQuestion) || !html.includes('"FAQPage"')) {
+            throw new Error(`Pre-render output for ${page.url} is missing FAQ JSON-LD.`)
+          }
         }
         if (html.includes('What does AI workflow automation look like for a small business?')) {
           throw new Error(`Pre-render output for ${page.url} still has the homepage FAQ JSON-LD.`)

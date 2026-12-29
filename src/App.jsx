@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
+import CookieBanner from './components/CookieBanner'
 import { industryPageFromPath } from './lib/industry-pages'
 import { captureAttribution } from './lib/utm'
 import AuditPage from './pages/AuditPage'
 import HomePage from './pages/HomePage'
 import IndustryLandingPage from './pages/IndustryLandingPage'
+import PrivacyPage from './pages/PrivacyPage'
 
 function normalizePath(url) {
   const path = (url || '/').split('?')[0].replace(/\/$/, '')
@@ -18,7 +20,15 @@ export default function App({ url } = {}) {
     captureAttribution()
   }, [])
 
-  if (path === '/audit') return <AuditPage />
-  if (industryPage) return <IndustryLandingPage page={industryPage} />
-  return <HomePage />
+  let page = <HomePage />
+  if (path === '/audit') page = <AuditPage />
+  else if (path === '/privacy') page = <PrivacyPage />
+  else if (industryPage) page = <IndustryLandingPage page={industryPage} />
+
+  return (
+    <>
+      {page}
+      <CookieBanner />
+    </>
+  )
 }

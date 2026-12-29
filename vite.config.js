@@ -79,6 +79,8 @@ function leadApiPlugin() {
     const url = req.url?.split('?')[0]
     if (url === '/audit' || url === '/audit/') {
       req.url = withSearch('/audit/index.html', req.url)
+    } else if (url === '/privacy' || url === '/privacy/') {
+      req.url = withSearch('/privacy/index.html', req.url)
     } else {
       const match = url?.match(industryAuditPath)
       if (match) req.url = withSearch(`/audit/${match[1]}/index.html`, req.url)
@@ -88,7 +90,7 @@ function leadApiPlugin() {
 
   function serveAuditDev(req, res, next) {
     const url = req.url?.split('?')[0]
-    if (url === '/audit' || url === '/audit/' || industryAuditPath.test(url || '')) {
+    if (url === '/audit' || url === '/audit/' || url === '/privacy' || url === '/privacy/' || industryAuditPath.test(url || '')) {
       req.url = withSearch('/index.html', req.url)
     }
     next()
