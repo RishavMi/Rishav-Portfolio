@@ -105,7 +105,7 @@ export default function IndustryLandingPage({ page }) {
 
         <section className="bg-[var(--color-navy)] py-16 text-[#f4f1ea] lg:py-20">
           <div className="container-site max-w-3xl">
-            <h2 className="section-title text-3xl text-[#f4f1ea] sm:text-4xl">{page.cta.line}</h2>
+            <h2 className="font-serif text-3xl tracking-tight text-[#f4f1ea] sm:text-4xl">{page.cta.line}</h2>
             <div className="mt-8">
               <a className="btn btn-light" href={page.auditHref}>
                 {page.cta.label}
