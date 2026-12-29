@@ -1,4 +1,5 @@
 import { processSteps } from '../data'
+import AuditLink from './AuditLink'
 import BookingLink from './BookingLink'
 
 export default function Process() {
@@ -18,8 +19,9 @@ export default function Process() {
           </li>
         ))}
       </ol>
-      <div className="mt-8">
-        <BookingLink className="btn btn-primary">Book a 30-Min Discovery Call</BookingLink>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <AuditLink className="btn btn-primary">Get your free AI automation audit</AuditLink>
+        <BookingLink className="btn btn-secondary">Book a call</BookingLink>
       </div>
     </section>
   )

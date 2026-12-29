@@ -1,0 +1,944 @@
+{
+  "id": "law-accounting",
+  "title": "Law & Accounting / CPA Firms",
+  "pickerLabel": "Law & Accounting / CPA Firms",
+  "hook": "Billable professionals shouldn't spend half their week chasing missing client documents, drafting routine status updates, and manually reconciling time entries.",
+  "areas": [
+    {
+      "id": "marketing",
+      "title": "Marketing & lead gen"
+    },
+    {
+      "id": "sales",
+      "title": "Sales & follow-up"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery & operations"
+    },
+    {
+      "id": "money",
+      "title": "Money"
+    },
+    {
+      "id": "service",
+      "title": "Customer service & retention"
+    },
+    {
+      "id": "team",
+      "title": "Team & owner dependency"
+    },
+    {
+      "id": "systems",
+      "title": "Systems, data & reporting"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "area": "marketing",
+      "prompt": "How do prospective clients typically enquire about working with your firm?",
+      "options": [
+        {
+          "id": "q1-0",
+          "label": "Phone calls and referrals with no standard capture",
+          "score": 0,
+          "signal": "Untracked pipeline; easy to drop leads",
+          "finding": "Phone calls and referrals with no standard capture. Untracked pipeline; easy to drop leads.",
+          "note": "Phone calls and referrals no standard"
+        },
+        {
+          "id": "q1-1",
+          "label": "Generic website contact form going to a shared inbox",
+          "score": 1,
+          "signal": "Unqualified enquiries mixed with admin mail",
+          "finding": "Generic website contact form going to a shared inbox. Unqualified enquiries mixed with admin mail.",
+          "note": "Generic website contact form going shared"
+        },
+        {
+          "id": "q1-2",
+          "label": "Structured enquiry form capturing matter/service type",
+          "score": 2,
+          "signal": "Cleaner triage, still manual routing",
+          "finding": "Structured enquiry form capturing matter/service type. Cleaner triage, still manual routing.",
+          "note": "Structured enquiry form capturing matter/service type"
+        },
+        {
+          "id": "q1-3",
+          "label": "Guided intake form that qualifies matter type and offers consult booking",
+          "score": 3,
+          "signal": "Filtered, ready-to-consult prospects",
+          "finding": "Guided intake form that qualifies matter type and offers consult booking. Filtered, ready-to-consult prospects.",
+          "note": "Guided intake form that qualifies matter"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q2",
+      "area": "marketing",
+      "prompt": "How consistently does your firm publish expertise or stay top-of-mind with referral partners?",
+      "options": [
+        {
+          "id": "q2-0",
+          "label": "Almost never — too busy with client work",
+          "score": 0,
+          "signal": "Growth depends purely on luck/word-of-mouth",
+          "finding": "Almost never — too busy with client work. Growth depends purely on luck/word-of-mouth.",
+          "note": "Almost never too busy client work"
+        },
+        {
+          "id": "q2-1",
+          "label": "Sporadic posts or newsletters when someone has time",
+          "score": 1,
+          "signal": "Inconsistent visibility",
+          "finding": "Sporadic posts or newsletters when someone has time. Inconsistent visibility.",
+          "note": "Sporadic posts or newsletters when someone"
+        },
+        {
+          "id": "q2-2",
+          "label": "Planned quarterly updates written manually",
+          "score": 2,
+          "signal": "Good intent, heavy partner time cost",
+          "finding": "Planned quarterly updates written manually. Good intent, heavy partner time cost.",
+          "note": "Planned quarterly updates written manually Good"
+        },
+        {
+          "id": "q2-3",
+          "label": "Repeatable content/newsletter workflow assisted by templates & AI",
+          "score": 3,
+          "signal": "Steady authority without draining partner hours",
+          "finding": "Repeatable content/newsletter workflow assisted by templates & AI. Steady authority without draining partner hours.",
+          "note": "Repeatable content/newsletter workflow assisted templates AI"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q3",
+      "area": "sales",
+      "prompt": "What happens between an initial enquiry and a booked discovery/consultation call?",
+      "options": [
+        {
+          "id": "q3-0",
+          "label": "Back-and-forth emails to find a time and check conflict/fit",
+          "score": 0,
+          "signal": "Slow speed-to-lead and admin drag",
+          "finding": "Back-and-forth emails to find a time and check conflict/fit. Slow speed-to-lead and admin drag.",
+          "note": "Back-and-forth emails to find time check"
+        },
+        {
+          "id": "q3-1",
+          "label": "Admin calls or emails manually within a day or two",
+          "score": 1,
+          "signal": "Prospect may already speak to another firm",
+          "finding": "Admin calls or emails manually within a day or two. Prospect may already speak to another firm.",
+          "note": "Admin calls or emails manually within"
+        },
+        {
+          "id": "q3-2",
+          "label": "Calendar link sent manually after screening",
+          "score": 2,
+          "signal": "Faster scheduling, manual screening",
+          "finding": "Calendar link sent manually after screening. Faster scheduling, manual screening.",
+          "note": "Calendar link sent manually after screening"
+        },
+        {
+          "id": "q3-3",
+          "label": "Auto-acknowledgment, pre-consult questionnaire, and instant booking",
+          "score": 3,
+          "signal": "Professional first impression, zero ping-pong",
+          "finding": "Auto-acknowledgment, pre-consult questionnaire, and instant booking. Professional first impression, zero ping-pong.",
+          "note": "Auto-acknowledgment pre-consult questionnaire and instant booking"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q4",
+      "area": "sales",
+      "prompt": "How do you follow up after sending a fee proposal or engagement letter?",
+      "options": [
+        {
+          "id": "q4-0",
+          "label": "We wait for the prospect to sign or reply",
+          "score": 0,
+          "signal": "Warm prospects quietly stall",
+          "finding": "We wait for the prospect to sign or reply. Warm prospects quietly stall.",
+          "note": "We wait for the prospect sign"
+        },
+        {
+          "id": "q4-1",
+          "label": "Partner follows up manually if they remember",
+          "score": 1,
+          "signal": "Inconsistent close rate",
+          "finding": "Partner follows up manually if they remember. Inconsistent close rate.",
+          "note": "Partner follows up manually if they"
+        },
+        {
+          "id": "q4-2",
+          "label": "Manual tracker reviewed weekly",
+          "score": 2,
+          "signal": "Visible pipeline, manual chasing",
+          "finding": "Manual tracker reviewed weekly. Visible pipeline, manual chasing.",
+          "note": "Manual tracker reviewed weekly Visible pipeline"
+        },
+        {
+          "id": "q4-3",
+          "label": "Automated polite check-ins + e-signature reminders until signed or closed",
+          "score": 3,
+          "signal": "Higher proposal conversion with zero nagging",
+          "finding": "Automated polite check-ins + e-signature reminders until signed or closed. Higher proposal conversion with zero nagging.",
+          "note": "Automated polite check-ins + e-signature reminders"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q5",
+      "area": "delivery",
+      "prompt": "How do you chase clients for required documents (IDs, statements, tax records, evidence)?",
+      "options": [
+        {
+          "id": "q5-0",
+          "label": "Endless manual emails and phone calls",
+          "score": 0,
+          "signal": "Biggest bottleneck in professional services",
+          "finding": "Endless manual emails and phone calls. Biggest bottleneck in professional services.",
+          "note": "Endless manual emails and phone calls"
+        },
+        {
+          "id": "q5-1",
+          "label": "One checklist email sent; staff chase stragglers manually",
+          "score": 1,
+          "signal": "High staff hours lost to nudging",
+          "finding": "One checklist email sent; staff chase stragglers manually. High staff hours lost to nudging.",
+          "note": "One checklist email sent staff chase"
+        },
+        {
+          "id": "q5-2",
+          "label": "Shared folder/portal created manually with manual reminders",
+          "score": 2,
+          "signal": "Organized storage, manual follow-up",
+          "finding": "Shared folder/portal created manually with manual reminders. Organized storage, manual follow-up.",
+          "note": "Shared folder/portal created manually manual reminders"
+        },
+        {
+          "id": "q5-3",
+          "label": "Automated document request portal with scheduled reminders & auto-filing",
+          "score": 3,
+          "signal": "Files arrive complete before work starts",
+          "finding": "Automated document request portal with scheduled reminders & auto-filing. Files arrive complete before work starts.",
+          "note": "Automated document request portal scheduled reminders"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q6",
+      "area": "delivery",
+      "prompt": "How are new matters or client engagements set up once an engagement letter is signed?",
+      "options": [
+        {
+          "id": "q6-0",
+          "label": "Manually create folders, tasks, billing profile, and welcome email",
+          "score": 0,
+          "signal": "Error-prone, slow handoff after signing",
+          "finding": "Manually create folders, tasks, billing profile, and welcome email. Error-prone, slow handoff after signing.",
+          "note": "Manually create folders tasks billing profile"
+        },
+        {
+          "id": "q6-1",
+          "label": "Admin follows a rough checklist manually",
+          "score": 1,
+          "signal": "Still takes 30–60+ minutes per new client",
+          "finding": "Admin follows a rough checklist manually. Still takes 30–60+ minutes per new client.",
+          "note": "Admin follows a rough checklist manually"
+        },
+        {
+          "id": "q6-2",
+          "label": "Templates exist, triggered manually by staff",
+          "score": 2,
+          "signal": "Consistent structure, manual glue",
+          "finding": "Templates exist, triggered manually by staff. Consistent structure, manual glue.",
+          "note": "Templates exist triggered manually staff Consistent"
+        },
+        {
+          "id": "q6-3",
+          "label": "E-signature automatically creates folders, tasks, CRM record, and welcome pack",
+          "score": 3,
+          "signal": "Instant, standardized client kickoff",
+          "finding": "E-signature automatically creates folders, tasks, CRM record, and welcome pack. Instant, standardized client kickoff.",
+          "note": "E-signature automatically creates folders tasks CRM"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q7",
+      "area": "money",
+      "prompt": "How do you handle retainers, progress billing, and invoice generation?",
+      "options": [
+        {
+          "id": "q7-0",
+          "label": "Manual time-sheet review and Word/PDF invoices",
+          "score": 0,
+          "signal": "Delayed billing and unbilled work leakage",
+          "finding": "Manual time-sheet review and Word/PDF invoices. Delayed billing and unbilled work leakage.",
+          "note": "Manual time-sheet review and Word/PDF invoices"
+        },
+        {
+          "id": "q7-1",
+          "label": "Time tracked in software, invoices built and emailed manually",
+          "score": 1,
+          "signal": "Heavy month-end partner/admin crunch",
+          "finding": "Time tracked in software, invoices built and emailed manually. Heavy month-end partner/admin crunch.",
+          "note": "Time tracked in software invoices built"
+        },
+        {
+          "id": "q7-2",
+          "label": "Recurring/fixed-fee invoices scheduled; ad-hoc work billed manually",
+          "score": 2,
+          "signal": "Smooth baseline, manual exceptions",
+          "finding": "Recurring/fixed-fee invoices scheduled; ad-hoc work billed manually. Smooth baseline, manual exceptions.",
+          "note": "Recurring/fixed-fee invoices scheduled ad-hoc work billed"
+        },
+        {
+          "id": "q7-3",
+          "label": "Automated time/milestone capture, draft invoice generation, and online payment",
+          "score": 3,
+          "signal": "Fast billing cycles with less leakage",
+          "finding": "Automated time/milestone capture, draft invoice generation, and online payment. Fast billing cycles with less leakage.",
+          "note": "Automated time/milestone capture draft invoice generation"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q8",
+      "area": "money",
+      "prompt": "How are overdue invoices and aged receivables managed?",
+      "options": [
+        {
+          "id": "q8-0",
+          "label": "Reviewed occasionally; partners hate chasing clients",
+          "score": 0,
+          "signal": "Cash tied up in aged debtors",
+          "finding": "Reviewed occasionally; partners hate chasing clients. Cash tied up in aged debtors.",
+          "note": "Reviewed occasionally partners hate chasing clients"
+        },
+        {
+          "id": "q8-1",
+          "label": "Admin sends manual reminder emails once a month",
+          "score": 1,
+          "signal": "Slow collection cycle",
+          "finding": "Admin sends manual reminder emails once a month. Slow collection cycle.",
+          "note": "Admin sends manual reminder emails once"
+        },
+        {
+          "id": "q8-2",
+          "label": "Automated first reminder, then manual follow-up",
+          "score": 2,
+          "signal": "Covers early late-payers only",
+          "finding": "Automated first reminder, then manual follow-up. Covers early late-payers only.",
+          "note": "Automated first reminder then manual follow-up"
+        },
+        {
+          "id": "q8-3",
+          "label": "Staged automated payment reminders with one-click payment link + escalation alert",
+          "score": 3,
+          "signal": "Predictable collections without awkwardness",
+          "finding": "Staged automated payment reminders with one-click payment link + escalation alert. Predictable collections without awkwardness.",
+          "note": "Staged automated payment reminders one-click link"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q9",
+      "area": "service",
+      "prompt": "How do clients stay updated on the status of their matter or filing?",
+      "options": [
+        {
+          "id": "q9-0",
+          "label": "They email or call asking \"any update?\"",
+          "score": 0,
+          "signal": "Reactive interruptions break deep work",
+          "finding": "They email or call asking \"any update?\". Reactive interruptions break deep work.",
+          "note": "They email or call asking any"
+        },
+        {
+          "id": "q9-1",
+          "label": "Team sends ad-hoc emails when major steps finish",
+          "score": 1,
+          "signal": "Uneven client experience",
+          "finding": "Team sends ad-hoc emails when major steps finish. Uneven client experience.",
+          "note": "Team sends ad-hoc emails when major"
+        },
+        {
+          "id": "q9-2",
+          "label": "Scheduled manual check-in emails on key milestones",
+          "score": 2,
+          "signal": "Good communication, manual effort",
+          "finding": "Scheduled manual check-in emails on key milestones. Good communication, manual effort.",
+          "note": "Scheduled manual check-in emails key milestones"
+        },
+        {
+          "id": "q9-3",
+          "label": "Automated milestone status updates triggered when stage changes",
+          "score": 3,
+          "signal": "Proactive transparency, fewer \"just checking in\" calls",
+          "finding": "Automated milestone status updates triggered when stage changes. Proactive transparency, fewer \"just checking in\" calls.",
+          "note": "Automated milestone status updates triggered when"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q10",
+      "area": "service",
+      "prompt": "How do you handle post-matter reviews, renewals, and annual check-ins?",
+      "options": [
+        {
+          "id": "q10-0",
+          "label": "Matter closes and contact fades unless they reach out",
+          "score": 0,
+          "signal": "Missed repeat engagements and referrals",
+          "finding": "Matter closes and contact fades unless they reach out. Missed repeat engagements and referrals.",
+          "note": "Matter closes and contact fades unless"
+        },
+        {
+          "id": "q10-1",
+          "label": "Partners remember top clients; others are missed",
+          "score": 1,
+          "signal": "Leaves value on the table",
+          "finding": "Partners remember top clients; others are missed. Leaves value on the table.",
+          "note": "Partners remember top clients others missed"
+        },
+        {
+          "id": "q10-2",
+          "label": "Manual annual calendar reminders for key dates",
+          "score": 2,
+          "signal": "Better retention, manual execution",
+          "finding": "Manual annual calendar reminders for key dates. Better retention, manual execution.",
+          "note": "Manual annual calendar reminders key dates"
+        },
+        {
+          "id": "q10-3",
+          "label": "Automated post-matter feedback + annual review/deadline check-in triggers",
+          "score": 3,
+          "signal": "Compounding lifetime client value",
+          "finding": "Automated post-matter feedback + annual review/deadline check-in triggers. Compounding lifetime client value.",
+          "note": "Automated post-matter feedback + annual review/deadline"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q11",
+      "area": "team",
+      "prompt": "How much routine work still requires a partner or senior advisor to review or do from scratch?",
+      "options": [
+        {
+          "id": "q11-0",
+          "label": "Almost everything — partners are the bottleneck",
+          "score": 0,
+          "signal": "Growth capped by partner hours",
+          "finding": "Almost everything — partners are the bottleneck. Growth capped by partner hours.",
+          "note": "Almost everything partners are bottleneck Growth"
+        },
+        {
+          "id": "q11-1",
+          "label": "Juniors draft, but without standard templates or checklists",
+          "score": 1,
+          "signal": "Heavy rework during review",
+          "finding": "Juniors draft, but without standard templates or checklists. Heavy rework during review.",
+          "note": "Juniors draft but without standard templates"
+        },
+        {
+          "id": "q11-2",
+          "label": "Templates exist for common matters, unevenly used",
+          "score": 2,
+          "signal": "Partial leverage",
+          "finding": "Templates exist for common matters, unevenly used. Partial leverage.",
+          "note": "Templates exist for common matters unevenly"
+        },
+        {
+          "id": "q11-3",
+          "label": "Standardized templates, AI-assisted first drafts, and clear review checklists",
+          "score": 3,
+          "signal": "Partners focus on judgment, not formatting",
+          "finding": "Standardized templates, AI-assisted first drafts, and clear review checklists. Partners focus on judgment, not formatting.",
+          "note": "Standardized templates AI-assisted first drafts clear"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q12",
+      "area": "team",
+      "prompt": "How are firm SOPs, compliance checklists, and deadline rules maintained?",
+      "options": [
+        {
+          "id": "q12-0",
+          "label": "Mostly in senior staff's heads or old emails",
+          "score": 0,
+          "signal": "High risk of missed deadlines or errors",
+          "finding": "Mostly in senior staff's heads or old emails. High risk of missed deadlines or errors.",
+          "note": "Mostly in senior staff's heads old"
+        },
+        {
+          "id": "q12-1",
+          "label": "Scattered Word docs and spreadsheets",
+          "score": 1,
+          "signal": "Hard to keep current or find quickly",
+          "finding": "Scattered Word docs and spreadsheets. Hard to keep current or find quickly.",
+          "note": "Scattered Word docs and spreadsheets Hard"
+        },
+        {
+          "id": "q12-2",
+          "label": "Central folder updated occasionally",
+          "score": 2,
+          "signal": "Accessible, manual enforcement",
+          "finding": "Central folder updated occasionally. Accessible, manual enforcement.",
+          "note": "Central folder updated occasionally Accessible manual"
+        },
+        {
+          "id": "q12-3",
+          "label": "Living SOP library linked directly to automated task templates & deadline alerts",
+          "score": 3,
+          "signal": "Reliable execution across the whole team",
+          "finding": "Living SOP library linked directly to automated task templates & deadline alerts. Reliable execution across the whole team.",
+          "note": "Living SOP library linked directly automated"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q13",
+      "area": "systems",
+      "prompt": "How connected are your intake, CRM, document storage, practice tool, and accounting?",
+      "options": [
+        {
+          "id": "q13-0",
+          "label": "Separate silos — staff copy client details across 3+ tools",
+          "score": 0,
+          "signal": "Wasted admin time and data mismatches",
+          "finding": "Separate silos — staff copy client details across 3+ tools. Wasted admin time and data mismatches.",
+          "note": "Separate silos staff copy client details"
+        },
+        {
+          "id": "q13-1",
+          "label": "Two core tools connect; the rest is copy-paste",
+          "score": 1,
+          "signal": "Ongoing manual glue work",
+          "finding": "Two core tools connect; the rest is copy-paste. Ongoing manual glue work.",
+          "note": "Two core tools connect rest copy-paste"
+        },
+        {
+          "id": "q13-2",
+          "label": "Mostly synced via occasional exports/imports",
+          "score": 2,
+          "signal": "Manageable, not real-time",
+          "finding": "Mostly synced via occasional exports/imports. Manageable, not real-time.",
+          "note": "Mostly synced via occasional exports/imports Manageable"
+        },
+        {
+          "id": "q13-3",
+          "label": "Automated sync across intake, folders, practice management, and billing",
+          "score": 3,
+          "signal": "Single source of truth for every client",
+          "finding": "Automated sync across intake, folders, practice management, and billing. Single source of truth for every client.",
+          "note": "Automated sync across intake folders practice"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q14",
+      "area": "systems",
+      "prompt": "How easily can you see WIP, realization, upcoming deadlines, and capacity right now?",
+      "options": [
+        {
+          "id": "q14-0",
+          "label": "Takes hours of spreadsheet work — rarely checked",
+          "score": 0,
+          "signal": "Blind to bottlenecks and margin leaks",
+          "finding": "Takes hours of spreadsheet work — rarely checked. Blind to bottlenecks and margin leaks.",
+          "note": "Takes hours of spreadsheet work rarely"
+        },
+        {
+          "id": "q14-1",
+          "label": "Pulled manually once a month",
+          "score": 1,
+          "signal": "Too late to fix mid-month capacity issues",
+          "finding": "Pulled manually once a month. Too late to fix mid-month capacity issues.",
+          "note": "Pulled manually once a month Too"
+        },
+        {
+          "id": "q14-2",
+          "label": "Checked weekly inside practice software manually",
+          "score": 2,
+          "signal": "Good visibility, manual synthesis",
+          "finding": "Checked weekly inside practice software manually. Good visibility, manual synthesis.",
+          "note": "Checked weekly inside practice software manually"
+        },
+        {
+          "id": "q14-3",
+          "label": "Automated weekly partner dashboard (pipeline, WIP, deadlines, aged AR)",
+          "score": 3,
+          "signal": "Clear, proactive firm management",
+          "finding": "Automated weekly partner dashboard (pipeline, WIP, deadlines, aged AR). Clear, proactive firm management.",
+          "note": "Automated weekly partner dashboard pipeline WIP"
+        }
+      ],
+      "core": false
+    }
+  ],
+  "automations": [
+    {
+      "id": "a1",
+      "title": "Qualified Client Intake & Consult Scheduler",
+      "trigger": "Web enquiry submitted",
+      "steps": [
+        "Capture matter type & urgency",
+        "Log in CRM/Sheet",
+        "Send pre-consult checklist + calendar link"
+      ],
+      "result": "Partner meets prepared, qualified leads",
+      "tools": "n8n / Make.com, HubSpot / Sheets, Google Workspace / M365, Calendly",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q1",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q3",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Cuts scheduling back-and-forth and filters out poor-fit enquiries early.",
+      "area": "marketing"
+    },
+    {
+      "id": "a2",
+      "title": "Signed Engagement → Full Matter Auto-Setup",
+      "trigger": "Engagement letter e-signed",
+      "steps": [
+        "Create standardized Drive/SharePoint folders, project task list, billing profile, and welcome email"
+      ],
+      "result": "Matter is ready in seconds",
+      "tools": "n8n / Make.com, DocuSign/PandaDoc, Google Drive / M365, Clio/Karbon/Sheets",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q6",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q13",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Eliminates repetitive setup work and guarantees every file follows the same structure.",
+      "area": "delivery"
+    },
+    {
+      "id": "a3",
+      "title": "Automated Client Document Chaser & Auto-Filer",
+      "trigger": "Matter enters \"Awaiting Docs\"",
+      "steps": [
+        "Send itemized upload link",
+        "Auto-remind every X days for missing items only"
+      ],
+      "result": "Rename & file uploaded PDFs into client folder",
+      "tools": "n8n / Make.com, Google Drive / SharePoint, Email / WhatsApp, OpenAI API",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q5",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Stops staff from manually nagging clients for missing statements, IDs, or records.",
+      "area": "delivery"
+    },
+    {
+      "id": "a4",
+      "title": "Proposal & Engagement Letter Follow-Up",
+      "trigger": "Proposal sent and unsigned after 3, 7, 14 days",
+      "steps": [
+        "Send polite check-in offering a quick Q\\&A call"
+      ],
+      "result": "Alert partner if prospect clicks/replies",
+      "tools": "Make.com / n8n, HubSpot / Salesforce, Email, E-sign tool",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q4",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Keeps warm prospects moving without partners having to remember to follow up.",
+      "area": "sales"
+    },
+    {
+      "id": "a5",
+      "title": "Proactive Milestone Client Status Updates",
+      "trigger": "Team moves matter stage (e.g., Draft Ready / Filed / Under Review)",
+      "steps": [
+        "Trigger plain-English status email to client with next step"
+      ],
+      "result": "Log communication automatically",
+      "tools": "n8n / Make.com, Practice Tool / Sheets, Email / M365 / Gmail",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q9",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Dramatically cuts \"just checking in\" emails and makes clients feel well cared for.",
+      "area": "service"
+    },
+    {
+      "id": "a6",
+      "title": "AI First-Draft & Document Summary Assistant",
+      "trigger": "Client uploads long PDFs or call transcript finishes",
+      "steps": [],
+      "result": "AI extracts key dates, figures, action items, and drafts structured summary/email for professional review",
+      "tools": "OpenAI API, n8n, Google Workspace / M365",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q11",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Speeds up routine reading and drafting while keeping human review in control.",
+      "area": "team"
+    },
+    {
+      "id": "a7",
+      "title": "Staged Aged-Receivables Collection Sequence",
+      "trigger": "Invoice reaches 7, 14, 30 days overdue",
+      "steps": [
+        "Send polite, firming reminders with one-click payment link"
+      ],
+      "result": "Escalate to partner only if still unpaid",
+      "tools": "n8n / Make.com, Xero / QuickBooks, Stripe, Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q8",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Improves cash flow without putting partners in awkward collection calls.",
+      "area": "money"
+    },
+    {
+      "id": "a8",
+      "title": "Deadline & Compliance Escalation Radar",
+      "trigger": "Upcoming filing/court/tax deadline approaching",
+      "steps": [
+        "Check if required docs & review tasks are complete"
+      ],
+      "result": "Alert assignee + partner if behind schedule",
+      "tools": "n8n, Practice Tool / Google Sheets, Slack / Teams / Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q12",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q14",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Prevents last-minute fire drills and missed statutory dates.",
+      "area": "team"
+    },
+    {
+      "id": "a9",
+      "title": "Post-Matter Review & Annual Check-In Engine",
+      "trigger": "Matter marked closed",
+      "steps": [
+        "Send feedback/review request"
+      ],
+      "result": "Schedule 11-month renewal or annual review check-in automatically",
+      "tools": "Make.com / n8n, HubSpot / Sheets, Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q10",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Turns one-off engagements into long-term advisory relationships and referrals.",
+      "area": "service"
+    },
+    {
+      "id": "a10",
+      "title": "Weekly Partner Executive Digest",
+      "trigger": "Every Monday",
+      "steps": [
+        "Pull new enquiries, unsigned proposals, stalled document requests, upcoming deadlines, and aged AR"
+      ],
+      "result": "Deliver 1-page summary to partners",
+      "tools": "n8n, Xero/QuickBooks, CRM/Sheets, OpenAI API, Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q14",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Gives partners a complete firm snapshot in 2 minutes instead of manual spreadsheets.",
+      "area": "systems"
+    }
+  ],
+  "swot": [
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q6",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "Q13",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Your firm has clean onboarding and connected systems, letting new matters start smoothly without manual re-entry."
+    },
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q9",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": []
+      },
+      "text": "Automated milestone updates build client confidence while protecting your team from constant status interruptions."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q5",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Manually chasing client documents is creating avoidable delivery delays and burning skilled team hours."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q7",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q8",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "OR"
+        ]
+      },
+      "text": "Manual billing and inconsistent receivables follow-up are slowing cash collection after the work is already done."
+    },
+    {
+      "quadrant": "opportunity",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q11",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Introducing standardized templates and AI-assisted first drafts (with human sign-off) can unlock meaningful partner capacity."
+    },
+    {
+      "quadrant": "threat",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q12",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Relying on informal knowledge and scattered checklists raises operational risk around deadlines and staff turnover."
+    }
+  ],
+  "websiteChecks": [
+    "Clear practice areas / service pages written in plain client language (not just dense jargon).",
+    "Structured consultation request or intake form (capturing service type rather than a bare \"message\" box).",
+    "Direct consultation booking link or clear response-time expectation.",
+    "Partner/team credentials, bios, and client testimonials/case results for immediate trust.",
+    "Client portal / payment / document upload link clearly accessible in the header or footer.",
+    "Helpful FAQ or resource articles that pre-qualify prospects and reduce repetitive phone questions."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "areas": [
+    {
+      "id": "marketing",
+      "title": "Marketing & lead gen"
+    },
+    {
+      "id": "sales",
+      "title": "Sales & follow-up"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery & operations"
+    },
+    {
+      "id": "money",
+      "title": "Money"
+    },
+    {
+      "id": "service",
+      "title": "Customer service & retention"
+    },
+    {
+      "id": "team",
+      "title": "Team & owner dependency"
+    },
+    {
+      "id": "systems",
+      "title": "Systems, data & reporting"
+    }
+  ],
+  "personalAreas": [
+    {
+      "id": "inbox",
+      "title": "Email & inbox"
+    },
+    {
+      "id": "meetings",
+      "title": "Meetings & calendar"
+    },
+    {
+      "id": "research",
+      "title": "Research & information capture"
+    },
+    {
+      "id": "writing",
+      "title": "Writing & content"
+    },
+    {
+      "id": "admin",
+      "title": "Personal admin & finance"
+    },
+    {
+      "id": "learning",
+      "title": "Learning & knowledge"
+    },
+    {
+      "id": "systems",
+      "title": "Tools, workflows & daily systems"
+    }
+  ],
+  "industries": [
+    {
+      "id": "dental",
+      "title": "Dental & Medical Clinics"
+    },
+    {
+      "id": "law-accounting",
+      "title": "Law & Accounting / CPA Firms"
+    },
+    {
+      "id": "agency",
+      "title": "Marketing, PR & Creative Agencies"
+    },
+    {
+      "id": "real-estate",
+      "title": "Real Estate Brokerages & Agents"
+    },
+    {
+      "id": "home-services",
+      "title": "Home Services (Plumbing, HVAC, Cleaning, Electrical, Landscaping)"
+    },
+    {
+      "id": "ecommerce",
+      "title": "E-commerce & Retail"
+    },
+    {
+      "id": "coaches",
+      "title": "Coaches, Consultants & Training Businesses"
+    },
+    {
+      "id": "other",
+      "title": "Other Business"
+    }
+  ]
+}

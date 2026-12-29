@@ -4,7 +4,7 @@
 
 Base URL: https://rishavmishra.com/
 
-Rishav works remotely with clients across time zones. Career history, roles, and credentials live on LinkedIn. Engagements start with a 30-minute discovery call, then a written scope for an AI setup, automation sprint, or ongoing support retainer.
+Rishav works remotely with clients across time zones. Career history, roles, and credentials live on LinkedIn. People can start with a free AI automation audit at https://rishavmishra.com/audit, a short enquiry, or a 30-minute discovery call, then a written scope for an AI setup, automation sprint, or ongoing support retainer.
 
 ## Services
 
@@ -30,7 +30,8 @@ Rishav works remotely with clients across time zones. Career history, roles, and
 
 ## Contact
 
-- [Website](https://rishavmishra.com/): Consulting site for services, case studies, FAQ, and booking.
+- [Website](https://rishavmishra.com/): Consulting site for services, case studies, FAQ, the free audit, and booking.
+- [Free AI automation audit](https://rishavmishra.com/audit): Branched quiz for personal work or a business team. The report uses only the visitor’s answers and covers scores, likely slippage, recommended workflows, and a practical next step.
 - [LinkedIn](https://www.linkedin.com/in/rishav-mishra-06a242164): Career history, roles, and credentials.
 - [Book a 30-minute discovery call](https://calendly.com/rishavmishra1/discovery-call-with-rishav): Calendly booking for a focused conversation on the bottleneck, current tools, and the outcome that would save time.
 - Email: rishavmishra1@gmail.com

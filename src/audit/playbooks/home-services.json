@@ -1,0 +1,958 @@
+{
+  "id": "home-services",
+  "title": "Home Services",
+  "pickerLabel": "Home Services (Plumbing, HVAC, Cleaning, Electrical, Landscaping)",
+  "hook": "When you're on a job site, missed calls, slow quotes, and forgotten maintenance follow-ups cost far more than ads ever will—automation runs the office while your crew runs the tools.",
+  "areas": [
+    {
+      "id": "marketing",
+      "title": "Marketing & lead gen"
+    },
+    {
+      "id": "sales",
+      "title": "Sales & follow-up"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery & operations"
+    },
+    {
+      "id": "money",
+      "title": "Money"
+    },
+    {
+      "id": "service",
+      "title": "Customer service & retention"
+    },
+    {
+      "id": "team",
+      "title": "Team & owner dependency"
+    },
+    {
+      "id": "systems",
+      "title": "Systems, data & reporting"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "area": "marketing",
+      "prompt": "How do homeowners request a quote or book a service visit?",
+      "options": [
+        {
+          "id": "q1-0",
+          "label": "Phone call only — if we're on a job, it goes to voicemail",
+          "score": 0,
+          "signal": "Callers immediately dial the next tradesperson",
+          "finding": "Phone call only — if we're on a job, it goes to voicemail. Callers immediately dial the next tradesperson.",
+          "note": "Phone call only if we're job"
+        },
+        {
+          "id": "q1-1",
+          "label": "Basic web form or WhatsApp; we reply at night after work",
+          "score": 1,
+          "signal": "Slow turnaround loses urgent jobs",
+          "finding": "Basic web form or WhatsApp; we reply at night after work. Slow turnaround loses urgent jobs.",
+          "note": "Basic web form or WhatsApp we"
+        },
+        {
+          "id": "q1-2",
+          "label": "Structured quote form capturing job type, postcode/area & photos",
+          "score": 2,
+          "signal": "Good info upfront, manual scheduling",
+          "finding": "Structured quote form capturing job type, postcode/area & photos. Good info upfront, manual scheduling.",
+          "note": "Structured quote form capturing job type"
+        },
+        {
+          "id": "q1-3",
+          "label": "Instant online quote request / booking with photo upload synced to job system",
+          "score": 3,
+          "signal": "24/7 job capture with minimal phone tag",
+          "finding": "Instant online quote request / booking with photo upload synced to job system. 24/7 job capture with minimal phone tag.",
+          "note": "Instant online quote request / booking"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q2",
+      "area": "marketing",
+      "prompt": "Do you track which ads, directories, or referrals actually turn into paid jobs?",
+      "options": [
+        {
+          "id": "q2-0",
+          "label": "No idea — we just see if the phone is ringing",
+          "score": 0,
+          "signal": "Risk of wasting budget on low-return directories",
+          "finding": "No idea — we just see if the phone is ringing. Risk of wasting budget on low-return directories.",
+          "note": "No idea we just see if"
+        },
+        {
+          "id": "q2-1",
+          "label": "We ask customers casually on the phone",
+          "score": 1,
+          "signal": "Incomplete, untracked attribution",
+          "finding": "We ask customers casually on the phone. Incomplete, untracked attribution.",
+          "note": "We ask customers casually phone Incomplete"
+        },
+        {
+          "id": "q2-2",
+          "label": "Office logs source manually in a spreadsheet",
+          "score": 2,
+          "signal": "Usable, depends on manual discipline",
+          "finding": "Office logs source manually in a spreadsheet. Usable, depends on manual discipline.",
+          "note": "Office logs source manually spreadsheet Usable"
+        },
+        {
+          "id": "q2-3",
+          "label": "Every call/form tags lead source automatically through to paid invoice",
+          "score": 3,
+          "signal": "Clear view of which channels fill the schedule",
+          "finding": "Every call/form tags lead source automatically through to paid invoice. Clear view of which channels fill the schedule.",
+          "note": "Every call/form tags lead source automatically"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q3",
+      "area": "sales",
+      "prompt": "What happens when a call comes in while you or your techs are on a job?",
+      "options": [
+        {
+          "id": "q3-0",
+          "label": "Missed call or voicemail — we call back hours later",
+          "score": 0,
+          "signal": "High loss of ready-to-book local customers",
+          "finding": "Missed call or voicemail — we call back hours later. High loss of ready-to-book local customers.",
+          "note": "Missed call or voicemail we back"
+        },
+        {
+          "id": "q3-1",
+          "label": "Office tries to call back same day when free",
+          "score": 1,
+          "signal": "Still misses fast-moving urgent requests",
+          "finding": "Office tries to call back same day when free. Still misses fast-moving urgent requests.",
+          "note": "Office tries to call back same"
+        },
+        {
+          "id": "q3-2",
+          "label": "Basic voicemail or auto-reply saying \"we'll call back\"",
+          "score": 2,
+          "signal": "Acknowledges call, doesn't capture job details",
+          "finding": "Basic voicemail or auto-reply saying \"we'll call back\". Acknowledges call, doesn't capture job details.",
+          "note": "Basic voicemail or auto-reply saying we'll"
+        },
+        {
+          "id": "q3-3",
+          "label": "Instant missed-call SMS/WhatsApp asking job details & photos + booking link",
+          "score": 3,
+          "signal": "Keeps the lead engaged immediately",
+          "finding": "Instant missed-call SMS/WhatsApp asking job details & photos + booking link. Keeps the lead engaged immediately.",
+          "note": "Instant missed-call SMS/WhatsApp asking job details"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q4",
+      "area": "sales",
+      "prompt": "How do you follow up after sending an estimate or quote?",
+      "options": [
+        {
+          "id": "q4-0",
+          "label": "Send it once and wait for them to call back",
+          "score": 0,
+          "signal": "Many ready jobs stall simply because life gets busy",
+          "finding": "Send it once and wait for them to call back. Many ready jobs stall simply because life gets busy.",
+          "note": "Send it once and wait them"
+        },
+        {
+          "id": "q4-1",
+          "label": "Call or text once if I remember on the weekend",
+          "score": 1,
+          "signal": "Inconsistent quote close rate",
+          "finding": "Call or text once if I remember on the weekend. Inconsistent quote close rate.",
+          "note": "Call or text once if I"
+        },
+        {
+          "id": "q4-2",
+          "label": "Manual weekly review of open quotes",
+          "score": 2,
+          "signal": "Better recovery, eats evening admin time",
+          "finding": "Manual weekly review of open quotes. Better recovery, eats evening admin time.",
+          "note": "Manual weekly review of open quotes"
+        },
+        {
+          "id": "q4-3",
+          "label": "Automated timed SMS/email follow-ups with 1-tap quote approval & deposit",
+          "score": 3,
+          "signal": "Higher quote acceptance without manual chasing",
+          "finding": "Automated timed SMS/email follow-ups with 1-tap quote approval & deposit. Higher quote acceptance without manual chasing.",
+          "note": "Automated timed SMS/email follow-ups 1-tap quote"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q5",
+      "area": "delivery",
+      "prompt": "How are jobs dispatched, routed, and communicated to customers before arrival?",
+      "options": [
+        {
+          "id": "q5-0",
+          "label": "Texts/calls to techs each morning; customers guess arrival times",
+          "score": 0,
+          "signal": "Wasted drive time and \"where are you?\" calls",
+          "finding": "Texts/calls to techs each morning; customers guess arrival times. Wasted drive time and \"where are you?\" calls.",
+          "note": "Texts/calls to techs each morning customers"
+        },
+        {
+          "id": "q5-1",
+          "label": "Shared calendar or whiteboard; manual customer texts",
+          "score": 1,
+          "signal": "Breaks down as soon as a job runs late",
+          "finding": "Shared calendar or whiteboard; manual customer texts. Breaks down as soon as a job runs late.",
+          "note": "Shared calendar or whiteboard manual customer"
+        },
+        {
+          "id": "q5-2",
+          "label": "Field software assigns jobs; customer reminders sent manually",
+          "score": 2,
+          "signal": "Good internal dispatch, manual comms",
+          "finding": "Field software assigns jobs; customer reminders sent manually. Good internal dispatch, manual comms.",
+          "note": "Field software assigns jobs customer reminders"
+        },
+        {
+          "id": "q5-3",
+          "label": "Automated dispatch + \"on the way\" SMS/WhatsApp + job-site checklist for techs",
+          "score": 3,
+          "signal": "Smooth field execution and happy homeowners",
+          "finding": "Automated dispatch + \"on the way\" SMS/WhatsApp + job-site checklist for techs. Smooth field execution and happy homeowners.",
+          "note": "Automated dispatch + on way SMS/WhatsApp"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q6",
+      "area": "delivery",
+      "prompt": "How do techs capture job notes, before/after photos, and parts used?",
+      "options": [
+        {
+          "id": "q6-0",
+          "label": "Paper job sheets or random WhatsApp photos sorted later",
+          "score": 0,
+          "signal": "Lost parts billing and missing proof of work",
+          "finding": "Paper job sheets or random WhatsApp photos sorted later. Lost parts billing and missing proof of work.",
+          "note": "Paper job sheets or random WhatsApp"
+        },
+        {
+          "id": "q6-1",
+          "label": "Techs text notes to the office to type up",
+          "score": 1,
+          "signal": "Double handling and billing delays",
+          "finding": "Techs text notes to the office to type up. Double handling and billing delays.",
+          "note": "Techs text notes to office type"
+        },
+        {
+          "id": "q6-2",
+          "label": "Digital form filled inconsistently",
+          "score": 2,
+          "signal": "Partial records",
+          "finding": "Digital form filled inconsistently. Partial records.",
+          "note": "Digital form filled inconsistently Partial records"
+        },
+        {
+          "id": "q6-3",
+          "label": "Mobile job completion form auto-saves photos, parts, and triggers invoice",
+          "score": 3,
+          "signal": "Clean job history and instant billing handoff",
+          "finding": "Mobile job completion form auto-saves photos, parts, and triggers invoice. Clean job history and instant billing handoff.",
+          "note": "Mobile job completion form auto-saves photos"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q7",
+      "area": "money",
+      "prompt": "When and how do customers get invoiced and pay for completed jobs?",
+      "options": [
+        {
+          "id": "q7-0",
+          "label": "Invoices written on evenings/weekends and emailed days later",
+          "score": 0,
+          "signal": "Slow cash flow and owner evening burnout",
+          "finding": "Invoices written on evenings/weekends and emailed days later. Slow cash flow and owner evening burnout.",
+          "note": "Invoices written on evenings/weekends emailed days"
+        },
+        {
+          "id": "q7-1",
+          "label": "Office manually types invoice from tech notes next day",
+          "score": 1,
+          "signal": "Admin bottleneck and occasional missed parts",
+          "finding": "Office manually types invoice from tech notes next day. Admin bottleneck and occasional missed parts.",
+          "note": "Office manually types invoice tech notes"
+        },
+        {
+          "id": "q7-2",
+          "label": "Digital invoice sent on completion; manual follow-up for late payers",
+          "score": 2,
+          "signal": "Faster billing, manual collections",
+          "finding": "Digital invoice sent on completion; manual follow-up for late payers. Faster billing, manual collections.",
+          "note": "Digital invoice sent on completion manual"
+        },
+        {
+          "id": "q7-3",
+          "label": "On-site tap/link payment or auto-sent invoice upon completion + payment nudges",
+          "score": 3,
+          "signal": "Fast cash collection with minimal admin",
+          "finding": "On-site tap/link payment or auto-sent invoice upon completion + payment nudges. Fast cash collection with minimal admin.",
+          "note": "On-site tap/link payment or auto-sent invoice"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q8",
+      "area": "money",
+      "prompt": "How are supplier receipts, material costs, and recurring service plans tracked?",
+      "options": [
+        {
+          "id": "q8-0",
+          "label": "Box of receipts sorted at tax time",
+          "score": 0,
+          "signal": "Blind to true job margins",
+          "finding": "Box of receipts sorted at tax time. Blind to true job margins.",
+          "note": "Box of receipts sorted tax time"
+        },
+        {
+          "id": "q8-1",
+          "label": "Receipts photographed and emailed to bookkeeper monthly",
+          "score": 1,
+          "signal": "Lagging cost visibility",
+          "finding": "Receipts photographed and emailed to bookkeeper monthly. Lagging cost visibility.",
+          "note": "Receipts photographed and emailed bookkeeper monthly"
+        },
+        {
+          "id": "q8-2",
+          "label": "Logged manually in accounting weekly",
+          "score": 2,
+          "signal": "Clean books, manual effort",
+          "finding": "Logged manually in accounting weekly. Clean books, manual effort.",
+          "note": "Logged manually in accounting weekly Clean"
+        },
+        {
+          "id": "q8-3",
+          "label": "Receipt scan auto-tags job/category in accounting + recurring plans auto-bill",
+          "score": 3,
+          "signal": "Clear profit per job and predictable cash",
+          "finding": "Receipt scan auto-tags job/category in accounting + recurring plans auto-bill. Clear profit per job and predictable cash.",
+          "note": "Receipt scan auto-tags job/category accounting +"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q9",
+      "area": "service",
+      "prompt": "How do you collect Google reviews after a job is finished?",
+      "options": [
+        {
+          "id": "q9-0",
+          "label": "Rarely ask",
+          "score": 0,
+          "signal": "Invisible in local search compared to competitors",
+          "finding": "Rarely ask. Invisible in local search compared to competitors.",
+          "note": "Rarely ask Invisible in local search"
+        },
+        {
+          "id": "q9-1",
+          "label": "Techs ask verbally if they remember",
+          "score": 1,
+          "signal": "Very few customers actually leave a review",
+          "finding": "Techs ask verbally if they remember. Very few customers actually leave a review.",
+          "note": "Techs ask verbally if they remember"
+        },
+        {
+          "id": "q9-2",
+          "label": "Office sends review links in batches occasionally",
+          "score": 2,
+          "signal": "Delayed ask lowers response rate",
+          "finding": "Office sends review links in batches occasionally. Delayed ask lowers response rate.",
+          "note": "Office sends review links batches occasionally"
+        },
+        {
+          "id": "q9-3",
+          "label": "Auto-sent SMS/WhatsApp review request right after payment/job sign-off",
+          "score": 3,
+          "signal": "Steady stream of fresh 5-star local reviews",
+          "finding": "Auto-sent SMS/WhatsApp review request right after payment/job sign-off. Steady stream of fresh 5-star local reviews.",
+          "note": "Auto-sent SMS/WhatsApp review request right after"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q10",
+      "area": "service",
+      "prompt": "How do you bring past customers back for seasonal maintenance, tune-ups, or repeat cleans?",
+      "options": [
+        {
+          "id": "q10-0",
+          "label": "Wait for them to call when something breaks",
+          "score": 0,
+          "signal": "Leaves predictable recurring revenue untouched",
+          "finding": "Wait for them to call when something breaks. Leaves predictable recurring revenue untouched.",
+          "note": "Wait for them to call when"
+        },
+        {
+          "id": "q10-1",
+          "label": "Occasional seasonal blast sent manually",
+          "score": 1,
+          "signal": "Untargeted and sporadic",
+          "finding": "Occasional seasonal blast sent manually. Untargeted and sporadic.",
+          "note": "Occasional seasonal blast sent manually Untargeted"
+        },
+        {
+          "id": "q10-2",
+          "label": "Spreadsheet reminders checked manually",
+          "score": 2,
+          "signal": "Good intent, hard to keep up in peak season",
+          "finding": "Spreadsheet reminders checked manually. Good intent, hard to keep up in peak season.",
+          "note": "Spreadsheet reminders checked manually Good intent"
+        },
+        {
+          "id": "q10-3",
+          "label": "Automated 6- or 12-month maintenance/rebooking reminders by service type",
+          "score": 3,
+          "signal": "Smooths out slow seasons automatically",
+          "finding": "Automated 6- or 12-month maintenance/rebooking reminders by service type. Smooths out slow seasons automatically.",
+          "note": "Automated 6- or 12-month maintenance/rebooking reminders"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q11",
+      "area": "team",
+      "prompt": "Can your business quote, schedule, and invoice jobs for a full week without the owner?",
+      "options": [
+        {
+          "id": "q11-0",
+          "label": "No — every quote, call, and problem comes through the owner",
+          "score": 0,
+          "signal": "Owner trapped in daily firefighting",
+          "finding": "No — every quote, call, and problem comes through the owner. Owner trapped in daily firefighting.",
+          "note": "No every quote call problem comes"
+        },
+        {
+          "id": "q11-1",
+          "label": "Crew can do jobs, but owner handles all quoting and billing",
+          "score": 1,
+          "signal": "Evening/weekend admin trap",
+          "finding": "Crew can do jobs, but owner handles all quoting and billing. Evening/weekend admin trap.",
+          "note": "Crew can do jobs but owner"
+        },
+        {
+          "id": "q11-2",
+          "label": "Office admin handles most scheduling; owner handles tricky quotes",
+          "score": 2,
+          "signal": "Manageable delegation",
+          "finding": "Office admin handles most scheduling; owner handles tricky quotes. Manageable delegation.",
+          "note": "Office admin handles most scheduling owner"
+        },
+        {
+          "id": "q11-3",
+          "label": "Clear price books, SOPs, and automated workflows let the team run daily ops",
+          "score": 3,
+          "signal": "Owner free to grow the business",
+          "finding": "Clear price books, SOPs, and automated workflows let the team run daily ops. Owner free to grow the business.",
+          "note": "Clear price books SOPs automated workflows"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q12",
+      "area": "team",
+      "prompt": "How do new technicians or crew members learn your quality standards and job checklists?",
+      "options": [
+        {
+          "id": "q12-0",
+          "label": "Ride-along only — nothing written down",
+          "score": 0,
+          "signal": "Quality drops whenever you hire",
+          "finding": "Ride-along only — nothing written down. Quality drops whenever you hire.",
+          "note": "Ride-along only nothing written down Quality"
+        },
+        {
+          "id": "q12-1",
+          "label": "Verbal instructions plus occasional WhatsApp reminders",
+          "score": 1,
+          "signal": "Repeated callbacks and rework",
+          "finding": "Verbal instructions plus occasional WhatsApp reminders. Repeated callbacks and rework.",
+          "note": "Verbal instructions plus occasional WhatsApp reminders"
+        },
+        {
+          "id": "q12-2",
+          "label": "Printed checklists in vans",
+          "score": 2,
+          "signal": "Helpful, hard to verify completion",
+          "finding": "Printed checklists in vans. Helpful, hard to verify completion.",
+          "note": "Printed checklists in vans Helpful hard"
+        },
+        {
+          "id": "q12-3",
+          "label": "Digital mobile checklists & photo-proof SOPs required before closing a job",
+          "score": 3,
+          "signal": "Consistent quality across every van/crew",
+          "finding": "Digital mobile checklists & photo-proof SOPs required before closing a job. Consistent quality across every van/crew.",
+          "note": "Digital mobile checklists photo-proof SOPs required"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q13",
+      "area": "systems",
+      "prompt": "How connected are your leads, job schedule, customer history, and accounting?",
+      "options": [
+        {
+          "id": "q13-0",
+          "label": "Phone notes, WhatsApp, paper, and a separate accounting tool",
+          "score": 0,
+          "signal": "Constant double entry and lost history",
+          "finding": "Phone notes, WhatsApp, paper, and a separate accounting tool. Constant double entry and lost history.",
+          "note": "Phone notes WhatsApp paper separate accounting"
+        },
+        {
+          "id": "q13-1",
+          "label": "Field tool used for scheduling, invoices re-entered in accounting",
+          "score": 1,
+          "signal": "Unnecessary weekly admin",
+          "finding": "Field tool used for scheduling, invoices re-entered in accounting. Unnecessary weekly admin.",
+          "note": "Field tool used for scheduling invoices"
+        },
+        {
+          "id": "q13-2",
+          "label": "Core tools synced, leads and reviews handled separately",
+          "score": 2,
+          "signal": "Mostly connected",
+          "finding": "Core tools synced, leads and reviews handled separately. Mostly connected.",
+          "note": "Core tools synced leads reviews handled"
+        },
+        {
+          "id": "q13-3",
+          "label": "End-to-end sync from enquiry → quote → job → invoice → accounting → review",
+          "score": 3,
+          "signal": "Clean, scalable trade operation",
+          "finding": "End-to-end sync from enquiry → quote → job → invoice → accounting → review. Clean, scalable trade operation.",
+          "note": "End-to-end sync from enquiry quote job"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q14",
+      "area": "systems",
+      "prompt": "Do you know your weekly job count, quote close rate, average job value, and unpaid total?",
+      "options": [
+        {
+          "id": "q14-0",
+          "label": "Mostly check the bank account",
+          "score": 0,
+          "signal": "Hard to spot margin leaks or slow weeks early",
+          "finding": "Mostly check the bank account. Hard to spot margin leaks or slow weeks early.",
+          "note": "Mostly check the bank account Hard"
+        },
+        {
+          "id": "q14-1",
+          "label": "Reviewed once a quarter with bookkeeper",
+          "score": 1,
+          "signal": "Too slow to adjust pricing or marketing",
+          "finding": "Reviewed once a quarter with bookkeeper. Too slow to adjust pricing or marketing.",
+          "note": "Reviewed once a quarter bookkeeper Too"
+        },
+        {
+          "id": "q14-2",
+          "label": "Pulled manually from software once a month",
+          "score": 2,
+          "signal": "Useful, manual effort",
+          "finding": "Pulled manually from software once a month. Useful, manual effort.",
+          "note": "Pulled manually from software once month"
+        },
+        {
+          "id": "q14-3",
+          "label": "Automated weekly owner summary via WhatsApp or email",
+          "score": 3,
+          "signal": "Clear pulse on jobs, cash, and crew capacity",
+          "finding": "Automated weekly owner summary via WhatsApp or email. Clear pulse on jobs, cash, and crew capacity.",
+          "note": "Automated weekly owner summary via WhatsApp"
+        }
+      ],
+      "core": false
+    }
+  ],
+  "automations": [
+    {
+      "id": "a1",
+      "title": "Missed-Call Instant Text-Back & Photo Intake",
+      "trigger": "Missed phone call",
+      "steps": [
+        "Auto-send SMS/WhatsApp: *\"Sorry we're on a job—reply with what you need & a quick photo for a fast quote\"*"
+      ],
+      "result": "Logs lead in sheet/CRM",
+      "tools": "n8n / Make.com, Twilio / WhatsApp, Google Sheets / Jobber",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q1",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q3",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Captures urgent callers immediately instead of losing them to voicemail.",
+      "area": "marketing"
+    },
+    {
+      "id": "a2",
+      "title": "Automated Quote Follow-Up & 1-Tap Approval",
+      "trigger": "Estimate sent and unapproved",
+      "steps": [
+        "Trigger polite SMS/email check-ins at Day 2, Day 5, Day 10 with direct approval/booking link"
+      ],
+      "result": "Stops automatically when approved",
+      "tools": "Make.com / n8n, Jobber/ServiceTitan/Sheets, Email / SMS",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q4",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Wins more sent quotes without spending your evenings chasing people.",
+      "area": "sales"
+    },
+    {
+      "id": "a3",
+      "title": "Job-Complete → Instant Invoice & Payment Link",
+      "trigger": "Tech submits mobile job completion form (notes, parts, photos)",
+      "steps": [
+        "Auto-generate invoice with online payment link + attach before/after photos"
+      ],
+      "result": "Sync to accounting",
+      "tools": "n8n / Make.com, Jobber/Sheets, Xero/QuickBooks, Stripe",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q6",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q7",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Ends late-night invoicing and gets money into your bank faster.",
+      "area": "delivery"
+    },
+    {
+      "id": "a4",
+      "title": "Post-Job 5-Star Review Automator",
+      "trigger": "Invoice paid or job marked complete",
+      "steps": [
+        "Wait 1 hour"
+      ],
+      "result": "Send friendly SMS/WhatsApp thanking customer with 1-tap Google review link (routes issues privately)",
+      "tools": "Make.com / n8n, WhatsApp / SMS, Google Sheets",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q9",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Builds local search visibility consistently after every single job.",
+      "area": "service"
+    },
+    {
+      "id": "a5",
+      "title": "Seasonal Maintenance & Repeat Service Reminders",
+      "trigger": "6 or 12 months after service (HVAC tune-up, gutter clean, recurring lawn/clean)",
+      "steps": [
+        "Send personalized reminder with direct booking link"
+      ],
+      "result": "Fills off-peak calendar",
+      "tools": "n8n / Make.com, CRM / Google Sheets, SMS / WhatsApp / Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q10",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Creates steady repeat bookings during slower months without extra ad spend.",
+      "area": "service"
+    },
+    {
+      "id": "a6",
+      "title": "\"On the Way\" Customer Updates & Tech Checklists",
+      "trigger": "Job scheduled / tech taps \"En Route\"",
+      "steps": [],
+      "result": "Send automated arrival window SMS/WhatsApp to homeowner + load required site checklist for crew",
+      "tools": "n8n / Make.com, Field tool / Calendar, WhatsApp / SMS",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q5",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q12",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Cuts \"what time are you arriving?\" calls and ensures consistent job quality.",
+      "area": "delivery"
+    },
+    {
+      "id": "a7",
+      "title": "Overdue Invoice Polite Reminder Sequence",
+      "trigger": "Invoice unpaid past due date",
+      "steps": [
+        "Send staged SMS/email reminders with tap-to-pay link"
+      ],
+      "result": "Flag owner only if still unpaid after final reminder",
+      "tools": "n8n / Make.com, Xero / QuickBooks, Stripe, SMS/Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q7",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "benefit": "Improves cash flow without awkward collection phone calls.",
+      "area": "money"
+    },
+    {
+      "id": "a8",
+      "title": "WhatsApp / Photo Receipt-to-Accounting Logger",
+      "trigger": "Tech snaps supplier receipt into dedicated WhatsApp/email",
+      "steps": [
+        "AI reads vendor, amount, tax & job tag"
+      ],
+      "result": "Files receipt in Drive and logs draft bill in accounting",
+      "tools": "OpenAI API, n8n, WhatsApp/Email, Google Drive, Xero/QuickBooks",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q8",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Eliminates shoebox receipts and tracks real material costs per job.",
+      "area": "money"
+    },
+    {
+      "id": "a9",
+      "title": "AI Rough-Estimate & Price-Book Assistant",
+      "trigger": "Homeowner submits job form with photos & description",
+      "steps": [
+        "AI checks your standard price book"
+      ],
+      "result": "Drafts itemized quote range for quick owner/office approval",
+      "tools": "OpenAI API, n8n, Google Sheets, Email / WhatsApp",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q11",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q4",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Speeds up routine quoting so the owner isn't the bottleneck on every estimate.",
+      "area": "team"
+    },
+    {
+      "id": "a10",
+      "title": "Friday Owner Job & Cash Scorecard",
+      "trigger": "Every Friday afternoon",
+      "steps": [
+        "Pull jobs completed, quotes sent vs. won, unpaid invoices, and new reviews"
+      ],
+      "result": "Send short WhatsApp/email digest to owner",
+      "tools": "n8n, Field tool / Sheets, Xero/QuickBooks, WhatsApp / Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q14",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q2",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Gives a 60-second end-of-week business check without touching a spreadsheet.",
+      "area": "systems"
+    }
+  ],
+  "swot": [
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q5",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "Q7",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Smooth dispatch and instant post-job invoicing give you a fast, reliable operation that customers trust."
+    },
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q9",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": []
+      },
+      "text": "Automated review requests are steadily strengthening your local search presence on every completed job."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q3",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Missed calls while your crew is on site are likely leaking ready-to-book local jobs to whoever picks up first."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q4",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q7",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "OR"
+        ]
+      },
+      "text": "Manual quote follow-up and delayed invoicing are leaving won revenue sitting uncollected and eating into evening hours."
+    },
+    {
+      "quadrant": "opportunity",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q10",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Setting up automated seasonal or recurring service reminders for past customers can fill quieter weeks without spending more on ads."
+    },
+    {
+      "quadrant": "threat",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q11",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q12",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Heavy reliance on the owner for quoting and undocumented crew checklists make it risky to add vans or take time off."
+    }
+  ],
+  "websiteChecks": [
+    "Prominent click-to-call button & \"Request a Free Quote\" CTA immediately visible on mobile.",
+    "Clear service area / towns covered so visitors immediately know you serve their address.",
+    "Quick quote form with optional photo upload (saves an unnecessary site visit for simple jobs).",
+    "Trust badges: licenses, insurance, guarantees, and real local Google reviews.",
+    "Before-and-after job photos and real team/van photos (builds far more trust than stock images).",
+    "Clear emergency vs. standard booking expectations (hours, response speed, call-out policy)."
+  ]
+}

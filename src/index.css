@@ -200,6 +200,60 @@ section[id],
   backdrop-filter: blur(16px);
 }
 
+.progress-track {
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e7e0d2;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+.sticky-cta {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  border-top: 1px solid var(--color-line);
+  background: rgba(251, 250, 246, 0.94);
+  backdrop-filter: blur(16px);
+}
+
+.preview-lock {
+  background: linear-gradient(180deg, rgba(251, 250, 246, 0.4), rgba(243, 240, 232, 0.95));
+}
+
+.score-gauge {
+  display: grid;
+  justify-items: center;
+}
+
+@media print {
+  header,
+  footer,
+  .sticky-cta,
+  .skip-link,
+  .no-print,
+  .nav-blur {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .audit-report .card,
+  .audit-report article,
+  .audit-report li {
+    break-inside: avoid;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

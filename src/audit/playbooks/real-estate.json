@@ -1,0 +1,961 @@
+{
+  "id": "real-estate",
+  "title": "Real Estate Brokerages & Agents",
+  "pickerLabel": "Real Estate Brokerages & Agents",
+  "hook": "In real estate, the first agent to respond and the one who stays in touch after month three wins the commission—automation handles both while you are at showings.",
+  "areas": [
+    {
+      "id": "marketing",
+      "title": "Marketing & lead gen"
+    },
+    {
+      "id": "sales",
+      "title": "Sales & follow-up"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery & operations"
+    },
+    {
+      "id": "money",
+      "title": "Money"
+    },
+    {
+      "id": "service",
+      "title": "Customer service & retention"
+    },
+    {
+      "id": "team",
+      "title": "Team & owner dependency"
+    },
+    {
+      "id": "systems",
+      "title": "Systems, data & reporting"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "area": "marketing",
+      "prompt": "How are incoming enquiries from property portals, ads, and your website captured?",
+      "options": [
+        {
+          "id": "q1-0",
+          "label": "Scattered across portal emails, texts, WhatsApp, and voicemails",
+          "score": 0,
+          "signal": "High lead loss during busy showing days",
+          "finding": "Scattered across portal emails, texts, WhatsApp, and voicemails. High lead loss during busy showing days.",
+          "note": "Scattered across portal emails texts WhatsApp"
+        },
+        {
+          "id": "q1-1",
+          "label": "Forwarded to one inbox and copied into a sheet manually",
+          "score": 1,
+          "signal": "Slow handoff and frequent missed leads",
+          "finding": "Forwarded to one inbox and copied into a sheet manually. Slow handoff and frequent missed leads.",
+          "note": "Forwarded to one inbox copied into"
+        },
+        {
+          "id": "q1-2",
+          "label": "Some portals feed a CRM; others are logged manually",
+          "score": 2,
+          "signal": "Partial visibility, inconsistent capture",
+          "finding": "Some portals feed a CRM; others are logged manually. Partial visibility, inconsistent capture.",
+          "note": "Some portals feed a CRM others"
+        },
+        {
+          "id": "q1-3",
+          "label": "All portal, web, and ad leads flow automatically into one CRM with source tags",
+          "score": 3,
+          "signal": "Zero dropped enquiries and clear source data",
+          "finding": "All portal, web, and ad leads flow automatically into one CRM with source tags. Zero dropped enquiries and clear source data.",
+          "note": "All portal web and ad leads"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q2",
+      "area": "marketing",
+      "prompt": "How do you create and publish new listing marketing (descriptions, social posts, email blasts)?",
+      "options": [
+        {
+          "id": "q2-0",
+          "label": "Written and posted manually on each channel every time",
+          "score": 0,
+          "signal": "Hours spent per listing on repetitive formatting",
+          "finding": "Written and posted manually on each channel every time. Hours spent per listing on repetitive formatting.",
+          "note": "Written and posted manually each channel"
+        },
+        {
+          "id": "q2-1",
+          "label": "Basic templates copied and pasted manually",
+          "score": 1,
+          "signal": "Better consistency, still time-heavy",
+          "finding": "Basic templates copied and pasted manually. Better consistency, still time-heavy.",
+          "note": "Basic templates copied and pasted manually"
+        },
+        {
+          "id": "q2-2",
+          "label": "Admin/VA builds assets manually from a brief",
+          "score": 2,
+          "signal": "Delegated, still manual turnaround",
+          "finding": "Admin/VA builds assets manually from a brief. Delegated, still manual turnaround.",
+          "note": "Admin/VA builds assets manually brief Delegated"
+        },
+        {
+          "id": "q2-3",
+          "label": "Listing details auto-generate draft copy, social assets, and buyer alert emails",
+          "score": 3,
+          "signal": "Fast, consistent launch for every property",
+          "finding": "Listing details auto-generate draft copy, social assets, and buyer alert emails. Fast, consistent launch for every property.",
+          "note": "Listing details auto-generate draft copy social"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q3",
+      "area": "sales",
+      "prompt": "How fast does a new buyer or seller lead get a personalized response?",
+      "options": [
+        {
+          "id": "q3-0",
+          "label": "Whenever I finish showings — often hours or next day",
+          "score": 0,
+          "signal": "Competing agents reach the prospect first",
+          "finding": "Whenever I finish showings — often hours or next day. Competing agents reach the prospect first.",
+          "note": "Whenever I finish showings often hours"
+        },
+        {
+          "id": "q3-1",
+          "label": "Within an hour or two during workdays only",
+          "score": 1,
+          "signal": "Misses evening and weekend peak browsing",
+          "finding": "Within an hour or two during workdays only. Misses evening and weekend peak browsing.",
+          "note": "Within an hour or two during"
+        },
+        {
+          "id": "q3-2",
+          "label": "Generic auto-reply email, then manual follow-up later",
+          "score": 2,
+          "signal": "Acknowledges receipt, doesn't start conversation",
+          "finding": "Generic auto-reply email, then manual follow-up later. Acknowledges receipt, doesn't start conversation.",
+          "note": "Generic auto-reply email then manual follow-up"
+        },
+        {
+          "id": "q3-3",
+          "label": "Instant SMS/WhatsApp/email reply asking 2–3 qualifying questions + call link",
+          "score": 3,
+          "signal": "Immediate engagement 24/7 while you're in appointments",
+          "finding": "Instant SMS/WhatsApp/email reply asking 2–3 qualifying questions + call link. Immediate engagement 24/7 while you're in appointments.",
+          "note": "Instant SMS/WhatsApp/email reply asking 2 3"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q4",
+      "area": "sales",
+      "prompt": "What happens to leads who aren't ready to buy or sell for 3–12 months?",
+      "options": [
+        {
+          "id": "q4-0",
+          "label": "They get forgotten after 1–2 follow-ups",
+          "score": 0,
+          "signal": "Massive future commission pipeline abandoned",
+          "finding": "They get forgotten after 1–2 follow-ups. Massive future commission pipeline abandoned.",
+          "note": "They get forgotten after 1 2"
+        },
+        {
+          "id": "q4-1",
+          "label": "Occasional manual check-in when I remember",
+          "score": 1,
+          "signal": "Random coverage, easy to miss timing",
+          "finding": "Occasional manual check-in when I remember. Random coverage, easy to miss timing.",
+          "note": "Occasional manual check-in when I remember"
+        },
+        {
+          "id": "q4-2",
+          "label": "Basic monthly newsletter sent to everyone",
+          "score": 2,
+          "signal": "Stays visible, not personalized to stage",
+          "finding": "Basic monthly newsletter sent to everyone. Stays visible, not personalized to stage.",
+          "note": "Basic monthly newsletter sent everyone Stays"
+        },
+        {
+          "id": "q4-3",
+          "label": "Automated segmented nurture (buyer alerts / seller market updates) + CRM tasks",
+          "score": 3,
+          "signal": "Top-of-mind the exact week they are ready",
+          "finding": "Automated segmented nurture (buyer alerts / seller market updates) + CRM tasks. Top-of-mind the exact week they are ready.",
+          "note": "Automated segmented nurture buyer alerts /"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q5",
+      "area": "delivery",
+      "prompt": "How do you schedule showings, collect viewing feedback, and update sellers?",
+      "options": [
+        {
+          "id": "q5-0",
+          "label": "Manual texts/calls for every viewing and manual seller recaps",
+          "score": 0,
+          "signal": "Constant phone tag consuming your evenings",
+          "finding": "Manual texts/calls for every viewing and manual seller recaps. Constant phone tag consuming your evenings.",
+          "note": "Manual texts/calls for every viewing manual"
+        },
+        {
+          "id": "q5-1",
+          "label": "Calendar tool for some bookings; feedback chased manually",
+          "score": 1,
+          "signal": "Partial relief, sellers still ask for updates",
+          "finding": "Calendar tool for some bookings; feedback chased manually. Partial relief, sellers still ask for updates.",
+          "note": "Calendar tool for some bookings feedback"
+        },
+        {
+          "id": "q5-2",
+          "label": "Standard weekly seller update written manually",
+          "score": 2,
+          "signal": "Good communication, repetitive prep",
+          "finding": "Standard weekly seller update written manually. Good communication, repetitive prep.",
+          "note": "Standard weekly seller update written manually"
+        },
+        {
+          "id": "q5-3",
+          "label": "Automated showing confirmations, instant post-viewing feedback & weekly seller digest",
+          "score": 3,
+          "signal": "Impressed sellers with far less phone tag",
+          "finding": "Automated showing confirmations, instant post-viewing feedback & weekly seller digest. Impressed sellers with far less phone tag.",
+          "note": "Automated showing confirmations instant post-viewing feedback"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q6",
+      "area": "delivery",
+      "prompt": "How are transaction milestones (inspections, financing, closing docs, deadlines) tracked?",
+      "options": [
+        {
+          "id": "q6-0",
+          "label": "Paper checklists, inbox search, and memory",
+          "score": 0,
+          "signal": "Stressful closings and missed deadline risk",
+          "finding": "Paper checklists, inbox search, and memory. Stressful closings and missed deadline risk.",
+          "note": "Paper checklists inbox search memory Stressful"
+        },
+        {
+          "id": "q6-1",
+          "label": "Spreadsheet checklist updated manually per deal",
+          "score": 1,
+          "signal": "Works at low volume, breaks when busy",
+          "finding": "Spreadsheet checklist updated manually per deal. Works at low volume, breaks when busy.",
+          "note": "Spreadsheet checklist updated manually per deal"
+        },
+        {
+          "id": "q6-2",
+          "label": "Coordinator or agent uses a manual task template",
+          "score": 2,
+          "signal": "Structured, manual client reminders",
+          "finding": "Coordinator or agent uses a manual task template. Structured, manual client reminders.",
+          "note": "Coordinator or agent uses manual task"
+        },
+        {
+          "id": "q6-3",
+          "label": "Automated transaction workflow sending milestone alerts to clients, lenders & team",
+          "score": 3,
+          "signal": "Smooth, predictable closings at scale",
+          "finding": "Automated transaction workflow sending milestone alerts to clients, lenders & team. Smooth, predictable closings at scale.",
+          "note": "Automated transaction workflow sending milestone alerts"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q7",
+      "area": "money",
+      "prompt": "How do you track commissions, brokerage splits, referral fees, and deal expenses?",
+      "options": [
+        {
+          "id": "q7-0",
+          "label": "End-of-year spreadsheet scramble for tax season",
+          "score": 0,
+          "signal": "Unclear net income per deal",
+          "finding": "End-of-year spreadsheet scramble for tax season. Unclear net income per deal.",
+          "note": "End-of-year spreadsheet scramble for tax season"
+        },
+        {
+          "id": "q7-1",
+          "label": "Manual spreadsheet updated every few weeks",
+          "score": 1,
+          "signal": "Delayed view of real cash flow",
+          "finding": "Manual spreadsheet updated every few weeks. Delayed view of real cash flow.",
+          "note": "Manual spreadsheet updated every few weeks"
+        },
+        {
+          "id": "q7-2",
+          "label": "Bookkeeper enters data monthly from statements",
+          "score": 2,
+          "signal": "Accurate eventually, lagging",
+          "finding": "Bookkeeper enters data monthly from statements. Accurate eventually, lagging.",
+          "note": "Bookkeeper enters data monthly statements Accurate"
+        },
+        {
+          "id": "q7-3",
+          "label": "Automated deal-to-accounting log tracking commission, splits, and listing expenses",
+          "score": 3,
+          "signal": "Real-time net profit and tax readiness",
+          "finding": "Automated deal-to-accounting log tracking commission, splits, and listing expenses. Real-time net profit and tax readiness.",
+          "note": "Automated deal-to-accounting log tracking commission splits"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q8",
+      "area": "money",
+      "prompt": "How are marketing retainers, staging/photo invoices, and vendor bills handled?",
+      "options": [
+        {
+          "id": "q8-0",
+          "label": "Paid from email attachments and tracked loosely",
+          "score": 0,
+          "signal": "Easy to miss reimbursable or deductible costs",
+          "finding": "Paid from email attachments and tracked loosely. Easy to miss reimbursable or deductible costs.",
+          "note": "Paid from email attachments tracked loosely"
+        },
+        {
+          "id": "q8-1",
+          "label": "Saved in a folder and sent to bookkeeper monthly",
+          "score": 1,
+          "signal": "Manual filing overhead",
+          "finding": "Saved in a folder and sent to bookkeeper monthly. Manual filing overhead.",
+          "note": "Saved in a folder sent bookkeeper"
+        },
+        {
+          "id": "q8-2",
+          "label": "Logged manually into accounting software",
+          "score": 2,
+          "signal": "Clean books, manual entry",
+          "finding": "Logged manually into accounting software. Clean books, manual entry.",
+          "note": "Logged manually into accounting software Clean"
+        },
+        {
+          "id": "q8-3",
+          "label": "Auto-extracted invoice filing tied to each property address in accounting",
+          "score": 3,
+          "signal": "Effortless expense capture per listing",
+          "finding": "Auto-extracted invoice filing tied to each property address in accounting. Effortless expense capture per listing.",
+          "note": "Auto-extracted invoice filing tied each property"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q9",
+      "area": "service",
+      "prompt": "How do you stay in touch with past buyers and sellers after closing?",
+      "options": [
+        {
+          "id": "q9-0",
+          "label": "Rarely — mostly move on to the next transaction",
+          "score": 0,
+          "signal": "Lose repeat listings and referral goldmine",
+          "finding": "Rarely — mostly move on to the next transaction. Lose repeat listings and referral goldmine.",
+          "note": "Rarely mostly move on next transaction"
+        },
+        {
+          "id": "q9-1",
+          "label": "Holiday cards or occasional personal texts",
+          "score": 1,
+          "signal": "Warm intent, misses most of the database",
+          "finding": "Holiday cards or occasional personal texts. Warm intent, misses most of the database.",
+          "note": "Holiday cards or occasional personal texts"
+        },
+        {
+          "id": "q9-2",
+          "label": "General email newsletter sent manually",
+          "score": 2,
+          "signal": "Basic visibility, low personalization",
+          "finding": "General email newsletter sent manually. Basic visibility, low personalization.",
+          "note": "General email newsletter sent manually Basic"
+        },
+        {
+          "id": "q9-3",
+          "label": "Automated closing-anniversary, home-value check-in, and referral touchpoints",
+          "score": 3,
+          "signal": "Steady stream of repeat and referral deals",
+          "finding": "Automated closing-anniversary, home-value check-in, and referral touchpoints. Steady stream of repeat and referral deals.",
+          "note": "Automated closing-anniversary home-value check-in referral touchpoints"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q10",
+      "area": "service",
+      "prompt": "How do you collect Google/portal reviews and video/written testimonials after closing?",
+      "options": [
+        {
+          "id": "q10-0",
+          "label": "Ask verbally at closing if I remember",
+          "score": 0,
+          "signal": "Few reviews despite happy clients",
+          "finding": "Ask verbally at closing if I remember. Few reviews despite happy clients.",
+          "note": "Ask verbally at closing if I"
+        },
+        {
+          "id": "q10-1",
+          "label": "Send a manual email a few weeks later",
+          "score": 1,
+          "signal": "Inconsistent follow-through",
+          "finding": "Send a manual email a few weeks later. Inconsistent follow-through.",
+          "note": "Send a manual email few weeks"
+        },
+        {
+          "id": "q10-2",
+          "label": "Standard email sent manually upon closing",
+          "score": 2,
+          "signal": "Good habit, still depends on memory",
+          "finding": "Standard email sent manually upon closing. Good habit, still depends on memory.",
+          "note": "Standard email sent manually upon closing"
+        },
+        {
+          "id": "q10-3",
+          "label": "Automated post-closing celebration message with direct review links + reminder",
+          "score": 3,
+          "signal": "Compounding local authority on every deal",
+          "finding": "Automated post-closing celebration message with direct review links + reminder. Compounding local authority on every deal.",
+          "note": "Automated post-closing celebration message direct review"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q11",
+      "area": "team",
+      "prompt": "For brokerages/teams: how are incoming leads routed and held accountable? *(Solo: how structured is your daily follow-up?)",
+      "options": [
+        {
+          "id": "q11-0",
+          "label": "Free-for-all inbox or whoever sees it first / no daily routine",
+          "score": 0,
+          "signal": "Slow response and lost leads",
+          "finding": "Free-for-all inbox or whoever sees it first / no daily routine. Slow response and lost leads.",
+          "note": "Free-for-all inbox or whoever sees it"
+        },
+        {
+          "id": "q11-1",
+          "label": "Lead broker forwards leads manually / ad-hoc sticky notes",
+          "score": 1,
+          "signal": "Bottleneck on broker or solo memory",
+          "finding": "Lead broker forwards leads manually / ad-hoc sticky notes. Bottleneck on broker or solo memory.",
+          "note": "Lead broker forwards leads manually /"
+        },
+        {
+          "id": "q11-2",
+          "label": "Basic round-robin or manual daily call list",
+          "score": 2,
+          "signal": "Fairer distribution, no speed enforcement",
+          "finding": "Basic round-robin or manual daily call list. Fairer distribution, no speed enforcement.",
+          "note": "Basic round-robin or manual daily call"
+        },
+        {
+          "id": "q11-3",
+          "label": "Automated lead routing with SLA timer (reassigns if untouched) & daily priority list",
+          "score": 3,
+          "signal": "Consistent speed and accountability",
+          "finding": "Automated lead routing with SLA timer (reassigns if untouched) & daily priority list. Consistent speed and accountability.",
+          "note": "Automated lead routing with SLA timer"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q12",
+      "area": "team",
+      "prompt": "How documented are your listing launch, buyer intake, and transaction playbooks?",
+      "options": [
+        {
+          "id": "q12-0",
+          "label": "All in my head — hard to hand off to an assistant or new agent",
+          "score": 0,
+          "signal": "Impossible to scale beyond personal hours",
+          "finding": "All in my head — hard to hand off to an assistant or new agent. Impossible to scale beyond personal hours.",
+          "note": "All in my head hard hand"
+        },
+        {
+          "id": "q12-1",
+          "label": "Rough notes in emails or phone notes",
+          "score": 1,
+          "signal": "Assistants constantly ask what's next",
+          "finding": "Rough notes in emails or phone notes. Assistants constantly ask what's next.",
+          "note": "Rough notes in emails phone Assistants"
+        },
+        {
+          "id": "q12-2",
+          "label": "Written checklists exist for core stages",
+          "score": 2,
+          "signal": "Delegatable with supervision",
+          "finding": "Written checklists exist for core stages. Delegatable with supervision.",
+          "note": "Written checklists exist for core stages"
+        },
+        {
+          "id": "q12-3",
+          "label": "Step-by-step SOPs paired with automated task templates for every deal stage",
+          "score": 3,
+          "signal": "Easy to plug in a VA, TC, or new agent",
+          "finding": "Step-by-step SOPs paired with automated task templates for every deal stage. Easy to plug in a VA, TC, or new agent.",
+          "note": "Step-by-step SOPs paired with automated task"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q13",
+      "area": "systems",
+      "prompt": "Is your contact database clean and synced across your phone, email, WhatsApp, and CRM?",
+      "options": [
+        {
+          "id": "q13-0",
+          "label": "Contacts are scattered across phone, Gmail, portals, and spreadsheets",
+          "score": 0,
+          "signal": "Database cannot be marketed or nurtured",
+          "finding": "Contacts are scattered across phone, Gmail, portals, and spreadsheets. Database cannot be marketed or nurtured.",
+          "note": "Contacts are scattered across phone Gmail"
+        },
+        {
+          "id": "q13-1",
+          "label": "CRM exists, but half of contacts never make it in",
+          "score": 1,
+          "signal": "Incomplete view of relationships",
+          "finding": "CRM exists, but half of contacts never make it in. Incomplete view of relationships.",
+          "note": "CRM exists but half contacts never"
+        },
+        {
+          "id": "q13-2",
+          "label": "Monthly manual CSV cleanup and import",
+          "score": 2,
+          "signal": "Usable, always slightly stale",
+          "finding": "Monthly manual CSV cleanup and import. Usable, always slightly stale.",
+          "note": "Monthly manual CSV cleanup import Usable"
+        },
+        {
+          "id": "q13-3",
+          "label": "Two-way automated sync keeping every lead, note, and past client in one CRM",
+          "score": 3,
+          "signal": "High-value, monetizable relationship asset",
+          "finding": "Two-way automated sync keeping every lead, note, and past client in one CRM. High-value, monetizable relationship asset.",
+          "note": "Two-way automated sync keeping every lead"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q14",
+      "area": "systems",
+      "prompt": "Do you have a clear weekly view of active leads, showings, pipeline volume, and lead-source ROI?",
+      "options": [
+        {
+          "id": "q14-0",
+          "label": "No — I mostly judge by how busy I feel",
+          "score": 0,
+          "signal": "Hard to know which ads or portals pay off",
+          "finding": "No — I mostly judge by how busy I feel. Hard to know which ads or portals pay off.",
+          "note": "No I mostly judge how busy"
+        },
+        {
+          "id": "q14-1",
+          "label": "Checked occasionally inside separate portals",
+          "score": 1,
+          "signal": "Fragmented picture",
+          "finding": "Checked occasionally inside separate portals. Fragmented picture.",
+          "note": "Checked occasionally inside separate portals Fragmented"
+        },
+        {
+          "id": "q14-2",
+          "label": "Manual spreadsheet updated monthly",
+          "score": 2,
+          "signal": "Helpful, time-consuming",
+          "finding": "Manual spreadsheet updated monthly. Helpful, time-consuming.",
+          "note": "Manual spreadsheet updated monthly Helpful time-consuming"
+        },
+        {
+          "id": "q14-3",
+          "label": "Automated weekly brokerage/agent scorecard by lead source and stage",
+          "score": 3,
+          "signal": "Clear data on where commissions come from",
+          "finding": "Automated weekly brokerage/agent scorecard by lead source and stage. Clear data on where commissions come from.",
+          "note": "Automated weekly brokerage/agent scorecard lead source"
+        }
+      ],
+      "core": false
+    }
+  ],
+  "automations": [
+    {
+      "id": "a1",
+      "title": "24/7 Portal Lead Capture & Instant WhatsApp/SMS Qualifier",
+      "trigger": "New portal/ad/web enquiry arrives",
+      "steps": [
+        "Parse lead details into CRM",
+        "Send instant personalized SMS/WhatsApp asking timeline, budget & pre-approval + booking link"
+      ],
+      "result": "Notify agent",
+      "tools": "n8n / Make.com, Gmail/M365, HubSpot/Follow Up Boss, WhatsApp/Twilio, OpenAI API",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q1",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q3",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Replies in seconds while you are driving or at showings, so leads don't call another agent.",
+      "area": "marketing"
+    },
+    {
+      "id": "a2",
+      "title": "Long-Term Buyer & Seller Nurture Engine",
+      "trigger": "Lead tagged \"3–12 months\"",
+      "steps": [
+        "Trigger tailored check-ins (matching listings for buyers, local market notes for sellers)"
+      ],
+      "result": "Alert agent immediately when lead clicks or replies",
+      "tools": "Make.com / n8n, HubSpot / CRM, Email / WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q4",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Keeps you top-of-mind with future movers without manual calendar reminders.",
+      "area": "sales"
+    },
+    {
+      "id": "a3",
+      "title": "Listing Launch Content Pack Generator",
+      "trigger": "New listing entered in sheet/form (specs, features, photos link)",
+      "steps": [
+        "AI drafts portal description, social captions, and buyer-list email"
+      ],
+      "result": "Saves ready-to-review pack in Drive",
+      "tools": "OpenAI API, n8n, Google Workspace / Sheets",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q2",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Cuts repetitive listing copywriting so new properties go live faster.",
+      "area": "marketing"
+    },
+    {
+      "id": "a4",
+      "title": "Automated Showing Feedback & Weekly Seller Report",
+      "trigger": "Showing completes",
+      "steps": [
+        "Send 2-question feedback form to buyer/agent"
+      ],
+      "result": "Compile week's views, enquiries & feedback into clean Friday seller update email",
+      "tools": "n8n / Make.com, Calendar, Google Sheets, OpenAI API, Email",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q5",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Keeps sellers informed and confident without Friday-evening manual recaps.",
+      "area": "delivery"
+    },
+    {
+      "id": "a5",
+      "title": "Transaction Milestone & Deadline Coordinator",
+      "trigger": "Offer accepted",
+      "steps": [
+        "Generate full closing timeline (inspection, appraisal, financing, signing)"
+      ],
+      "result": "Send automated reminders to clients, team & partners as dates approach",
+      "tools": "n8n / Make.com, Google Calendar / Sheets, Email / WhatsApp",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q6",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q12",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Prevents missed closing dates and cuts repetitive \"what's next?\" client messages.",
+      "area": "delivery"
+    },
+    {
+      "id": "a6",
+      "title": "Brokerage Lead Routing with Speed-to-Lead Escalation",
+      "trigger": "New lead enters CRM",
+      "steps": [
+        "Route by area/price/round-robin"
+      ],
+      "result": "If uncontacted after 10 minutes, auto-escalate or reassign to next available agent",
+      "tools": "n8n / Make.com, HubSpot / Salesforce, Slack / WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q11",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Protects brokerage ad spend by ensuring every lead gets a rapid human follow-up.",
+      "area": "team"
+    },
+    {
+      "id": "a7",
+      "title": "Post-Closing Review & Referral Flywheel",
+      "trigger": "Deal marked closed",
+      "steps": [
+        "Send congratulatory note + 1-tap Google/portal review link"
+      ],
+      "result": "Schedule 30-day settle-in check and annual home-anniversary touchpoint",
+      "tools": "Make.com / n8n, CRM, Email / WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q9",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q10",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Turns every completed closing into public reviews and future referral conversations.",
+      "area": "service"
+    },
+    {
+      "id": "a8",
+      "title": "Unified Contact & Portal Sync",
+      "trigger": "New contact appears in email, form, or WhatsApp",
+      "steps": [],
+      "result": "Deduplicate, enrich source tag, and sync cleanly into central CRM & Google/M365 contacts",
+      "tools": "n8n / Make.com, Google Workspace / M365, HubSpot / Sheets",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q13",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Ends scattered spreadsheets so your entire network lives in one searchable place.",
+      "area": "systems"
+    },
+    {
+      "id": "a9",
+      "title": "Property-Tagged Receipt & Commission Tracker",
+      "trigger": "Vendor invoice (photos, staging, ads) arrives by email",
+      "steps": [
+        "AI extracts amount & property address"
+      ],
+      "result": "Files PDF in Drive and logs against deal in accounting/sheet",
+      "tools": "OpenAI API, n8n, Gmail/M365, Google Drive, Xero/QuickBooks",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q7",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q8",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Tracks true net profit per listing and keeps tax deductions organized all year.",
+      "area": "money"
+    },
+    {
+      "id": "a10",
+      "title": "Weekly Lead-Source & Pipeline Digest",
+      "trigger": "Every Monday",
+      "steps": [
+        "Summarize new leads by source, response times, active showings, pending closings, and projected commission"
+      ],
+      "result": "Send to broker/agent",
+      "tools": "n8n, CRM, Google Sheets, Email / WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q14",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Shows clearly which marketing channels produce closings vs. wasted spend.",
+      "area": "systems"
+    }
+  ],
+  "swot": [
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q1",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "Q3",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Fast, centralized lead capture puts you ahead of agents who still reply hours later from scattered inboxes."
+    },
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q9",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": []
+      },
+      "text": "Structured past-client follow-up gives you a compounding referral engine that lowers your reliance on paid leads."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q3",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Delayed lead responses during showings and after hours are likely handing warm buyers and sellers to faster competitors."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q4",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q13",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Fragmented contacts and short follow-up windows mean long-horizon buyers and sellers are slipping out of your pipeline."
+    },
+    {
+      "quadrant": "opportunity",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q5",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q6",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "OR"
+        ]
+      },
+      "text": "Automating seller updates and transaction milestone checklists will free up hours every week while creating a standout client experience."
+    },
+    {
+      "quadrant": "threat",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q11",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q12",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Without documented playbooks and lead accountability, your volume is capped by personal bandwidth and hard to delegate."
+    }
+  ],
+  "websiteChecks": [
+    "Clean property search / featured listings that load fast and filter smoothly on mobile.",
+    "Separate, clear CTAs for Buyers and Sellers (e.g., *\"Request a Home Valuation\"* vs. *\"Book a Viewing\"*).",
+    "Instant contact options (click-to-call, WhatsApp/chat, and short lead forms with minimal friction).",
+    "Recent sold proof, local market expertise, and verified client reviews.",
+    "Agent/team bios with direct booking links so visitors know exactly who they will work with.",
+    "Lead-capture valuation or buyer-alert signup for visitors browsing months before they move."
+  ]
+}

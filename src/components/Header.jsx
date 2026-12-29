@@ -1,13 +1,20 @@
 import { useState } from 'react'
 import { LINKEDIN_URL } from '../config'
 import { navLinks } from '../data'
+import AuditLink from './AuditLink'
 import BookingLink from './BookingLink'
 import { LinkedInIcon, MenuIcon } from './Icons'
 
-export default function Header() {
+function sectionHref(href, currentPath) {
+  if (currentPath === '/') return href
+  return `/${href}`
+}
+
+export default function Header({ currentPath = '/' }) {
   const [open, setOpen] = useState(false)
 
   function closeMenuAndScroll(event, href) {
+    if (currentPath !== '/') return
     event.preventDefault()
     setOpen(false)
     window.requestAnimationFrame(() => {
@@ -19,7 +26,7 @@ export default function Header() {
   return (
     <header className="nav-blur sticky top-0 z-50 border-b border-[var(--color-line)]">
       <div className="container-site flex items-center justify-between gap-4 py-3.5">
-        <a href="#top" className="flex items-center gap-3 text-[var(--color-ink)] no-underline">
+        <a href="/" className="flex items-center gap-3 text-[var(--color-ink)] no-underline">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--color-navy)] font-serif text-sm tracking-wide text-[#f4f1ea]">
             RM
           </span>
@@ -31,7 +38,11 @@ export default function Header() {
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="text-[0.95rem] font-medium text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]">
+            <a
+              key={link.href}
+              href={sectionHref(link.href, currentPath)}
+              className="text-[0.95rem] font-medium text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]"
+            >
               {link.label}
             </a>
           ))}
@@ -47,7 +58,8 @@ export default function Header() {
           >
             <LinkedInIcon />
           </a>
-          <BookingLink className="btn btn-primary">Book a 30-Min Discovery Call</BookingLink>
+          <BookingLink className="btn btn-secondary">Book a call</BookingLink>
+          <AuditLink className="btn btn-primary">Free audit</AuditLink>
         </div>
 
         <button
@@ -68,7 +80,7 @@ export default function Header() {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={sectionHref(link.href, currentPath)}
                 className="rounded-lg px-2 py-2.5 font-medium text-[var(--color-ink)] no-underline"
                 onClick={(event) => closeMenuAndScroll(event, link.href)}
               >
@@ -84,8 +96,11 @@ export default function Header() {
               <LinkedInIcon />
               LinkedIn
             </a>
-            <BookingLink className="btn btn-primary mt-2" onClick={() => setOpen(false)}>
-              Book a 30-Min Discovery Call
+            <AuditLink className="btn btn-primary mt-2" onClick={() => setOpen(false)}>
+              Get your free AI automation audit
+            </AuditLink>
+            <BookingLink className="btn btn-secondary mt-2" onClick={() => setOpen(false)}>
+              Book a call
             </BookingLink>
           </nav>
         </div>

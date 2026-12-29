@@ -1,0 +1,966 @@
+{
+  "id": "dental",
+  "title": "Dental & Medical Clinics",
+  "pickerLabel": "Dental & Medical Clinics",
+  "hook": "Every empty chair, unreturned patient enquiry, and hour spent re-typing intake forms quietly drains clinic capacity—most of it can be recovered without adding front-desk staff.",
+  "areas": [
+    {
+      "id": "marketing",
+      "title": "Marketing & lead gen"
+    },
+    {
+      "id": "sales",
+      "title": "Sales & follow-up"
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery & operations"
+    },
+    {
+      "id": "money",
+      "title": "Money"
+    },
+    {
+      "id": "service",
+      "title": "Customer service & retention"
+    },
+    {
+      "id": "team",
+      "title": "Team & owner dependency"
+    },
+    {
+      "id": "systems",
+      "title": "Systems, data & reporting"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "area": "marketing",
+      "prompt": "How do new patients find and book their first visit?",
+      "options": [
+        {
+          "id": "q1-0",
+          "label": "Phone call only during clinic hours",
+          "score": 0,
+          "signal": "Loses after-hours and mobile-first patients",
+          "finding": "New patients can only book by phone during clinic hours, so after-hours and mobile-first patients are lost.",
+          "note": "Phone-only booking in hours"
+        },
+        {
+          "id": "q1-1",
+          "label": "Website contact form that staff call back manually",
+          "score": 1,
+          "signal": "Slow handoff; high drop-off before booking",
+          "finding": "Website enquiries wait for a manual callback, so many people drop off before a first visit is booked.",
+          "note": "Form, then manual callback"
+        },
+        {
+          "id": "q1-2",
+          "label": "Online booking request that staff manually confirm",
+          "score": 2,
+          "signal": "Good capture, still creates front-desk work",
+          "finding": "Online booking requests still need staff to confirm them, so the front desk keeps a manual queue.",
+          "note": "Booking requests confirmed by hand"
+        },
+        {
+          "id": "q1-3",
+          "label": "Live online booking synced straight to clinic calendar",
+          "score": 3,
+          "signal": "Frictionless 24/7 patient acquisition",
+          "finding": "Live online booking already syncs to the clinic calendar, so first visits can be booked without a phone call.",
+          "note": "Live booking on the calendar"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q2",
+      "area": "marketing",
+      "prompt": "Do you know which marketing channels actually produce booked appointments?",
+      "options": [
+        {
+          "id": "q2-0",
+          "label": "No — we just ask patients occasionally",
+          "score": 0,
+          "signal": "Ad/marketing spend cannot be optimized",
+          "finding": "Marketing channels are judged only by asking patients now and then, so spend cannot be tied to booked visits.",
+          "note": "Channels judged by asking"
+        },
+        {
+          "id": "q2-1",
+          "label": "We track website enquiries, not completed visits",
+          "score": 1,
+          "signal": "Blind to which sources actually show up",
+          "finding": "The clinic tracks website enquiries but not completed visits, so it cannot see which sources actually show up.",
+          "note": "Enquiries tracked, visits not"
+        },
+        {
+          "id": "q2-2",
+          "label": "We log referral source manually in our spreadsheet/PMS",
+          "score": 2,
+          "signal": "Usable data, relies on staff consistency",
+          "finding": "Referral source is logged by hand, so the picture depends on staff remembering to record it.",
+          "note": "Referral source logged by hand"
+        },
+        {
+          "id": "q2-3",
+          "label": "Lead source is captured automatically and tied to booked visits",
+          "score": 3,
+          "signal": "Clear marketing ROI visibility",
+          "finding": "Lead source is captured automatically and tied to booked visits, so marketing can be judged on real appointments.",
+          "note": "Source tied to booked visits"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q3",
+      "area": "sales",
+      "prompt": "What happens when a patient misses a call or submits a new-patient enquiry?",
+      "options": [
+        {
+          "id": "q3-0",
+          "label": "They leave a voicemail or wait until reception has time",
+          "score": 0,
+          "signal": "High enquiry leakage to competing clinics",
+          "finding": "A missed call or new-patient enquiry waits on voicemail until reception has time, so the patient can book elsewhere.",
+          "note": "Missed calls wait on voicemail"
+        },
+        {
+          "id": "q3-1",
+          "label": "Reception tries to call back same day, no set follow-up",
+          "score": 1,
+          "signal": "Inconsistent conversion on first contact",
+          "finding": "Reception tries to call back the same day, but there is no set follow-up, so first contact is inconsistent.",
+          "note": "Same-day callback, no sequence"
+        },
+        {
+          "id": "q3-2",
+          "label": "Automated confirmation sent, then staff follow up manually",
+          "score": 2,
+          "signal": "Fast acknowledgment, manual chasing",
+          "finding": "An automated confirmation goes out, then staff still chase by hand, so follow-up depends on who is free.",
+          "note": "Auto confirm, manual chase"
+        },
+        {
+          "id": "q3-3",
+          "label": "Instant SMS/WhatsApp/email reply with booking link + timed follow-ups",
+          "score": 3,
+          "signal": "High capture without extra desk workload",
+          "finding": "A missed enquiry gets an instant reply with a booking link and timed follow-ups, so capture does not wait on the desk.",
+          "note": "Instant reply and follow-ups"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q4",
+      "area": "sales",
+      "prompt": "How do you follow up on unscheduled treatment plans or quotes?",
+      "options": [
+        {
+          "id": "q4-0",
+          "label": "We leave it to the patient to call back",
+          "score": 0,
+          "signal": "Major revenue sitting unbooked in charts",
+          "finding": "Unscheduled treatment plans are left for the patient to call back, so approved care sits unbooked in the chart.",
+          "note": "Patients left to call back"
+        },
+        {
+          "id": "q4-1",
+          "label": "Clinician or desk calls once if they remember",
+          "score": 1,
+          "signal": "Ad-hoc recovery of high-value cases",
+          "finding": "A clinician or the desk calls once if someone remembers, so high-value cases are recovered only by chance.",
+          "note": "One call if remembered"
+        },
+        {
+          "id": "q4-2",
+          "label": "Periodic manual list review and outreach",
+          "score": 2,
+          "signal": "Structured but labor-intensive",
+          "finding": "Staff review a list and reach out by hand, so treatment follow-up is structured but labour-heavy.",
+          "note": "Manual list review and outreach"
+        },
+        {
+          "id": "q4-3",
+          "label": "Automated multi-step check-in sequence until booked or declined",
+          "score": 3,
+          "signal": "Consistent treatment acceptance pipeline",
+          "finding": "Unscheduled treatment plans get a multi-step check-in until the patient books or declines.",
+          "note": "Treatment follow-up until booked"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q5",
+      "area": "delivery",
+      "prompt": "How are new patient intake forms and medical histories collected?",
+      "options": [
+        {
+          "id": "q5-0",
+          "label": "Paper clipboard in the waiting room, typed in by staff",
+          "score": 0,
+          "signal": "Heavy double entry and check-in delays",
+          "finding": "New-patient intake is a paper clipboard typed in by staff, so check-in creates double entry and delays.",
+          "note": "Paper intake typed by staff"
+        },
+        {
+          "id": "q5-1",
+          "label": "PDF emailed to print or fill and email back",
+          "score": 1,
+          "signal": "Still requires manual re-entry into PMS",
+          "finding": "Intake arrives as a PDF to print or email back, so staff still re-type it into the patient record.",
+          "note": "PDF intake re-typed later"
+        },
+        {
+          "id": "q5-2",
+          "label": "Digital form sent manually before the visit",
+          "score": 2,
+          "signal": "Better patient experience, manual trigger",
+          "finding": "A digital form is sent by hand before the visit, so the patient experience is better but the trigger is manual.",
+          "note": "Digital form sent manually"
+        },
+        {
+          "id": "q5-3",
+          "label": "Auto-sent digital intake upon booking, synced to patient record",
+          "score": 3,
+          "signal": "Zero waiting-room data entry",
+          "finding": "Digital intake is sent automatically when the visit is booked and synced to the patient record.",
+          "note": "Intake auto-sent on booking"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q6",
+      "area": "delivery",
+      "prompt": "How do you manage appointment reminders and last-minute cancellations?",
+      "options": [
+        {
+          "id": "q6-0",
+          "label": "Manual reminder calls or none at all",
+          "score": 0,
+          "signal": "High no-show rate and empty chairs",
+          "finding": "Appointment reminders are manual calls, or there are none, so no-shows and empty chairs are only spotted on the day.",
+          "note": "Manual reminders, empty chairs"
+        },
+        {
+          "id": "q6-1",
+          "label": "One basic reminder; cancellations leave open gaps",
+          "score": 1,
+          "signal": "Basic protection, no waitlist recovery",
+          "finding": "There is one basic reminder, and a cancellation leaves an open gap, so the waitlist is not used to refill the chair.",
+          "note": "One reminder, gaps stay open"
+        },
+        {
+          "id": "q6-2",
+          "label": "Automated SMS/email reminders; staff manually call waitlist",
+          "score": 2,
+          "signal": "Lower no-shows, manual gap filling",
+          "finding": "Reminders are automated, but staff still call the waitlist by hand when a slot opens.",
+          "note": "Auto reminders, manual waitlist"
+        },
+        {
+          "id": "q6-3",
+          "label": "Multi-step automated reminders + instant waitlist fill via SMS/WhatsApp",
+          "score": 3,
+          "signal": "Protected schedule and full chairs",
+          "finding": "Reminders run in steps and a cancelled slot is offered to the waitlist straight away.",
+          "note": "Reminders plus waitlist fill"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q7",
+      "area": "money",
+      "prompt": "How are invoices, deposits, and overdue patient balances handled?",
+      "options": [
+        {
+          "id": "q7-0",
+          "label": "Paper/manual billing; overdue balances chased sporadically",
+          "score": 0,
+          "signal": "Slow cash flow and write-offs",
+          "finding": "Billing is paper or manual, and overdue balances are chased only now and then, so cash arrives late.",
+          "note": "Manual billing, late chasing"
+        },
+        {
+          "id": "q7-1",
+          "label": "Digital invoices sent manually; manual reminder calls",
+          "score": 1,
+          "signal": "Staff time consumed by routine chasing",
+          "finding": "Digital invoices go out by hand and reminders are phone calls, so routine chasing takes staff time.",
+          "note": "Manual invoices and reminder calls"
+        },
+        {
+          "id": "q7-2",
+          "label": "Automated payment reminders; deposits collected manually",
+          "score": 2,
+          "signal": "Decent collections, manual upfront step",
+          "finding": "Payment reminders are automated, but deposits are still collected by hand.",
+          "note": "Auto reminders, manual deposits"
+        },
+        {
+          "id": "q7-3",
+          "label": "Automated deposits/pre-auth, digital receipts, and scheduled payment nudges",
+          "score": 3,
+          "signal": "Predictable cash flow with minimal chasing",
+          "finding": "Deposits, receipts, and payment nudges already run on a schedule, so cash flow needs less chasing.",
+          "note": "Deposits and nudges scheduled"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q8",
+      "area": "money",
+      "prompt": "How do daily clinic takings get reconciled into your accounting software?",
+      "options": [
+        {
+          "id": "q8-0",
+          "label": "End-of-month manual spreadsheet and receipt pile",
+          "score": 0,
+          "signal": "Delayed financial visibility and errors",
+          "finding": "Daily takings wait for an end-of-month spreadsheet and a pile of receipts, so the books stay late and error-prone.",
+          "note": "Month-end spreadsheet and receipts"
+        },
+        {
+          "id": "q8-1",
+          "label": "Staff manually enter daily totals weekly",
+          "score": 1,
+          "signal": "Repetitive bookkeeping work",
+          "finding": "Staff enter daily totals by hand each week, so bookkeeping stays repetitive.",
+          "note": "Daily totals entered weekly"
+        },
+        {
+          "id": "q8-2",
+          "label": "Export CSV from clinic software and import to accounting",
+          "score": 2,
+          "signal": "Semi-automated, still manual transfer",
+          "finding": "Clinic software is exported and imported into accounting, so the transfer is still a manual step.",
+          "note": "CSV export into accounting"
+        },
+        {
+          "id": "q8-3",
+          "label": "Automated daily sync between payment/PMS and accounting",
+          "score": 3,
+          "signal": "Real-time books with minimal manual entry",
+          "finding": "Payments sync to accounting each day, so the books stay current with little re-typing.",
+          "note": "Daily payment sync to books"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q9",
+      "area": "service",
+      "prompt": "How do you bring patients back for routine check-ups, hygiene, or recalls?",
+      "options": [
+        {
+          "id": "q9-0",
+          "label": "We rely on patients to remember and call",
+          "score": 0,
+          "signal": "High silent patient churn",
+          "finding": "Recall depends on patients remembering to call, so routine check-ups quietly drop off.",
+          "note": "Patients must remember recall"
+        },
+        {
+          "id": "q9-1",
+          "label": "Reception pulls a list when quiet and calls patients",
+          "score": 1,
+          "signal": "Inconsistent recall coverage",
+          "finding": "Reception pulls a recall list only when the desk is quiet, so coverage is inconsistent.",
+          "note": "Recall calls when desk is quiet"
+        },
+        {
+          "id": "q9-2",
+          "label": "Basic automated reminder email once due",
+          "score": 2,
+          "signal": "Good baseline, misses non-responders",
+          "finding": "One automated recall email goes out when a visit is due, so patients who do not reply are missed.",
+          "note": "One recall email, no chase"
+        },
+        {
+          "id": "q9-3",
+          "label": "Automated recall sequence (SMS/WhatsApp/email) with direct rebooking link",
+          "score": 3,
+          "signal": "Steady recurring chair utilization",
+          "finding": "Recall runs as a sequence with a rebooking link, so patients can return without a call list.",
+          "note": "Recall sequence with rebooking"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q10",
+      "area": "service",
+      "prompt": "How do you collect patient feedback and online reviews after visits?",
+      "options": [
+        {
+          "id": "q10-0",
+          "label": "We rarely ask",
+          "score": 0,
+          "signal": "Slow review growth vs. local competitors",
+          "finding": "The clinic rarely asks for feedback or reviews after a visit, so public trust grows slowly.",
+          "note": "Patient reviews rarely requested"
+        },
+        {
+          "id": "q10-1",
+          "label": "Staff ask verbally at checkout when they remember",
+          "score": 1,
+          "signal": "Low conversion from verbal asks",
+          "finding": "Staff ask for a review verbally when they remember, so few of those asks turn into reviews.",
+          "note": "Verbal review ask if remembered"
+        },
+        {
+          "id": "q10-2",
+          "label": "Batch review requests sent manually each month",
+          "score": 2,
+          "signal": "Delayed ask reduces response rate",
+          "finding": "Review requests go out in a monthly batch, so the ask arrives late.",
+          "note": "Monthly batch review requests"
+        },
+        {
+          "id": "q10-3",
+          "label": "Auto-triggered post-visit feedback check that routes happy patients to review",
+          "score": 3,
+          "signal": "Consistent trust building + early issue catch",
+          "finding": "A post-visit check routes happy patients to a review and flags unhappy replies privately.",
+          "note": "Post-visit review routing works"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q11",
+      "area": "team",
+      "prompt": "If your lead receptionist or practice manager is away for a week, what happens?",
+      "options": [
+        {
+          "id": "q11-0",
+          "label": "Everything slows down — key workflows live in their head",
+          "score": 0,
+          "signal": "Severe single-person operational risk",
+          "finding": "If the lead receptionist is away, the desk slows down because key workflows live in one person’s head.",
+          "note": "Desk work lives in one head"
+        },
+        {
+          "id": "q11-1",
+          "label": "Basic notes exist, but others need to call them with questions",
+          "score": 1,
+          "signal": "Fragile delegation",
+          "finding": "Basic notes exist, but cover still means calling the absent person with questions.",
+          "note": "Cover still needs a phone call"
+        },
+        {
+          "id": "q11-2",
+          "label": "Written checklists exist for most front-desk tasks",
+          "score": 2,
+          "signal": "Coverable with minor friction",
+          "finding": "Written checklists cover most front-desk tasks, so absence is manageable with some friction.",
+          "note": "Front-desk checklists already exist"
+        },
+        {
+          "id": "q11-3",
+          "label": "Clear SOPs + automated workflows handle routine desk tasks consistently",
+          "score": 3,
+          "signal": "Clinic runs smoothly regardless of absences",
+          "finding": "Clear procedures and automated desk workflows keep routine work moving when someone is away.",
+          "note": "Desk runs without one person"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q12",
+      "area": "team",
+      "prompt": "How do you onboard new front-desk or clinical support staff?",
+      "options": [
+        {
+          "id": "q12-0",
+          "label": "Shadowing whoever is free that week",
+          "score": 0,
+          "signal": "Slow ramp-up and inconsistent patient care",
+          "finding": "New front-desk staff learn by shadowing whoever is free, so ramp-up is slow and uneven.",
+          "note": "New staff learn by shadowing"
+        },
+        {
+          "id": "q12-1",
+          "label": "Verbal walkthrough plus a few scattered docs",
+          "score": 1,
+          "signal": "Repeated mistakes in early months",
+          "finding": "Onboarding is a verbal walkthrough plus scattered docs, so early mistakes repeat.",
+          "note": "Verbal onboarding, scattered docs"
+        },
+        {
+          "id": "q12-2",
+          "label": "Standard onboarding checklist tracked manually",
+          "score": 2,
+          "signal": "Organized, still owner/manager-heavy",
+          "finding": "A standard onboarding checklist is tracked by hand, so the manager still carries the process.",
+          "note": "Onboarding checklist tracked manually"
+        },
+        {
+          "id": "q12-3",
+          "label": "Automated onboarding tasks, access setup, and searchable SOP hub",
+          "score": 3,
+          "signal": "Fast, repeatable team scaling",
+          "finding": "Onboarding tasks, access, and procedures are already set up so new staff can start from one place.",
+          "note": "Onboarding tasks already automated"
+        }
+      ],
+      "core": false
+    },
+    {
+      "id": "Q13",
+      "area": "systems",
+      "prompt": "How often does your team enter the same patient info in more than one place?",
+      "options": [
+        {
+          "id": "q13-0",
+          "label": "Constantly (forms, PMS, spreadsheets, WhatsApp, billing)",
+          "score": 0,
+          "signal": "High admin burn and transcription errors",
+          "finding": "The same patient details are typed into forms, the clinic system, spreadsheets, chat, and billing, so admin and errors pile up.",
+          "note": "Patient data typed repeatedly"
+        },
+        {
+          "id": "q13-1",
+          "label": "Often — at least 2–3 tools require manual copy-paste",
+          "score": 1,
+          "signal": "Avoidable daily friction",
+          "finding": "At least two or three tools still need copy-paste, so the same details are entered more than once.",
+          "note": "Copy-paste across several tools"
+        },
+        {
+          "id": "q13-2",
+          "label": "Occasionally for specific reports or campaigns",
+          "score": 2,
+          "signal": "Mostly connected",
+          "finding": "Double entry happens only for some reports or campaigns, so most records already stay in one place.",
+          "note": "Occasional double entry only"
+        },
+        {
+          "id": "q13-3",
+          "label": "Rarely — systems sync automatically from one source of truth",
+          "score": 3,
+          "signal": "Clean, scalable clinic data",
+          "finding": "Systems sync from one source of truth, so patient details are rarely typed twice.",
+          "note": "Systems sync from one record"
+        }
+      ],
+      "core": true
+    },
+    {
+      "id": "Q14",
+      "area": "systems",
+      "prompt": "How do you track weekly clinic health (bookings, no-shows, recall rate, revenue)?",
+      "options": [
+        {
+          "id": "q14-0",
+          "label": "We mostly go by feel and bank balance",
+          "score": 0,
+          "signal": "Flying blind until problems compound",
+          "finding": "Weekly clinic health is judged by feel and the bank balance, so problems show up late.",
+          "note": "Clinic health judged by feel"
+        },
+        {
+          "id": "q14-1",
+          "label": "Someone builds a spreadsheet once a month",
+          "score": 1,
+          "signal": "Lagging indicators, manual effort",
+          "finding": "Someone builds a spreadsheet once a month, so the numbers arrive after the week has passed.",
+          "note": "Monthly spreadsheet, lagging view"
+        },
+        {
+          "id": "q14-2",
+          "label": "We check built-in PMS reports manually each week",
+          "score": 2,
+          "signal": "Good visibility, requires manual pulling",
+          "finding": "Built-in clinic reports are checked by hand each week, so visibility depends on someone pulling them.",
+          "note": "Weekly reports pulled by hand"
+        },
+        {
+          "id": "q14-3",
+          "label": "Automated weekly KPI digest delivered to the owner/manager",
+          "score": 3,
+          "signal": "Proactive operational control",
+          "finding": "A weekly digest of bookings, no-shows, recalls, and revenue already reaches the owner or manager.",
+          "note": "Weekly clinic digest automated"
+        }
+      ],
+      "core": false
+    }
+  ],
+  "automations": [
+    {
+      "id": "a1",
+      "title": "Missed-Call & After-Hours Instant Text-Back",
+      "trigger": "Missed clinic call or web enquiry",
+      "steps": [
+        "Auto-send friendly SMS/WhatsApp with live booking link + FAQ bot"
+      ],
+      "result": "Patient books instead of calling the next clinic",
+      "tools": "n8n / Make.com, WhatsApp / Twilio, OpenAI API, Google Workspace / PMS",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q1",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q3",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Stops enquiries from going cold when reception is busy or closed.",
+      "area": "marketing"
+    },
+    {
+      "id": "a2",
+      "title": "Automated Pre-Visit Digital Intake Sync",
+      "trigger": "Appointment booked",
+      "steps": [
+        "Send mobile intake & consent form",
+        "Parse submission and attach/log into patient folder & PMS checklist"
+      ],
+      "result": "Patient walks straight in",
+      "tools": "n8n / Make.com, Google Workspace / M365, Digital Form, PMS",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q5",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q13",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Eliminates waiting-room clipboards and manual front-desk re-typing.",
+      "area": "delivery"
+    },
+    {
+      "id": "a3",
+      "title": "Smart No-Show Shield & Waitlist Filler",
+      "trigger": "48h & 24h before visit",
+      "steps": [
+        "Send confirmation prompt",
+        "If cancelled, auto-message top waitlist patients via SMS/WhatsApp"
+      ],
+      "result": "First to confirm fills the slot",
+      "tools": "n8n / Make.com, WhatsApp / SMS, Google Sheets / PMS",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q6",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "benefit": "Protects chair utilization without reception frantically dialing down a list.",
+      "area": "delivery"
+    },
+    {
+      "id": "a4",
+      "title": "Unscheduled Treatment Plan Follow-Up",
+      "trigger": "Treatment plan marked \"pending\"",
+      "steps": [
+        "Wait 3 days, 10 days, 21 days",
+        "Send helpful, plain-language check-in with Q\\&A link & booking button"
+      ],
+      "result": "Patient books or opts out",
+      "tools": "Make.com / n8n, HubSpot / Sheets, OpenAI API, Email / WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q4",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Recovers approved care that patients simply forgot to schedule.",
+      "area": "sales"
+    },
+    {
+      "id": "a5",
+      "title": "Automated Hygiene / Check-Up Recall Engine",
+      "trigger": "Patient reaches 6- or 12-month recall date with no future visit",
+      "steps": [
+        "Trigger staged SMS/WhatsApp/email reminders with one-tap booking"
+      ],
+      "result": "Stops automatically once booked",
+      "tools": "n8n, PMS export / HubSpot, WhatsApp, Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q9",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Keeps existing patients returning on schedule without manual call lists.",
+      "area": "service"
+    },
+    {
+      "id": "a6",
+      "title": "Post-Visit Feedback & Review Router",
+      "trigger": "Visit marked completed",
+      "steps": [
+        "Wait 2 hours",
+        "Send 1-tap satisfaction check"
+      ],
+      "result": "Happy patients get direct Google review link; unhappy replies alert manager privately",
+      "tools": "Make.com / n8n, WhatsApp / Email, Google Sheets, Slack/Email",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q10",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Builds steady public reviews while catching service issues before they go online.",
+      "area": "service"
+    },
+    {
+      "id": "a7",
+      "title": "Automated Deposit & Overdue Balance Nudges",
+      "trigger": "High-value booking or unpaid invoice past due",
+      "steps": [
+        "Send payment link + polite scheduled reminders"
+      ],
+      "result": "Mark paid and notify billing automatically",
+      "tools": "n8n / Make.com, Stripe / Payment Link, Xero/QuickBooks, Email/WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q7",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Improves cash flow and removes awkward manual payment chasing.",
+      "area": "money"
+    },
+    {
+      "id": "a8",
+      "title": "Daily Payment-to-Accounting Sync",
+      "trigger": "End-of-day payment batch closes",
+      "steps": [
+        "Fetch transactions & fees",
+        "Match and post summary entries to accounting + flag discrepancies"
+      ],
+      "result": "Books stay current daily",
+      "tools": "n8n, Stripe/POS, Xero/QuickBooks, Google Sheets",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q8",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q13",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Cuts end-of-month reconciliation headaches and manual spreadsheet work.",
+      "area": "money"
+    },
+    {
+      "id": "a9",
+      "title": "AI Front-Desk SOP & FAQ Copilot",
+      "trigger": "New or covering staff asks a policy/workflow question in chat",
+      "steps": [
+        "AI searches clinic SOP folder"
+      ],
+      "result": "Returns exact step-by-step answer with source doc",
+      "tools": "OpenAI API, n8n, Google Drive / SharePoint, Slack / WhatsApp",
+      "tag": "Bigger project",
+      "ease": 3,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q11",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q12",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Reduces dependence on one lead receptionist and speeds up staff onboarding.",
+      "area": "team"
+    },
+    {
+      "id": "a10",
+      "title": "Weekly Clinic Pulse Digest",
+      "trigger": "Every Monday morning",
+      "steps": [
+        "Pull bookings, cancellations, new patients, recall count, and collections",
+        "Summarize trends in plain English"
+      ],
+      "result": "Email/WhatsApp owner",
+      "tools": "n8n, PMS / Google Sheets, OpenAI API, Email / WhatsApp",
+      "tag": "Quick win",
+      "ease": 5,
+      "impact": 4,
+      "triggers": [
+        {
+          "question": "Q14",
+          "op": "<=",
+          "value": 1
+        },
+        {
+          "question": "Q2",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "benefit": "Gives clinic owners clear weekly visibility without pulling manual reports.",
+      "area": "systems"
+    }
+  ],
+  "swot": [
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q1",
+            "op": "=",
+            "value": 3
+          },
+          {
+            "question": "Q6",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Your clinic already has strong booking and reminder mechanics, giving you a reliable front-end schedule to build deeper retention on."
+    },
+    {
+      "quadrant": "strength",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q10",
+            "op": "=",
+            "value": 3
+          }
+        ],
+        "joins": []
+      },
+      "text": "Automated post-visit review collection is steadily compounding your local trust without extra desk effort."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q3",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q4",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "OR"
+        ]
+      },
+      "text": "Enquiries and unscheduled treatment plans rely on manual callbacks, creating avoidable leakage before patients ever sit in the chair."
+    },
+    {
+      "quadrant": "weakness",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q5",
+            "op": "<=",
+            "value": 1
+          },
+          {
+            "question": "Q13",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": [
+          "AND"
+        ]
+      },
+      "text": "Manual intake forms and repeated data entry are tying up front-desk capacity on work software should handle."
+    },
+    {
+      "quadrant": "opportunity",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q9",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Automating routine recall sequences for past patients is one of the fastest ways to fill open chairs without spending more on marketing."
+    },
+    {
+      "quadrant": "threat",
+      "when": {
+        "conditions": [
+          {
+            "question": "Q11",
+            "op": "<=",
+            "value": 1
+          }
+        ],
+        "joins": []
+      },
+      "text": "Core front-desk workflows live in one person's head; unexpected staff absence or turnover could quickly disrupt patient flow."
+    }
+  ],
+  "websiteChecks": [
+    "Visible online booking or appointment request above the fold on mobile and desktop.",
+    "Click-to-call phone number and instant chat/WhatsApp option for urgent or after-hours questions.",
+    "Clear list of core treatments/services and new-patient information (what to expect, forms, payment options).",
+    "Google reviews / patient testimonials visible near booking CTAs.",
+    "Mobile speed & HTTPS security (patients frequently search and book from their phones).",
+    "Clinic hours, location map, and parking/access details easy to find in one tap."
+  ]
+}

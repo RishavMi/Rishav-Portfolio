@@ -1,32 +1,20 @@
-import Audience from './components/Audience'
-import Background from './components/Background'
-import Contact from './components/Contact'
-import Faq from './components/Faq'
-import Footer from './components/Footer'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import Process from './components/Process'
-import Services from './components/Services'
-import Work from './components/Work'
+import { useEffect } from 'react'
+import { captureAttribution } from './lib/utm'
+import AuditPage from './pages/AuditPage'
+import HomePage from './pages/HomePage'
 
-export default function App() {
-  return (
-    <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Audience />
-        <Services />
-        <Process />
-        <Work />
-        <Background />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-    </>
-  )
+function normalizePath(url) {
+  const path = (url || '/').split('?')[0].replace(/\/$/, '')
+  return path || '/'
+}
+
+export default function App({ url } = {}) {
+  const path = normalizePath(url || (typeof window !== 'undefined' ? window.location.pathname : '/'))
+
+  useEffect(() => {
+    captureAttribution()
+  }, [])
+
+  if (path === '/audit') return <AuditPage />
+  return <HomePage />
 }
