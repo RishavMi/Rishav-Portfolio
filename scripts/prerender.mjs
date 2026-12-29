@@ -18,11 +18,11 @@ const pages = [
   {
     url: '/audit',
     outFile: path.join(distDir, 'audit', 'index.html'),
-    mustInclude: 'See the three workflows worth automating first.',
+    mustInclude: 'See where time, leads, and daily work are slipping.',
     meta: {
       title: 'Free AI Automation Audit | Rishav Mishra',
       description:
-        'Take a short AI automation audit. Answer seven questions about your role, tools, and repetitive work, then get a plain-language report with three practical opportunities and a first step for each.',
+        'Take a short AI automation audit for personal work or a business team. Preview the result, then unlock a full report with scores, recommended workflows, and a practical next step.',
       canonical: 'https://rishavmishra.com/audit',
     },
   },

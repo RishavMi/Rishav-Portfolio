@@ -31,7 +31,7 @@ Rishav works remotely with clients across time zones. Career history, roles, and
 ## Contact
 
 - [Website](https://rishavmishra.com/): Consulting site for services, case studies, FAQ, the free audit, and booking.
-- [Free AI automation audit](https://rishavmishra.com/audit): Seven-question quiz that returns three practical automation opportunities and a suggested first step for each.
+- [Free AI automation audit](https://rishavmishra.com/audit): Branched quiz for personal work or a business team. The report uses only the visitor’s answers and covers scores, likely slippage, recommended workflows, and a practical next step.
 - [LinkedIn](https://www.linkedin.com/in/rishav-mishra-06a242164): Career history, roles, and credentials.
 - [Book a 30-minute discovery call](https://calendly.com/rishavmishra1/discovery-call-with-rishav): Calendly booking for a focused conversation on the bottleneck, current tools, and the outcome that would save time.
 - Email: rishavmishra1@gmail.com

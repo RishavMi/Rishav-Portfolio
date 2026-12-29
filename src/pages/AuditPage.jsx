@@ -14,12 +14,12 @@ export default function AuditPage() {
         <section className="container-site py-10 lg:py-14">
           <p className="eyebrow">Free AI automation audit</p>
           <h1 className="section-title mt-4 max-w-3xl text-[2.2rem] sm:text-5xl">
-            See the three workflows worth automating first.
+            See where time, leads, and daily work are slipping.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-[var(--color-muted)]">
-            Answer seven short questions about your role, tools, and the repetitive work that takes the most attention. You will get a plain-language preview, then a full report with a suggested first step for each opportunity.
+            Start with personal work or a business and team. Answer a short set of questions, preview the result, then unlock a full report built only from your answers.
           </p>
-          <div className="mx-auto mt-8 max-w-2xl">
+          <div className="mx-auto mt-8 max-w-3xl">
             <AuditQuiz />
           </div>
         </section>

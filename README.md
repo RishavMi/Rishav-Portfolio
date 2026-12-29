@@ -43,6 +43,10 @@ Copy `.env.example` to `.env` if you need to override defaults.
 | `EMAILJS_PUBLIC_KEY` | Server-side EmailJS public key |
 | `EMAILJS_PRIVATE_KEY` | EmailJS private key for REST sends |
 | `EMAILJS_AUTOREPLY_TEMPLATE_ID` | Optional thank-you template sent to the lead |
+| `RESEND_API_KEY` | Resend API key used to email the audit PDF |
+| `REPORT_FROM_EMAIL` | From address, for example `Rishav Mishra <reports@rishavmishra.com>` |
+| `REPLY_TO` | Reply address, usually `rishavmishra1@gmail.com` |
+| `SMTP_USER` / `SMTP_PASS` | Optional Gmail SMTP fallback if Resend is not used |
 
 Every server integration is skipped when its env var is missing. Forms POST to `/api/lead` first. If that API cannot notify Rishav by EmailJS, the browser still sends the existing EmailJS notification. If both fail, the form shows the email address and Calendly link.
 
@@ -102,8 +106,44 @@ Use one of those two options, not both, or the lead will receive two thank-you e
 
 If EmailJS blocks server REST calls, enable API access for non-browser applications in the EmailJS account security settings and add `EMAILJS_PRIVATE_KEY`.
 
+### 5. Resend, so the visitor can receive the PDF
+
+EmailJS free plan cannot reliably attach a PDF. Use Resend for the report email.
+
+Owner actions:
+
+1. Sign up at [https://resend.com](https://resend.com) with the account that should send reports.
+2. Open **Domains → Add Domain** and enter `rishavmishra.com`.
+3. Open the domain’s **Records** tab. Copy every record Resend shows. Do not invent values. As of late 2026, Resend may show either:
+   - TXT `resend._domainkey` with the DKIM public key Resend generated
+   - MX `send` priority `10` pointing at the bounce host Resend generated, often `feedback-smtp.<region>.amazonses.com`
+   - TXT `send` with `v=spf1 include:amazonses.com ~all`
+   - or, for newer domains, CNAME records on the `send` / return-path host instead of that MX + TXT pair
+4. Add those records at the DNS host that currently answers for `rishavmishra.com`.
+   - The request assumed DNS is on Vercel. A live check on 29 Dec 2026 showed nameservers `ns1.dns-parking.com` and `ns2.dns-parking.com`, and Vercel reported that it is not the DNS zone. Add the records wherever you edit DNS today.
+   - If you later point the domain at Vercel nameservers, add the same records in the Vercel Domains → DNS dashboard.
+   - In Vercel, use the host name only (`resend._domainkey`, `send`, `_dmarc`), not the full `rishavmishra.com` suffix.
+5. After the domain verifies, add a DMARC TXT record if you want one: name `_dmarc`, value `v=DMARC1; p=none; rua=mailto:rishavmishra1@gmail.com`.
+6. In Resend, open **API Keys → Create API Key**. Copy it once.
+7. In Vercel project `rishav-portfolio`, add for Production and Preview:
+   - `RESEND_API_KEY`
+   - `REPORT_FROM_EMAIL` = `Rishav Mishra <reports@rishavmishra.com>`
+   - `REPLY_TO` = `rishavmishra1@gmail.com`
+8. Redeploy. Send one test audit to your own inbox and confirm the PDF is attached and that a reply goes to `rishavmishra1@gmail.com`.
+
+The from-address domain must be verified in Resend before production sends will work. Until then, the site still shows **Download your report (PDF)** and still notifies Rishav through the existing lead path.
+
+### 6. Optional Gmail SMTP fallback
+
+Use this only if you are not using Resend.
+
+1. Turn on 2-Step Verification for the Gmail account.
+2. Create an App Password.
+3. Set `SMTP_USER` to the Gmail address, `SMTP_PASS` to the app password, `SMTP_HOST` to `smtp.gmail.com`, and `SMTP_PORT` to `465`.
+4. Redeploy.
+
 ## Forms
 
 The enquiry form is two steps. Step 1 sends name, email, and the time-consuming task immediately. Step 2 is optional and sends phone, company, website, time zone, meeting window, and service interest as a follow-up linked by lead ID.
 
-The audit lives at `/audit`. Visitors answer seven questions, see a preview, then enter name and email to unlock the full report on the page.
+The audit lives at `/audit`. Visitors choose personal work or a business/team path, answer a short branched quiz, see a preview, then enter name and email to unlock the full report on the page. The same report content is sent to `/api/lead` as `report_summary`.

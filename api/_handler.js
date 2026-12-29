@@ -1,3 +1,7 @@
+import { buildReport, isAuditComplete, summarizeReport } from '../src/lib/audit.js'
+import { sendReportEmail } from './_mail.js'
+import { buildReportPdf, pdfFilename } from './_pdf.js'
+
 const RATE_WINDOW_MS = 10 * 60 * 1000
 const RATE_MAX = 8
 const MIN_SUBMIT_MS = 1500
@@ -77,10 +81,10 @@ function validate(payload, now) {
       timezone: trim(payload.timezone, 80),
       meetingWindow: trim(payload.meetingWindow, 80),
       serviceInterest: trim(payload.serviceInterest, 120),
-      message,
-      quizAnswers: trim(payload.quizAnswers, 4000),
-      topOpportunities: trim(payload.topOpportunities, 2000),
-      reportSummary: trim(payload.reportSummary, 2000),
+      message: trim(payload.message, 12000),
+      quizAnswers: trim(payload.quizAnswers, 8000),
+      topOpportunities: trim(payload.topOpportunities, 4000),
+      reportSummary: trim(payload.reportSummary, 12000),
       utmSource: trim(payload.utmSource, 120),
       utmMedium: trim(payload.utmMedium, 120),
       utmCampaign: trim(payload.utmCampaign, 120),
@@ -253,25 +257,67 @@ export async function processLeadRequest({ method, headers, body, env = process.
   const notifyTemplate = envValue(env, 'EMAILJS_TEMPLATE_ID')
   const autoReplyTemplate = envValue(env, 'EMAILJS_AUTOREPLY_TEMPLATE_ID')
 
-  const results = await Promise.all([
-    settle('sheet', appendSheet(lead, env, fetchImpl)),
-    settle('telegram', sendTelegram(lead, env, fetchImpl)),
-  ])
+  const results = []
+  let pdfBase64 = ''
+  let pdfName = ''
+  if (lead.source === 'audit' && payload.answers && isAuditComplete(payload.answers)) {
+    try {
+      const answers = { ...payload.answers, company: lead.company || payload.answers.company || '' }
+      const report = buildReport(answers)
+      lead.reportSummary = summarizeReport(report)
+      const pdf = await buildReportPdf({
+        report,
+        lead: { name: lead.name, company: lead.company, email: lead.email },
+        preparedOn: new Date(now),
+      })
+      pdfName = pdfFilename(report, lead)
+      pdfBase64 = pdf.toString('base64')
+      results.push(
+        await settle(
+          'reportEmail',
+          sendReportEmail({
+            env,
+            fetchImpl,
+            lead,
+            report,
+            pdf,
+            filename: pdfName,
+          }),
+        ),
+      )
+    } catch (error) {
+      results.push({ label: 'reportEmail', error: error.message || String(error) })
+    }
+  } else {
+    results.push({ label: 'reportEmail', skipped: true })
+  }
+
+  results.push(
+    ...(await Promise.all([
+      settle('sheet', appendSheet(lead, env, fetchImpl)),
+      settle('telegram', sendTelegram(lead, env, fetchImpl)),
+    ])),
+  )
 
   results.push(await settle('email', sendEmailJs(notifyTemplate, notifyParams(lead), env, fetchImpl)))
-  if (lead.stage === 'initial') {
+  const reportEmailed = Boolean(results.find((item) => item.label === 'reportEmail')?.sent)
+  if (lead.stage === 'initial' && !reportEmailed) {
     results.push(await settle('autoreply', sendEmailJs(autoReplyTemplate, thankYouParams(lead), env, fetchImpl)))
   } else {
     results.push({ label: 'autoreply', skipped: true })
   }
 
   const emailResult = results.find((item) => item.label === 'email')
+  const reportEmail = results.find((item) => item.label === 'reportEmail')
   const emailNotified = Boolean(emailResult?.sent)
 
   return json(200, {
     ok: true,
     leadId: lead.leadId,
     emailNotified,
+    reportEmailed: Boolean(reportEmail?.sent),
+    pdfBase64,
+    pdfName,
     integrations: Object.fromEntries(
       results.map((item) => [
         item.label,
@@ -279,6 +325,29 @@ export async function processLeadRequest({ method, headers, body, env = process.
       ]),
     ),
   })
+}
+
+export async function processReportRequest({ method, body, now = Date.now() }) {
+  if (method !== 'POST') return { status: 405, body: { ok: false, error: 'Method not allowed' } }
+  const payload = body && typeof body === 'object' ? body : {}
+  const name = trim(payload.name, 120)
+  const answers = payload.answers && typeof payload.answers === 'object' ? payload.answers : null
+  if (name.length < 2 || !answers || !isAuditComplete(answers)) {
+    return { status: 400, body: { ok: false, error: 'Invalid report request' } }
+  }
+
+  const report = buildReport({ ...answers, company: trim(payload.company, 160) || answers.company || '' })
+  const pdf = await buildReportPdf({
+    report,
+    lead: { name, company: trim(payload.company, 160), email: trim(payload.email, 160) },
+    preparedOn: new Date(now),
+  })
+  return {
+    status: 200,
+    pdf,
+    filename: pdfFilename(report, { name, company: payload.company }),
+    contentType: 'application/pdf',
+  }
 }
 
 export function resetRateLimitForTests() {

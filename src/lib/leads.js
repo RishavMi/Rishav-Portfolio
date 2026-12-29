@@ -89,7 +89,13 @@ export async function submitLead(fields, session) {
       lead_source: fields.source,
       lead_stage: fields.stage || 'initial',
     })
-    return { ok: true, via: result.emailNotified ? 'api' : 'api+emailjs' }
+    return {
+      ok: true,
+      via: result.emailNotified ? 'api' : 'api+emailjs',
+      reportEmailed: Boolean(result.reportEmailed),
+      pdfBase64: result.pdfBase64 || '',
+      pdfName: result.pdfName || '',
+    }
   } catch {
     if (fields.stage === 'followup') {
       try {

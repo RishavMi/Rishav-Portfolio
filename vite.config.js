@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { processLeadRequest } from './api/_handler.js'
+import { processLeadRequest, processReportRequest } from './api/_handler.js'
 
 function readJson(req) {
   return new Promise((resolve) => {
@@ -22,21 +22,38 @@ function readJson(req) {
 }
 
 function leadApiPlugin() {
-  async function serveLead(req, res, next) {
+  async function serveApi(req, res, next) {
     const url = req.url?.split('?')[0]
-    if (url !== '/api/lead') {
-      next()
+    if (url === '/api/lead') {
+      const result = await processLeadRequest({
+        method: req.method,
+        headers: req.headers,
+        body: req.method === 'POST' ? await readJson(req) : {},
+      })
+      res.statusCode = result.status
+      res.setHeader('Content-Type', 'application/json')
+      res.end(JSON.stringify(result.body))
       return
     }
 
-    const result = await processLeadRequest({
-      method: req.method,
-      headers: req.headers,
-      body: req.method === 'POST' ? await readJson(req) : {},
-    })
-    res.statusCode = result.status
-    res.setHeader('Content-Type', 'application/json')
-    res.end(JSON.stringify(result.body))
+    if (url === '/api/report') {
+      const result = await processReportRequest({
+        method: req.method,
+        body: req.method === 'POST' ? await readJson(req) : {},
+      })
+      res.statusCode = result.status
+      if (result.pdf) {
+        res.setHeader('Content-Type', 'application/pdf')
+        res.setHeader('Content-Disposition', `attachment; filename="${result.filename}"`)
+        res.end(result.pdf)
+        return
+      }
+      res.setHeader('Content-Type', 'application/json')
+      res.end(JSON.stringify(result.body))
+      return
+    }
+
+    next()
   }
 
   function serveAuditPreview(req, res, next) {
@@ -58,11 +75,11 @@ function leadApiPlugin() {
   return {
     name: 'lead-api-and-audit-route',
     configureServer(server) {
-      server.middlewares.use(serveLead)
+      server.middlewares.use(serveApi)
       server.middlewares.use(serveAuditDev)
     },
     configurePreviewServer(server) {
-      server.middlewares.use(serveLead)
+      server.middlewares.use(serveApi)
       server.middlewares.use(serveAuditPreview)
     },
   }
