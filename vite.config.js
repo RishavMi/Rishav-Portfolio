@@ -68,18 +68,28 @@ function leadApiPlugin() {
     next()
   }
 
+  const industryAuditPath = /^\/audit\/(law-accounting|real-estate|home-services|dental|agency|coaches|ecommerce)\/?$/
+
+  function withSearch(pathname, originalUrl) {
+    const search = originalUrl?.includes('?') ? originalUrl.slice(originalUrl.indexOf('?')) : ''
+    return `${pathname}${search}`
+  }
+
   function serveAuditPreview(req, res, next) {
     const url = req.url?.split('?')[0]
     if (url === '/audit' || url === '/audit/') {
-      req.url = '/audit/index.html'
+      req.url = withSearch('/audit/index.html', req.url)
+    } else {
+      const match = url?.match(industryAuditPath)
+      if (match) req.url = withSearch(`/audit/${match[1]}/index.html`, req.url)
     }
     next()
   }
 
   function serveAuditDev(req, res, next) {
     const url = req.url?.split('?')[0]
-    if (url === '/audit' || url === '/audit/') {
-      req.url = '/index.html'
+    if (url === '/audit' || url === '/audit/' || industryAuditPath.test(url || '')) {
+      req.url = withSearch('/index.html', req.url)
     }
     next()
   }

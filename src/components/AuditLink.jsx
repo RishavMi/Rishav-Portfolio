@@ -1,6 +1,6 @@
-export default function AuditLink({ className, children, onClick }) {
+export default function AuditLink({ className, children, onClick, href = '/audit' }) {
   return (
-    <a className={className} href="/audit" onClick={onClick}>
+    <a className={className} href={href} onClick={onClick}>
       {children}
     </a>
   )

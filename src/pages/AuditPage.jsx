@@ -1,6 +1,7 @@
 import AuditQuiz from '../components/AuditQuiz'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
+import IndustryAuditLinks from '../components/IndustryAuditLinks'
 import StickyCta from '../components/StickyCta'
 
 export default function AuditPage() {
@@ -22,6 +23,7 @@ export default function AuditPage() {
           <div className="mx-auto mt-8 max-w-3xl">
             <AuditQuiz />
           </div>
+          <IndustryAuditLinks className="mx-auto mt-10 max-w-3xl" />
         </section>
       </main>
       <Footer />

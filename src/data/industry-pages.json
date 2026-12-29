@@ -1,0 +1,810 @@
+[
+  {
+    "slug": "law-accounting",
+    "seo_title": "AI Automation for Law Firms and Accounting Firms",
+    "meta_description": "See where your law or accounting firm loses time on intake, engagement letters, and chasing client documents. Take a free automation audit.",
+    "h1": "Less admin between a new client enquiry and an open case file",
+    "subhead": "Law firms and accounting practices spend much of the week collecting documents, chasing signatures, and setting up files. See which of those steps you could hand to an automated workflow while lawyers and accountants keep control of the professional work.",
+    "pain_points": [
+      {
+        "title": "Consultations booked through email threads",
+        "body": "Prospective clients write in about a legal matter or a tax return, and staff go back and forth to gather basic details and find a time for the first consultation. The same details are then typed into the practice system."
+      },
+      {
+        "title": "Unsigned engagement letters",
+        "body": "Someone has to prepare each engagement letter or fee agreement, send it for signature, and check whether it came back. Until it does, nobody opens the matter or starts the bookkeeping work."
+      },
+      {
+        "title": "Chasing missing client documents",
+        "body": "Tax records, bank statements, identity documents, and evidence arrive piecemeal by email. Paralegals and bookkeepers keep personal lists of what is still outstanding and send reminders by hand."
+      },
+      {
+        "title": "Setting up every new matter from scratch",
+        "body": "Opening a file means creating folders, assigning checklists, and adding the client to the billing system. The steps are nearly identical for each new client, but each one is done manually."
+      },
+      {
+        "title": "Status questions interrupting billable work",
+        "body": "Clients call or email to ask whether their filing is done or where their matter stands. Lawyers and accountants stop what they are doing to look up the file and reply."
+      }
+    ],
+    "automations": [
+      {
+        "name": "Legal consultation intake and booking",
+        "trigger": "A prospective client submits the firm's enquiry form.",
+        "steps": [
+          "Log the enquiry in Clio Manage, matching existing contacts by name or email, and create a task for staff to run a conflict check.",
+          "Once staff mark the conflict-check task as complete, a second Make.com scenario prepares a Gmail invitation with the lawyer's Calendly booking link for review.",
+          "When the consultation is booked through Calendly, attach the booking details to the existing Clio contact."
+        ],
+        "tools": [
+          "Make.com",
+          "Google Forms",
+          "Clio Manage",
+          "Calendly",
+          "Gmail"
+        ],
+        "removes": "The front desk no longer retypes enquiry details, arranges consultation times by email, or copies booking notes into client records."
+      },
+      {
+        "name": "New accounting engagement after signing",
+        "trigger": "A client completes the signing of an engagement letter in DocuSign.",
+        "steps": [
+          "Save the signed letter to the client's folder in Google Drive.",
+          "Use Make.com's HTTP module to call the Karbon API to find or create the client and set up the onboarding work item.",
+          "Check QuickBooks Online or Xero for an existing customer record and create one if none exists."
+        ],
+        "tools": [
+          "Make.com",
+          "DocuSign",
+          "Google Drive",
+          "Karbon API",
+          "QuickBooks Online or Xero"
+        ],
+        "removes": "Removes the copying of client details from signed letters into practice management and accounting software. If your firm uses Clio, the same signed-letter event can open a matter there instead."
+      },
+      {
+        "name": "Outstanding document reminders",
+        "trigger": "A scheduled Make.com run checks the firm's document checklist in Google Sheets.",
+        "steps": [
+          "Find items that are still marked as missing and skip any client whose reminders are paused.",
+          "Draft a reminder in Gmail listing only that client's missing documents.",
+          "Let the assigned paralegal or bookkeeper review and send the draft, then record that the reminder was prepared."
+        ],
+        "tools": [
+          "Make.com",
+          "Google Sheets",
+          "Gmail"
+        ],
+        "removes": "Removes the daily review of email threads to work out which client still owes which receipt, statement, or signed form."
+      }
+    ],
+    "audit_checks": [
+      "How prospective clients enquire and how long the path is from first contact to a consultation.",
+      "Whether engagement letters lead to a consistent setup for new matters or accounting engagements.",
+      "How your team requests client documents and follows up on the ones that are missing.",
+      "How retainers, invoices, and client updates are handled across a matter or filing.",
+      "How connected your intake, document storage, practice management, and billing tools are."
+    ],
+    "faqs": [
+      {
+        "question": "What can a law firm or accounting firm automate with AI?",
+        "answer": "Law firms and accounting firms can automate administrative work such as logging enquiries, booking consultations, preparing engagement letters, setting up client files, and reminding clients about missing documents. AI can also draft summaries of internal notes or client updates for a lawyer or accountant to review. Legal advice, tax positions, and conflict checks remain with the professionals responsible for them."
+      },
+      {
+        "question": "Do we need to replace Clio, Karbon, QuickBooks, or Xero?",
+        "answer": "No, most workflows can be built around the practice management and accounting software your firm already uses. Make.com connects tools such as Clio Manage, QuickBooks, and Xero, and other systems like Karbon can be connected through their API where your subscription allows it. I check what your current plans allow before proposing a setup."
+      },
+      {
+        "question": "How do you protect client confidentiality when automating firm work?",
+        "answer": "Each workflow is limited to the client information it needs, and access is granted through the firm's own accounts with restricted permissions. Many tasks, such as moving a signed letter or creating a folder, don't need to send any content to an AI tool. Where AI is used, the firm decides which information may be processed and which services it approves, consistent with its client confidentiality obligations."
+      },
+      {
+        "question": "What determines the cost and timing of automating a law or accounting firm?",
+        "answer": "The cost and timing depend on how many workflows you want, how your systems connect, and how many approval steps your firm requires. Software subscriptions, such as Make.com usage or a higher plan for API access, are separate running costs. The audit itself is free, and paid work starts with a discovery call and a written scope."
+      },
+      {
+        "question": "What happens after I take the audit for my firm?",
+        "answer": "You see a preview of your results and can get the full report by entering your name, email, and firm name. The report is based on your answers and shows scores, where work is likely slipping, recommended workflows, and a next step. If you want to discuss it, you can book a free 30-minute call; nothing in your firm's systems is changed by taking the audit."
+      }
+    ],
+    "cta": {
+      "label": "Take the free audit",
+      "line": "Answer a few questions about your firm's intake, documents, and billing to see which tasks to automate first.",
+      "href": "https://rishavmishra.com/audit"
+    }
+  },
+  {
+    "slug": "real-estate",
+    "seo_title": "AI Automation for Real Estate Agents and Brokerages",
+    "meta_description": "Find out where buyer and seller leads, viewing follow-ups, and listing updates are handled by hand. Free automation audit for real estate teams.",
+    "h1": "Keep track of buyers, sellers, and viewings without copying leads by hand",
+    "subhead": "Enquiries from property portals, your website, and referrals often sit in different inboxes while agents are out showing homes. The free audit looks at how your brokerage captures leads and follows up through to the end of a sale.",
+    "pain_points": [
+      {
+        "title": "Portal enquiries copied into the CRM",
+        "body": "A lead arrives as an email from a property portal, and an agent or coordinator retypes the name, phone number, and property into the CRM. Duplicate contacts pile up when the same buyer asks about several listings."
+      },
+      {
+        "title": "Leads waiting while agents are showing homes",
+        "body": "When no one picks up a new enquiry, the brokerage head has to work out who should call back. Assigning leads in a group chat leaves no clear record of who owns each buyer or seller."
+      },
+      {
+        "title": "Viewing feedback chased one buyer at a time",
+        "body": "After a viewing, the agent sends individual messages asking what the buyer thought. The seller's weekly update then gets assembled from those scattered replies and the agent's memory."
+      },
+      {
+        "title": "Listing details re-entered for each launch",
+        "body": "When a seller signs, someone books the photographer, writes the listing description, prepares social posts, and updates the listing tracker. Each task starts with copying the same property details."
+      },
+      {
+        "title": "Past clients forgotten after the sale",
+        "body": "Once a transaction closes, agents move on to the next deal. Check-ins with past buyers and sellers, and requests for referrals, depend on someone remembering to send them."
+      }
+    ],
+    "automations": [
+      {
+        "name": "Capture property portal enquiries",
+        "trigger": "A new lead notification email from Zillow or another property portal arrives in a dedicated Gmail label.",
+        "steps": [
+          "Parse the buyer's contact details, the property address, and the original message from the email.",
+          "Search Follow Up Boss for an existing person with the same email or phone number, then create or update the contact.",
+          "Add a follow-up task for the assigned agent and log the lead source in Google Sheets."
+        ],
+        "tools": [
+          "Make.com",
+          "Gmail",
+          "Zillow lead emails",
+          "Follow Up Boss",
+          "Google Sheets"
+        ],
+        "removes": "Removes the retyping of portal enquiries into the CRM and the separate logging of where each lead came from."
+      },
+      {
+        "name": "Viewing feedback and seller updates",
+        "trigger": "An agent records a completed viewing in the brokerage's Google Sheets viewing log.",
+        "steps": [
+          "Create a follow-up task for the assigned agent in Follow Up Boss, or save the viewing record for the brokerage's kvCORE account by calling the kvCORE API where access is available.",
+          "Collect the buyer feedback that agents add to the viewing log.",
+          "Once a week, use the OpenAI API to draft a seller update from each property's viewing records, excluding buyers' names and contact details.",
+          "Save the draft in Gmail for the listing agent to review and send."
+        ],
+        "tools": [
+          "Make.com",
+          "Google Sheets",
+          "Follow Up Boss or kvCORE API",
+          "OpenAI API",
+          "Gmail"
+        ],
+        "removes": "Removes the work of gathering viewing notes from several agents and writing each seller update from a blank page."
+      },
+      {
+        "name": "Post-sale check-ins for past clients",
+        "trigger": "An agent changes a contact's stage in Follow Up Boss to closed.",
+        "steps": [
+          "Record the completion date and property in Google Sheets.",
+          "Create a task in Follow Up Boss reminding the agent to thank the client and, if appropriate, ask for a review.",
+          "On dates the brokerage sets after the sale, create further check-in tasks with a note about the property and the client's history."
+        ],
+        "tools": [
+          "Make.com",
+          "Follow Up Boss",
+          "Google Sheets"
+        ],
+        "removes": "Removes the need for agents to keep personal reminders for thank-you notes, review requests, and check-ins with former clients."
+      }
+    ],
+    "audit_checks": [
+      "How enquiries from property portals, ads, and your website reach your agents.",
+      "Who responds to new buyer and seller leads, and how that responsibility is assigned.",
+      "How you stay in touch with people who are not ready to move yet and with clients after a sale.",
+      "How listings, viewings, and transaction tasks are tracked from signing to completion.",
+      "Whether your agent contacts are duplicated across the CRM, phone, email, and messaging apps."
+    ],
+    "faqs": [
+      {
+        "question": "What tasks can real estate agents automate?",
+        "answer": "Real estate agents can automate lead capture, CRM updates, follow-up task creation, viewing records, and reminders to contact past clients. AI can draft listing descriptions and seller updates from property details and viewing notes, which the agent checks before sending. Pricing advice, negotiations, and conversations with buyers and sellers stay with the agent."
+      },
+      {
+        "question": "Does this work with the CRM my brokerage already uses?",
+        "answer": "In many cases, yes. Make.com has an integration for Follow Up Boss, and kvCORE can send data to Make.com through webhooks or its API, depending on your account. Portal leads such as Zillow's can be read from the notification emails the portal sends, so you don't need to move your database."
+      },
+      {
+        "question": "How is buyer and seller information kept private?",
+        "answer": "Only the contact and property details needed for a given workflow are passed between your tools. Access is set through your brokerage's own accounts, and seller updates can be written to exclude the names and contact details of buyers. Your brokerage decides which messages go out automatically and which an agent must approve."
+      },
+      {
+        "question": "How much does it cost to automate real estate follow-up, and how soon can we start?",
+        "answer": "The audit is free; the cost and start date for building an automation depend on the number of agents, lead sources, and systems involved. A single workflow for one lead source is a smaller job than syncing several portals with a brokerage-wide CRM. After a free discovery call, I send a written scope before any paid work begins."
+      },
+      {
+        "question": "What do I get when I finish the real estate audit?",
+        "answer": "You get a report with scores across seven areas of your business, the places where leads or work may be slipping, and recommended workflows. You can add more answers afterward if you want a more detailed result. You can then use the report on your own or bring it to a call with me."
+      }
+    ],
+    "cta": {
+      "label": "Check my brokerage's workflows",
+      "line": "Find out where your brokerage is losing track of buyer and seller leads with a short, free audit.",
+      "href": "https://rishavmishra.com/audit"
+    }
+  },
+  {
+    "slug": "home-services",
+    "seo_title": "AI Automation for Home Services and Trades Businesses",
+    "meta_description": "For HVAC, plumbing, electrical, cleaning, and landscaping businesses: take a free audit to find office work you can automate between jobs.",
+    "h1": "Keep the office work moving while your crew is out on jobs",
+    "subhead": "When a heating system fails or a pipe bursts, the customer calls whoever answers, and you may be under a sink or driving between jobs. See which calls, quotes, and invoices your business could handle with less manual admin.",
+    "pain_points": [
+      {
+        "title": "Missed calls during jobs",
+        "body": "Technicians can't always pick up the phone on site, and the person calling may leave no voicemail. At the end of the day, the office has to piece together who called and who still needs a callback."
+      },
+      {
+        "title": "Quotes with no follow-up",
+        "body": "Estimates for a replacement heating unit, electrical repairs, or a recurring cleaning contract go out, and nobody checks back unless the customer replies. Tracking open quotes means searching through the estimating software one customer at a time."
+      },
+      {
+        "title": "Job details passed around by text",
+        "body": "Dispatchers copy addresses, access codes, and customer notes into messages for technicians. When a booking moves, someone has to tell the technician and the customer separately."
+      },
+      {
+        "title": "Notes and invoices after the visit",
+        "body": "Technicians finish a job with handwritten notes or photos on their phones. The office waits for parts lists and job details before it can prepare the invoice."
+      },
+      {
+        "title": "Maintenance reminders left undone",
+        "body": "Servicing contracts, seasonal checks, and repeat cleans should bring customers back. Without a regular reminder process, the office only contacts past customers when it has spare time."
+      }
+    ],
+    "automations": [
+      {
+        "name": "Missed-call text-back and callback list",
+        "trigger": "A customer's incoming call to the business's Twilio number goes unanswered.",
+        "steps": [
+          "Send a text through Twilio saying the team is on a job and asking the customer to describe the problem and give the service address.",
+          "Create a request in Jobber with the caller's number and any reply they send, checking first for an existing client.",
+          "Record the missed call in Google Sheets so the dispatcher can see who is still waiting for a callback."
+        ],
+        "tools": [
+          "Make.com",
+          "Twilio",
+          "Jobber",
+          "Google Sheets"
+        ],
+        "removes": "Removes the work of going through the call log and typing missed-call details into the scheduling system."
+      },
+      {
+        "name": "Follow-up tasks for unanswered estimates",
+        "trigger": "A daily Make.com schedule checks Jobber for quotes that were sent and are still awaiting a response.",
+        "steps": [
+          "Select the quotes that have passed the follow-up period your business sets.",
+          "Skip quotes that have been accepted, declined, or marked by staff as not needing follow-up.",
+          "Create a follow-up task in Jobber and prepare a Gmail draft asking whether the customer has questions about the estimate."
+        ],
+        "tools": [
+          "Make.com",
+          "Jobber",
+          "Gmail"
+        ],
+        "removes": "Removes the task of opening each sent estimate to see which customers need a reminder."
+      },
+      {
+        "name": "Completed job handoff to the office",
+        "trigger": "Make.com checks ServiceTitan or Housecall Pro through its API on a schedule for newly completed jobs.",
+        "steps": [
+          "Record the job number, customer, and completion details in Google Sheets, skipping jobs already recorded.",
+          "If the job has no technician notes, mark it for the office to check with the technician.",
+          "For other jobs, add a reminder for the office to review the invoice.",
+          "On a scheduled check, find rows the office has marked as approved for a review request and send those customers a Twilio text, with an option to opt out."
+        ],
+        "tools": [
+          "Make.com",
+          "ServiceTitan API or Housecall Pro API",
+          "Google Sheets",
+          "Twilio"
+        ],
+        "removes": "Removes the office's repeated checking of completed jobs to find missing notes and jobs that are ready for billing."
+      }
+    ],
+    "audit_checks": [
+      "How homeowners request a quote or book a visit, and what happens to missed calls.",
+      "Whether estimates are sent and followed up in a consistent way.",
+      "How jobs are dispatched and how technicians pass job notes, photos, and parts used back to the office.",
+      "How and when you invoice completed jobs.",
+      "Whether past customers hear from you when it's time for repeat or seasonal maintenance."
+    ],
+    "faqs": [
+      {
+        "question": "What can a home-services business automate?",
+        "answer": "Home-services businesses such as HVAC, plumbing, electrical, cleaning, and landscaping companies can automate missed-call replies, quote follow-ups, appointment updates, invoice reminders, and maintenance reminders. Emergency jobs should still go to a person on your team. The automation handles the messages and record keeping around each job, while dispatchers decide who goes where."
+      },
+      {
+        "question": "Can I keep using Jobber, ServiceTitan, or Housecall Pro?",
+        "answer": "Yes, you can build automations around the field-service software your crew already uses. Make.com integrates with Jobber, and ServiceTitan and Housecall Pro can connect through their APIs, subject to your plan and API permissions. If you currently run on a paper diary or spreadsheets, we can start there and choose tools only if you need them."
+      },
+      {
+        "question": "How are customer addresses and access details handled?",
+        "answer": "Workflows share only the details each recipient needs, and door codes or alarm instructions can be kept inside your job system. Connections use your business accounts, with permissions limited to the records involved. Customer text messages are sent only to people who have agreed to receive them, with a way to opt out."
+      },
+      {
+        "question": "What affects the cost and time needed to set up automation for my business?",
+        "answer": "Cost and setup time depend on which field-service software you use, how many workflows you start with, and whether you need additional tools such as text messaging. Text messages and software subscriptions are ongoing costs, separate from setup. You can start with one process, such as missed calls, and agree its scope in writing before adding others."
+      },
+      {
+        "question": "What should I do after taking the home-services audit?",
+        "answer": "Read the report to see which parts of your booking, job, and billing process the audit flagged, then pick one to address. You can download the report or email it to yourself. If you'd like help building the workflow, book a free 30-minute call to go through your current tools and the first job process to change."
+      }
+    ],
+    "cta": {
+      "label": "Take the free audit",
+      "line": "Take the free audit between jobs to see which office tasks your business could stop doing by hand.",
+      "href": "https://rishavmishra.com/audit"
+    }
+  },
+  {
+    "slug": "dental",
+    "seo_title": "AI and Workflow Automation for Dental Practices",
+    "meta_description": "Look at how your dental practice handles new-patient enquiries, appointment reminders, intake forms, and recalls with a free automation audit.",
+    "h1": "Take repetitive front-desk work off your dental reception team",
+    "subhead": "Your receptionists answer calls, confirm appointments, and collect patient forms, often while checking in the person standing in front of them. The free audit looks at how your practice manages patients from the first enquiry to routine recall visits.",
+    "pain_points": [
+      {
+        "title": "New-patient enquiries waiting for a callback",
+        "body": "Enquiries about an examination, a child's first visit, or a toothache come through the website and voicemail. Reception writes them down and calls back when the desk is free."
+      },
+      {
+        "title": "Phone calls to confirm tomorrow's appointments",
+        "body": "Staff work down the appointment book calling or texting patients individually. When someone cancels at short notice, filling the chair means searching for another patient who wanted an earlier slot."
+      },
+      {
+        "title": "Intake forms retyped into patient records",
+        "body": "New patients fill in medical histories and contact details on paper or in an online form. Reception then enters the same information into the practice management system."
+      },
+      {
+        "title": "Treatment plans left without follow-up",
+        "body": "A patient receives a treatment plan or estimate and says they'll think about it. The plan sits in the patient record, and follow-up depends on someone remembering to raise it."
+      },
+      {
+        "title": "Building recall lists by hand",
+        "body": "Dental check-ups and hygiene visits become due at different times for different patients. Someone has to run a list, compare it with the appointment book, and contact everyone who hasn't rebooked."
+      }
+    ],
+    "automations": [
+      {
+        "name": "New-patient enquiry routing",
+        "trigger": "A prospective patient submits an enquiry through the practice's approved Google Forms or Jotform enquiry form.",
+        "steps": [
+          "Record the contact request in a restricted Google Sheets list used only by reception, without collecting medical history.",
+          "Notify the front desk through a Microsoft Teams or email message that a new enquiry is waiting, with a link to the restricted list.",
+          "Mark the entry for follow-up and, on a later scheduled check, remind reception if the enquiry is still uncontacted."
+        ],
+        "tools": [
+          "Make.com",
+          "Google Forms or Jotform",
+          "Google Sheets",
+          "Microsoft Teams"
+        ],
+        "removes": "Removes the work of checking the practice inbox for new enquiries and writing callback notes on paper."
+      },
+      {
+        "name": "Appointment and intake form preparation",
+        "trigger": "A scheduled Make.com run checks upcoming appointments.",
+        "steps": [
+          "Read upcoming appointments from Open Dental through its API, or from Dentrix through an approved bridge tool such as the NexHealth API.",
+          "Check which new patients have incomplete forms, using NexHealth's API where that access is approved.",
+          "Create an internal front-desk list of patients who need reminder calls or unfinished intake forms, leaving patient messaging to the practice's existing booking or communication system."
+        ],
+        "tools": [
+          "Make.com",
+          "Open Dental API",
+          "Dentrix",
+          "NexHealth API",
+          "Google Sheets"
+        ],
+        "removes": "Removes the morning task of comparing the appointment book with intake records to see which patients still need to complete their forms."
+      },
+      {
+        "name": "Recall and treatment follow-up lists",
+        "trigger": "A weekly Make.com schedule requests data from the practice management system.",
+        "steps": [
+          "Use the Open Dental API, or NexHealth as a bridge to Dentrix, to retrieve patients due for recall and patients with treatment plans not yet booked.",
+          "Exclude patients who already have a future appointment for that visit.",
+          "Update a restricted list in Google Sheets or Microsoft Excel for reception, who then contact patients through Weave or the practice's usual phone system."
+        ],
+        "tools": [
+          "Make.com",
+          "Open Dental API",
+          "Dentrix",
+          "NexHealth API",
+          "Microsoft Excel"
+        ],
+        "removes": "Removes the work of running separate reports and cross-checking the appointment book to prepare recall and treatment follow-up lists."
+      }
+    ],
+    "audit_checks": [
+      "How new patients book and what happens when an enquiry isn't answered.",
+      "How intake forms and medical histories are collected before the first visit.",
+      "How your front desk manages appointment reminders and cancellations.",
+      "How the practice brings patients back for check-ups and hygiene visits.",
+      "How often staff enter the same patient details in more than one system."
+    ],
+    "faqs": [
+      {
+        "question": "What can a dental practice automate?",
+        "answer": "A dental practice can automate much of the administrative work around appointments, including routing new-patient enquiries, tracking incomplete intake forms, and preparing recall lists. These workflows can run without AI by simply moving and checking records. Clinical decisions and conversations about treatment remain with the dentist and clinical team."
+      },
+      {
+        "question": "Can Make.com connect to Dentrix, Open Dental, or Weave?",
+        "answer": "Dental practice systems usually need a custom connection, because they don't typically have a standard Make.com app. Make.com can use a system's API, a webhook, or a bridge tool such as NexHealth, where the vendor and your subscription allow access. I'll confirm which connection your practice supports before proposing a workflow, and many practices already have built-in reminders worth reviewing first."
+      },
+      {
+        "question": "How is patient privacy handled in dental automation?",
+        "answer": "Patient privacy rules and your practice's own policies determine what information a workflow may handle and which services may process it. Workflows are designed to use the minimum patient information needed, restrict access, and keep patient messages free of clinical details. Your practice reviews each tool and its agreements before any patient data is connected; the audit itself doesn't ask you to enter patient records."
+      },
+      {
+        "question": "What affects the cost and setup time for dental practice automation?",
+        "answer": "The main factors are the number of workflows, the access your dental software provides, and the privacy checks your practice requires. Connections through an API or a bridge tool can take longer to set up than workflows that only use your website forms and email. The audit is free, and any implementation is quoted separately in a written scope."
+      },
+      {
+        "question": "What happens after my dental practice takes the audit?",
+        "answer": "You receive a report based on your answers, with scores for seven areas of the practice and suggested workflows. You may add further answers to refine the report. If you choose to go ahead, a free 30-minute call covers which front-desk task to start with and what your current software can already do."
+      }
+    ],
+    "cta": {
+      "label": "Review my practice's workflows",
+      "line": "Answer a few questions about your front-desk routine to see which dental practice tasks could be automated.",
+      "href": "https://rishavmishra.com/audit"
+    }
+  },
+  {
+    "slug": "agency",
+    "seo_title": "Workflow Automation for PR and Marketing Agencies",
+    "meta_description": "Review how your PR or marketing agency handles new leads, client onboarding, approvals, and reporting. Take the free AI automation audit.",
+    "h1": "Spend less of the retainer on agency admin and more on client work",
+    "subhead": "PR and marketing agencies sell their team's time, yet account managers repeat the same setup, chasing, and reporting tasks for every client. Find out which of those tasks your agency can automate across its existing project tools.",
+    "pain_points": [
+      {
+        "title": "Proposals rebuilt for every pitch",
+        "body": "After a discovery call, a founder or account lead copies sections from old proposals and rewrites them for the new prospect. Notes about the prospect's goals and budget are scattered across the CRM, call notes, and email."
+      },
+      {
+        "title": "New retainers start with a long checklist",
+        "body": "When a client signs, someone creates the project, requests brand assets and account access, sets up a shared folder, and schedules the kickoff. Skipped steps surface later, usually when a writer or designer can't start."
+      },
+      {
+        "title": "Client approvals spread across channels",
+        "body": "Feedback on a press release or ad campaign arrives partly by email, partly in Slack, and partly in document comments. Account managers copy it into the project board and chase whoever still needs to approve."
+      },
+      {
+        "title": "Coverage and performance reports assembled by hand",
+        "body": "Each reporting cycle, someone collects media mentions, links, campaign figures, and completed work from different places. They then format the same report for every client."
+      },
+      {
+        "title": "Out-of-scope requests go unnoticed",
+        "body": "Clients ask for an extra edit, another press list, or one more social post inside an existing thread. Without a record, the team does the work and the agency only notices at renewal time."
+      }
+    ],
+    "automations": [
+      {
+        "name": "Retainer onboarding from a won deal",
+        "trigger": "A deal in HubSpot moves to closed won.",
+        "steps": [
+          "Create a project in ClickUp or Asana from the template for the services the client bought.",
+          "Create a client folder in Google Drive with subfolders for brand assets, contracts, and deliverables.",
+          "Post the client name, scope summary, and project link in the agency's internal Slack channel, and send the account manager a draft welcome email in Gmail."
+        ],
+        "tools": [
+          "Make.com",
+          "HubSpot",
+          "ClickUp or Asana",
+          "Google Drive",
+          "Slack",
+          "Gmail"
+        ],
+        "removes": "Removes the repeated setup of projects, folders, and team announcements for each new retainer."
+      },
+      {
+        "name": "Approval requests and overdue feedback",
+        "trigger": "A team member changes a task's status in Asana or ClickUp to ready for client approval.",
+        "steps": [
+          "Notify the account manager in Slack with a link to the draft and the client's approval contact.",
+          "Record the time the request was sent in Google Sheets.",
+          "Run a daily check and remind the account manager in Slack if the task is still awaiting approval after the agreed review period.",
+          "Move the task to the next stage when the client submits their decision through a linked Google Form, attaching any comments to the task."
+        ],
+        "tools": [
+          "Make.com",
+          "Asana or ClickUp",
+          "Slack",
+          "Google Sheets",
+          "Google Forms"
+        ],
+        "removes": "Removes the manual tracking of who owes feedback on which asset and the reminders account managers send themselves."
+      },
+      {
+        "name": "Monthly PR and content report draft",
+        "trigger": "A Make.com schedule runs at the end of each client's reporting period.",
+        "steps": [
+          "Pull the client's completed tasks from ClickUp or Asana and the logged media coverage from Google Sheets.",
+          "Send those records and the client's approved campaign goals to the OpenAI API to draft a summary, instructing it to use only the supplied material.",
+          "Create a Google Doc from the agency's report template and notify the account manager in Slack that it is ready for editing."
+        ],
+        "tools": [
+          "Make.com",
+          "ClickUp or Asana",
+          "Google Sheets",
+          "OpenAI API",
+          "Google Docs",
+          "Slack"
+        ],
+        "removes": "Removes the collecting and first drafting of routine client reports, leaving the account manager to check figures and add their own analysis."
+      }
+    ],
+    "audit_checks": [
+      "How your agency captures and qualifies inbound leads, and how proposals are prepared afterward.",
+      "What happens after a client signs a retainer or project.",
+      "How campaign, content, and PR reports are assembled for each client.",
+      "How retainers are billed and how out-of-scope requests are tracked.",
+      "How much client strategy, approval, and day-to-day delivery depends on the founder."
+    ],
+    "faqs": [
+      {
+        "question": "Which agency tasks are suitable for automation?",
+        "answer": "Agencies commonly automate client onboarding, internal handoffs, approval reminders, proposal drafts, and the first version of recurring reports. Editorial judgment, media relationships, and creative decisions stay with your team. A PR team and a paid-media team can share the same onboarding workflow with different project templates."
+      },
+      {
+        "question": "Will we have to change our project management or CRM tools?",
+        "answer": "No, the automations are built around the tools your agency already uses, such as HubSpot, ClickUp, Asana, Slack, and Google Workspace. If those tools already have a built-in feature for a task, it's usually better to use that feature than to add another workflow. Make.com is used where information has to move between separate systems."
+      },
+      {
+        "question": "How do you keep client campaigns and embargoed announcements confidential?",
+        "answer": "Each client's workflow is restricted to that client's own folders, projects, and channels. Embargoed press releases and unpublished campaign material can be excluded from AI steps entirely. Before any client content is sent to an AI service, we check that the agency's client agreements allow it."
+      },
+      {
+        "question": "How long does it take to set up agency automation, and what does it cost?",
+        "answer": "Timing and cost depend on how many client templates, approval steps, and tools are involved, and on how consistently your team already uses them. A workflow built for one type of retainer can often be reused for other clients with small changes. I provide a fixed-scope or retainer proposal in writing after a free discovery call."
+      },
+      {
+        "question": "What happens after the agency audit?",
+        "answer": "The audit gives you a preview and, once you enter your contact details, a full report with scores, recommended workflows, and a next step. You can share the downloaded report with your account and operations leads. If you want to build one of the recommended workflows, bring the report to a free 30-minute call."
+      }
+    ],
+    "cta": {
+      "label": "Take the free agency audit",
+      "line": "Use the free audit to see where your agency spends client time on internal admin.",
+      "href": "https://rishavmishra.com/audit"
+    }
+  },
+  {
+    "slug": "coaches",
+    "seo_title": "AI Automation for Coaches and Independent Consultants",
+    "meta_description": "See how much of your coaching or consulting admin, from booking and onboarding to session notes, can be automated. Take a free audit.",
+    "h1": "Client admin that no longer has to fit between your sessions",
+    "subhead": "If you coach or consult on your own, you're also the person sending invoices, booking calls, and writing up notes. The free audit shows you which of these tasks you can hand over to a workflow without hiring an assistant.",
+    "pain_points": [
+      {
+        "title": "Discovery calls with people who aren't a fit",
+        "body": "Prospective clients book a call with little information beyond their name and email. You spend the call finding out what they need, and afterward you have to remember to follow up with each person."
+      },
+      {
+        "title": "Onboarding every paying client yourself",
+        "body": "After a client pays, you send a welcome email, create their workspace, grant access to course material, and ask them to fill in a questionnaire. Each step happens in a different app."
+      },
+      {
+        "title": "Session notes and action items rewritten later",
+        "body": "You take notes during a Zoom session and turn them into a client recap in the evening. When the day is full of back-to-back sessions, some recaps never get written."
+      },
+      {
+        "title": "Failed payments and renewals noticed late",
+        "body": "A payment plan instalment fails or a consulting retainer reaches its end date. You find out when you check your payment account, then have to write an awkward follow-up email."
+      },
+      {
+        "title": "No contact after the program ends",
+        "body": "Former clients and course members disappear from view once the engagement finishes. You share new workshops or offers only when you remember to put together a list."
+      }
+    ],
+    "automations": [
+      {
+        "name": "Prepare for discovery calls and follow up",
+        "trigger": "A prospect books a discovery call through Calendly.",
+        "steps": [
+          "Create or update a record in a Notion database with the prospect's details and their answers to the booking questions.",
+          "Add a preparation note to the record using the OpenAI API, based only on those booking answers.",
+          "Create a follow-up task in Notion for the day after the call, with a draft follow-up email in Gmail."
+        ],
+        "tools": [
+          "Make.com",
+          "Calendly",
+          "Notion",
+          "OpenAI API",
+          "Gmail"
+        ],
+        "removes": "Removes the copying of booking answers into client records and the manual creation of reminders to follow up after discovery calls."
+      },
+      {
+        "name": "Onboard a client after payment",
+        "trigger": "Stripe reports a successful payment for a coaching package or consulting project.",
+        "steps": [
+          "Create a client page in Notion from your onboarding template.",
+          "Grant the client access to the matching Kajabi offer through the Kajabi API, where your plan includes it.",
+          "Create the welcome email in Gmail with the intake questionnaire and your Calendly link for the first session, sent automatically or saved as a draft according to your preference."
+        ],
+        "tools": [
+          "Make.com",
+          "Stripe",
+          "Notion",
+          "Kajabi API",
+          "Gmail",
+          "Calendly"
+        ],
+        "removes": "Removes the sequence of welcome emails, workspace setup, and course access changes you repeat for every new client."
+      },
+      {
+        "name": "Draft session recaps from meeting notes",
+        "trigger": "A Zoom cloud recording finishes processing for a session where the client agreed to recording, or you mark your session notes as complete in Notion.",
+        "steps": [
+          "Retrieve the transcript from Zoom through its API, or read your notes from Notion.",
+          "Use the OpenAI API to draft a recap with the decisions made, the client's action items, and topics for the next session.",
+          "Save the draft to the client's Notion page and notify yourself by email so you can edit it before sharing."
+        ],
+        "tools": [
+          "Make.com",
+          "Zoom",
+          "Notion",
+          "OpenAI API",
+          "Gmail"
+        ],
+        "removes": "Removes the work of turning raw session notes into a structured recap after each call."
+      }
+    ],
+    "audit_checks": [
+      "How prospective clients find you and book a discovery call.",
+      "What happens once a client pays or enrolls in your program.",
+      "How session notes, action items, and progress are recorded between calls.",
+      "How you handle payment plans, failed payments, and renewals.",
+      "How you stay in touch with past clients and course alumni."
+    ],
+    "faqs": [
+      {
+        "question": "What can coaches and consultants automate?",
+        "answer": "Coaches and consultants can automate discovery call preparation, client onboarding, payment follow-up, session recap drafts, and post-program check-ins. The coaching or consulting conversation itself remains yours. You can start with the task that repeats for every client, which is often onboarding after payment."
+      },
+      {
+        "question": "Do I need to buy new software to automate my coaching business?",
+        "answer": "Usually not, apart from a Make.com account to connect the tools you already pay for. Make.com connects Calendly, Stripe, Notion, Zoom, and Google Workspace, and Kajabi can be connected through its API or webhooks on supported plans. I'll look at your existing subscriptions before suggesting anything additional."
+      },
+      {
+        "question": "How do you keep private coaching conversations confidential?",
+        "answer": "Recording and transcription are used only with the client's permission, and clients who decline can have recaps written from your own brief notes. Client pages in tools such as Notion are restricted to the people you choose. You review every AI-drafted recap before it is sent to a client."
+      },
+      {
+        "question": "Is automation practical for a solo coach, and what determines the cost?",
+        "answer": "Yes, a solo coach can automate a single workflow, and the cost depends mainly on how many tools and steps that workflow involves. Setup is quoted after a free discovery call, based on a written scope. Make.com and any AI usage also have running costs that depend on how often the workflow runs."
+      },
+      {
+        "question": "What happens after I complete the audit?",
+        "answer": "You'll see a report based on your answers, showing where admin, enquiries, or follow-ups may be slipping and which workflows to consider. You don't need to connect your accounts to take it. If you'd like to talk through the report, you can book a free 30-minute call."
+      }
+    ],
+    "cta": {
+      "label": "Take the free audit",
+      "line": "Take the free audit to decide which part of your client admin to automate first.",
+      "href": "https://rishavmishra.com/audit"
+    }
+  },
+  {
+    "slug": "ecommerce",
+    "seo_title": "AI Automation for Shopify and WooCommerce Stores",
+    "meta_description": "Review order handling, support questions, stock alerts, and post-purchase follow-up in your online store with a free AI automation audit.",
+    "h1": "Fewer orders, tickets, and stock updates to handle by hand",
+    "subhead": "Running an online store means moving the same order details between the storefront, shipping, support, and email marketing. The free audit looks at where your store's daily operations still depend on copying and checking.",
+    "pain_points": [
+      {
+        "title": "Order details copied to shipping and stock sheets",
+        "body": "Some orders need custom handling, wholesale notes, or a split shipment, and staff copy those details into packing or inventory sheets. A typo in an address or item holds up the parcel."
+      },
+      {
+        "title": "Repeated questions about order status",
+        "body": "Customers write to support asking where their order is, whether it has shipped, or how to return it. Each reply means opening the store and the shipping tool to find the same tracking information."
+      },
+      {
+        "title": "Low stock noticed after a product sells out",
+        "body": "Staff check stock levels when they remember or when a product can no longer be ordered. Supplier reorders are then prepared from whatever the inventory screen shows that day."
+      },
+      {
+        "title": "The same follow-up for every buyer",
+        "body": "Post-purchase emails go to everyone, or don't go out at all, because customer groups aren't kept up to date. First-time buyers and repeat customers receive identical messages."
+      },
+      {
+        "title": "Reviews and complaints handled separately",
+        "body": "Negative feedback arrives in support tickets, reviews, and email. Someone has to collect it before the team can see which products keep causing problems."
+      }
+    ],
+    "automations": [
+      {
+        "name": "Route special orders for fulfilment",
+        "trigger": "A paid order is created in Shopify or WooCommerce.",
+        "steps": [
+          "Check the order for tags, line items, or customer notes that mark it as wholesale, personalized, or urgent.",
+          "Send the order to ShipStation, or update the existing ShipStation order, with an internal note for the packing team, using a check to avoid creating duplicates.",
+          "Record the order in Google Sheets and alert the fulfilment team in Slack or by email."
+        ],
+        "tools": [
+          "Make.com",
+          "Shopify or WooCommerce",
+          "ShipStation",
+          "Google Sheets",
+          "Slack"
+        ],
+        "removes": "Removes the manual scanning of new orders for special instructions and the copying of those instructions to the packing team."
+      },
+      {
+        "name": "Order-status details added to support tickets",
+        "trigger": "A new ticket is created in Gorgias.",
+        "steps": [
+          "Use the OpenAI API to classify the message as a delivery question, a return, a product question, or another issue.",
+          "For delivery questions, look up the customer's order in Shopify or WooCommerce and check shipment details in ShipStation through the ShipStation API.",
+          "Add an internal note to the Gorgias ticket with the order status, tracking details, and a draft reply, and tag the ticket for the right support queue."
+        ],
+        "tools": [
+          "Make.com",
+          "Gorgias",
+          "OpenAI API",
+          "Shopify or WooCommerce",
+          "ShipStation API"
+        ],
+        "removes": "Removes the repeated searching across store and shipping tools before a support agent writes a reply."
+      },
+      {
+        "name": "Low-stock alerts and reorder list",
+        "trigger": "A scheduled Make.com run reads product inventory from Shopify or WooCommerce.",
+        "steps": [
+          "Compare each tracked variant with the reorder threshold stored in Google Sheets.",
+          "Add variants below their threshold to a reorder sheet, skipping any that are already listed as awaiting a supplier order.",
+          "Send the store owner a single email listing the newly flagged items."
+        ],
+        "tools": [
+          "Make.com",
+          "Shopify or WooCommerce",
+          "Google Sheets",
+          "Gmail"
+        ],
+        "removes": "Removes the manual checking of inventory screens and the typing of supplier reorder lists."
+      }
+    ],
+    "audit_checks": [
+      "How your store follows up with visitors who browse or add items to a cart without buying.",
+      "How orders move from checkout to packing, shipping, and tracking.",
+      "How your team answers pre-purchase questions, delivery enquiries, and return requests.",
+      "How refunds, payments, and other sales records reach your accounting software.",
+      "What you do after delivery to encourage repeat purchases and collect reviews."
+    ],
+    "faqs": [
+      {
+        "question": "What can an ecommerce store automate?",
+        "answer": "An ecommerce store can automate order routing, stock alerts, support ticket preparation, and customer updates to email marketing tools. Shopify and WooCommerce already handle many basic notifications, so custom automation is most useful for steps that cross several tools or need your own store rules. Refunds and unusual complaints can remain with your staff for approval."
+      },
+      {
+        "question": "Do I need to change my store platform or apps?",
+        "answer": "No, automations can connect to your existing Shopify or WooCommerce store and the apps around it. Make.com integrates with tools such as Klaviyo, Gorgias, and ShipStation. Before building anything, I check whether an app you already use can do the job on its own."
+      },
+      {
+        "question": "How is customer and payment data protected?",
+        "answer": "Workflows use only the order and customer details required for each task, and they don't need access to card details. Store connections are authorized through your own accounts with limited permissions. Before details are added to a support ticket, the order is matched against the customer's email address, and your team can require staff approval for every outgoing reply."
+      },
+      {
+        "question": "What determines the cost and time to automate an online store?",
+        "answer": "The cost and time depend on order volume, the number of sales channels, and how many exceptions a workflow must handle. Higher order volumes also increase Make.com usage, which affects monthly running costs. The audit is free, and paid work begins only after you approve a written scope."
+      },
+      {
+        "question": "What happens after the ecommerce audit?",
+        "answer": "You get a report based on your answers, covering seven areas of the store, with recommended workflows and a next step. You can refine it by answering additional questions. If you want help implementing a workflow, book a free 30-minute call to discuss your store platform and apps."
+      }
+    ],
+    "cta": {
+      "label": "Check my store's workflows",
+      "line": "Take the free audit to see which parts of your store's order and support process to automate first.",
+      "href": "https://rishavmishra.com/audit"
+    }
+  }
+]

@@ -1,12 +1,14 @@
 import AuditLink from './AuditLink'
 import BookingLink from './BookingLink'
 
-export default function StickyCta({ showAudit = true }) {
+export default function StickyCta({ showAudit = true, auditHref = '/audit' }) {
   return (
     <div className="sticky-cta lg:hidden">
       <div className="container-site flex gap-2 py-3">
         {showAudit ? (
-          <AuditLink className="btn btn-primary flex-1 px-3 text-sm">Free audit</AuditLink>
+          <AuditLink className="btn btn-primary flex-1 px-3 text-sm" href={auditHref}>
+            Free audit
+          </AuditLink>
         ) : (
           <a href="/" className="btn btn-secondary flex-1 px-3 text-sm">
             Back to site

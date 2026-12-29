@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL, LINKEDIN_URL } from '../config'
+import { INDUSTRY_PAGES } from '../lib/industry-pages'
 import AuditLink from './AuditLink'
 import BookingLink from './BookingLink'
 import { LinkedInIcon } from './Icons'
@@ -30,6 +31,16 @@ export default function Footer() {
           <a className="text-white no-underline" href="/audit">
             Free AI automation audit
           </a>
+          <p className="mt-4 font-semibold text-white">Audits by industry</p>
+          <ul className="mt-2 grid gap-1.5">
+            {INDUSTRY_PAGES.map((page) => (
+              <li key={page.slug}>
+                <a className="text-white no-underline" href={page.path}>
+                  {page.navLabel}
+                </a>
+              </li>
+            ))}
+          </ul>
           <a className="mt-3 block text-white no-underline" href="/#faq">
             FAQ
           </a>
