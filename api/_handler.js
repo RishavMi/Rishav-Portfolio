@@ -62,6 +62,7 @@ function validate(payload, now) {
   if (stage !== 'initial' && stage !== 'followup') errors.push('stage')
   if (name.length < 2) errors.push('name')
   if (!EMAIL_RE.test(email)) errors.push('email')
+  if (source === 'audit' && payload.answers?.path === 'business' && trim(payload.company, 160).length < 2) errors.push('company')
   if (stage === 'initial' && message.length < 8) errors.push('message')
   if (phone && !PHONE_RE.test(phone)) errors.push('phone')
   if (stage === 'initial') {
@@ -80,7 +81,7 @@ function validate(payload, now) {
       email,
       phone,
       company: trim(payload.company, 160),
-      website: trim(payload.website || payload.answers?.website, 200),
+      website: payload.answers?.websiteSkip ? '' : trim(payload.website || payload.answers?.website, 200),
       siteCheckSummary: trim(payload.siteCheckSummary, 800),
       timezone: trim(payload.timezone, 80),
       meetingWindow: trim(payload.meetingWindow, 80),
@@ -126,8 +127,8 @@ async function appendSheet(lead, env, fetchImpl) {
       name: lead.name,
       email: lead.email,
       phone: lead.phone,
-      company: lead.company,
-      website: lead.website,
+      company: lead.company || 'not provided',
+      website: lead.website || 'not provided',
       siteCheckSummary: lead.siteCheckSummary,
       timezone: lead.timezone,
       meetingWindow: lead.meetingWindow,
@@ -157,8 +158,8 @@ async function sendTelegram(lead, env, fetchImpl) {
     `Name: ${lead.name}`,
     `Email: ${lead.email}`,
     lead.phone ? `Phone: ${lead.phone}` : '',
-    lead.company ? `Company: ${lead.company}` : '',
-    lead.website ? `Website: ${lead.website}` : '',
+    `Business: ${lead.company || 'not provided'}`,
+    `Website: ${lead.website || 'not provided'}`,
     lead.siteCheckSummary ? `Site check: ${lead.siteCheckSummary}` : '',
     lead.message ? `Note: ${lead.message}` : '',
     lead.topOpportunities ? `Opportunities: ${lead.topOpportunities}` : '',
@@ -206,8 +207,8 @@ function notifyParams(lead) {
       '',
       `Source: ${lead.source} (${lead.stage})`,
       `Lead ID: ${lead.leadId || 'n/a'}`,
-      `Company: ${lead.company || 'Not provided'}`,
-      `Website: ${lead.website || 'Not provided'}`,
+      `Business: ${lead.company || 'not provided'}`,
+      `Website: ${lead.website || 'not provided'}`,
       lead.siteCheckSummary ? `Site check: ${lead.siteCheckSummary}` : '',
       `Phone: ${lead.phone || 'Not provided'}`,
       `Time zone: ${lead.timezone || 'Not specified'}`,
@@ -299,7 +300,8 @@ export async function processLeadRequest({
         { now, fetchSiteImpl, lookup },
       )
       const report = buildReport(answers)
-      lead.website = lead.website || answers.website || ''
+      lead.website = answers.websiteSkip ? '' : lead.website || answers.website || ''
+      if (!lead.company && answers.company) lead.company = trim(answers.company, 160)
       lead.siteCheckSummary = siteCheckLeadSummary(report.siteCheck)
       if (lead.siteCheckSummary) lead.message = `${lead.message} ${lead.siteCheckSummary}`.trim()
       if (lead.deepAudit || report.deepAudit) {
@@ -309,7 +311,7 @@ export async function processLeadRequest({
       lead.reportSummary = summarizeReport(report)
       const pdf = await buildReportPdf({
         report,
-        lead: { name: lead.name, company: lead.company, email: lead.email },
+        lead: { name: lead.name, company: lead.company, email: lead.email, website: lead.website },
         preparedOn: new Date(now),
       })
       pdfName = pdfFilename(report, lead)
@@ -389,6 +391,9 @@ export async function processReportRequest({ method, body, now = Date.now(), fet
   if (name.length < 2 || !answers || !isAuditComplete(answers)) {
     return { status: 400, body: { ok: false, error: 'Invalid report request' } }
   }
+  if (answers.path === 'business' && trim(payload.company, 160).length < 2 && trim(answers.company, 160).length < 2) {
+    return { status: 400, body: { ok: false, error: 'Invalid report request' } }
+  }
 
   const resolved = await resolveSiteCheck(
     { ...answers, company: trim(payload.company, 160) || answers.company || '' },
@@ -397,7 +402,12 @@ export async function processReportRequest({ method, body, now = Date.now(), fet
   const report = buildReport(resolved)
   const pdf = await buildReportPdf({
     report,
-    lead: { name, company: trim(payload.company, 160), email: trim(payload.email, 160) },
+    lead: {
+      name,
+      company: trim(payload.company, 160) || trim(answers.company, 160),
+      email: trim(payload.email, 160),
+      website: answers.websiteSkip ? '' : trim(answers.website, 200),
+    },
     preparedOn: new Date(now),
   })
   return {

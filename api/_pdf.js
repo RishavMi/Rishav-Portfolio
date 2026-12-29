@@ -109,15 +109,74 @@ function createUi(doc, fonts) {
   }
 }
 
+function websiteHref(value) {
+  const raw = String(value || '').trim()
+  if (!raw) return ''
+  return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`
+}
+
+function websiteDomain(value) {
+  const href = websiteHref(value)
+  if (!href) return ''
+  try {
+    return new URL(href).hostname.replace(/^www\./i, '')
+  } catch {
+    return String(value || '').trim()
+  }
+}
+
+function clientDetails(report, lead = {}) {
+  const name = String(lead.name || '').trim()
+  const company = String(lead.company || report.company || '').trim()
+  const website = String(lead.website || report.website || '').trim()
+  return {
+    name,
+    company,
+    website,
+    href: websiteHref(website),
+    domain: websiteDomain(website),
+    preparedFor: company ? `Prepared for ${name} · ${company}` : `Prepared for ${name}`,
+    websiteLabel: website ? websiteDomain(website) || website : 'Website: not provided',
+  }
+}
+
 function drawHeader(ui, fonts, { report, lead, dateLabel }) {
-  ui.page.drawRectangle({ x: 0, y: PAGE.height - 78, width: PAGE.width, height: 78, color: NAVY })
-  ui.page.drawRectangle({ x: 0, y: PAGE.height - 84, width: PAGE.width, height: 6, color: ACCENT })
-  ui.text(report.path === 'business' ? 'BUSINESS AUTOMATION AUDIT' : 'PERSONAL AI PRODUCTIVITY AUDIT', MARGIN, PAGE.height - 28, 9, fonts.medium, rgb(0.72, 0.86, 0.78))
-  const who = [lead.name, report.company || lead.company].filter(Boolean).join('  ·  ')
-  ui.text(who || 'Visitor', MARGIN, PAGE.height - 50, 14, fonts.semibold, WHITE)
-  ui.text(dateLabel, MARGIN, PAGE.height - 68, 9, fonts.regular, rgb(0.82, 0.86, 0.84))
-  ui.text('rishavmishra.com', PAGE.width - MARGIN - 92, PAGE.height - 50, 10, fonts.medium, WHITE)
-  ui.y = PAGE.height - 108
+  const details = clientDetails(report, lead)
+  ui.page.drawRectangle({ x: 0, y: PAGE.height - 86, width: PAGE.width, height: 86, color: NAVY })
+  ui.page.drawRectangle({ x: 0, y: PAGE.height - 92, width: PAGE.width, height: 6, color: ACCENT })
+  ui.text(report.path === 'business' ? 'BUSINESS AUTOMATION AUDIT' : 'PERSONAL AI PRODUCTIVITY AUDIT', MARGIN, PAGE.height - 24, 9, fonts.medium, rgb(0.72, 0.86, 0.78))
+  const prepared = details.preparedFor
+  const preparedSize = fonts.semibold.widthOfTextAtSize(prepared, 12) > ui.contentWidth - 110 ? 10 : 12
+  ui.text(prepared, MARGIN, PAGE.height - 46, preparedSize, fonts.semibold, WHITE)
+  ui.text(details.websiteLabel, MARGIN, PAGE.height - 66, 9, fonts.regular, rgb(0.82, 0.86, 0.84))
+  ui.text(dateLabel, MARGIN, PAGE.height - 80, 8, fonts.regular, rgb(0.72, 0.78, 0.76))
+  ui.text('rishavmishra.com', PAGE.width - MARGIN - 92, PAGE.height - 46, 10, fonts.medium, WHITE)
+  ui.y = PAGE.height - 112
+}
+
+function drawPreparedFor(ui, fonts, { report, lead, dateLabel }) {
+  const details = clientDetails(report, lead)
+  const rows = [
+    ['Name', details.name || 'not provided'],
+    ['Business name', details.company || 'not provided'],
+    ['Website', details.website || 'not provided'],
+    ['Industry', report.industryTitle || (report.path === 'personal' ? 'Personal AI productivity' : 'not provided')],
+    ['Date', dateLabel],
+  ]
+  const boxH = 28 + rows.length * 16
+  ui.page.drawRectangle({ x: MARGIN, y: ui.y - boxH, width: ui.contentWidth, height: boxH, color: PAPER })
+  ui.text('Prepared for', MARGIN + 12, ui.y - 18, 11, fonts.semibold, NAVY)
+  rows.forEach((row, index) => {
+    const y = ui.y - 36 - index * 16
+    ui.text(row[0], MARGIN + 12, y, 9, fonts.medium, MUTED)
+    const valueX = MARGIN + 108
+    ui.text(row[1], valueX, y, 9, fonts.semibold, row[0] === 'Website' && details.href ? ACCENT : INK)
+    if (row[0] === 'Website' && details.href) {
+      const width = fonts.semibold.widthOfTextAtSize(row[1], 9)
+      addLink(ui.page, [valueX, y - 2, valueX + width, y + 10], details.href)
+    }
+  })
+  ui.y -= boxH + 14
 }
 
 function drawScore(ui, fonts, report) {
@@ -366,6 +425,7 @@ export async function buildReportPdf({ report, lead = {}, preparedOn = new Date(
 
   ui.newPage()
   drawHeader(ui, fonts, { report, lead, dateLabel })
+  drawPreparedFor(ui, fonts, { report, lead, dateLabel })
   drawScore(ui, fonts, report)
   drawHeatmap(ui, fonts, report)
   drawFindings(ui, fonts, report)

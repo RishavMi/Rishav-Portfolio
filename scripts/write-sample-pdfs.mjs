@@ -60,12 +60,12 @@ const dentalCore = {
 const samples = [
   {
     file: 'business-audit-dental-clinic.pdf',
-    lead: { name: 'Alex Rivera', company: 'Northwind Dental' },
+    lead: { name: 'Alex Rivera', company: 'Northwind Dental', website: 'https://northwind-dental.example/' },
     answers: dentalCore,
   },
   {
     file: 'business-audit-dental-clinic-deep.pdf',
-    lead: { name: 'Alex Rivera', company: 'Northwind Dental' },
+    lead: { name: 'Alex Rivera', company: 'Northwind Dental', website: 'https://northwind-dental.example/' },
     answers: {
       ...dentalCore,
       customers: '31to100',

@@ -463,6 +463,8 @@ export function buildReport(answers) {
     websitePriorities: playbook.websiteChecks || [],
     answers: formatAnswers(answers, playbook),
     company: String(answers.company || '').trim(),
+    website: answers.path === 'business' && !answers.websiteSkip ? String(answers.website || '').trim() : '',
+    websiteSkip: answers.path !== 'business' || Boolean(answers.websiteSkip) || !String(answers.website || '').trim(),
     toolsLabel: toolsLead(answers),
     quickWin: workflows.find((item) => item.tag === 'Quick win') || workflows[0],
     weakestArea: [...areas].sort((a, b) => a.score - b.score)[0],
@@ -492,7 +494,8 @@ export function summarizeReport(report) {
   const lines = [
     report.title,
     report.deepAudit ? 'Deep audit completed.' : '',
-    report.company ? `Business: ${report.company}` : '',
+    report.company ? `Business: ${report.company}` : 'Business: not provided',
+    report.website ? `Website: ${report.website}` : 'Website: not provided',
     report.industryTitle ? `Industry: ${report.industryTitle}` : '',
     `${report.scoreLabel}: ${report.overall}/100. ${report.overallMeaning}`,
     report.hook,

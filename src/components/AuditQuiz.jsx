@@ -193,6 +193,7 @@ export default function AuditQuiz() {
     const nextErrors = {}
     if (gate.name.trim().length < 2) nextErrors.name = 'Please enter your name.'
     if (!isEmail(gate.email.trim())) nextErrors.email = 'Please enter a valid email.'
+    if (answers.path === 'business' && gate.company.trim().length < 2) nextErrors.company = 'Please enter the business name.'
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
     setStatus('sending')
@@ -458,7 +459,7 @@ export default function AuditQuiz() {
           <div className="preview-lock mt-4 rounded-2xl border border-dashed border-[var(--color-line)] p-5">
             <p className="font-semibold">The full report is ready</p>
             <p className="mt-2 text-sm text-[var(--color-muted)]">
-              Unlock the seven-area scores, the remaining recommendations, and the 30-day plan. Enter your name and email to see it on this page.
+              Unlock the seven-area scores, the remaining recommendations, and the 30-day plan. Enter your name and email{answers.path === 'business' ? ', and the business name,' : ''} to see it on this page.
             </p>
           </div>
         </section>
@@ -475,14 +476,18 @@ export default function AuditQuiz() {
             <input className="field" type="email" name="email" autoComplete="email" value={gate.email} onChange={(e) => setGate((current) => ({ ...current, email: e.target.value }))} />
             {errors.email && <span className="mt-1 block text-sm text-[#9b2c2c]">{errors.email}</span>}
           </label>
-          {answers.path === 'business' && (
-            <label className="mt-4 block">
-              <span className="mb-1.5 block text-sm font-semibold">
-                Business name <span className="font-normal text-[var(--color-muted)]">(optional)</span>
-              </span>
-              <input className="field" name="company" autoComplete="organization" value={gate.company} onChange={(e) => setGate((current) => ({ ...current, company: e.target.value }))} />
-            </label>
-          )}
+          <label className="mt-4 block">
+            <span className="mb-1.5 block text-sm font-semibold">
+              Business name{' '}
+              {answers.path === 'personal' ? (
+                <span className="font-normal text-[var(--color-muted)]">(optional)</span>
+              ) : (
+                <span className="font-normal text-[var(--color-muted)]">(required)</span>
+              )}
+            </span>
+            <input className="field" name="company" autoComplete="organization" value={gate.company} onChange={(e) => setGate((current) => ({ ...current, company: e.target.value }))} />
+            {errors.company && <span className="mt-1 block text-sm text-[#9b2c2c]">{errors.company}</span>}
+          </label>
           <div className="hidden" aria-hidden="true">
             <label>
               Fax

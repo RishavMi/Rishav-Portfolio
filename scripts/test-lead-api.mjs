@@ -129,6 +129,9 @@ async function run() {
     const report = buildReport(answers)
     assertReport(report, industry.id)
     assert(report.cost && report.cost.monthlyLabel.includes('USD'), `${industry.id} cost should use visitor numbers`)
+    assert(report.company === 'Northwind Studio', `${industry.id} report should keep the entered business name`)
+    assert(report.websiteSkip && !report.website, `${industry.id} skipped website should stay empty`)
+    assert(summarizeReport(report).includes('Website: not provided'), `${industry.id} summary should say when the website was not provided`)
     const pdf = await buildReportPdf({ report, lead: { name: 'Alex Rivera', company: 'Northwind Studio' } })
     const pages = await PDFDocument.load(pdf)
     assert(pages.getPageCount() === 3, `${industry.id} PDF should be 3 pages`)
@@ -218,6 +221,26 @@ async function run() {
   assert(calls.some((call) => call.url === 'https://example.test/sheet' && call.body.secret === 'sheet-secret'), 'sheet webhook should receive the secret')
   assert(mocked.body.reportEmailed === true, 'Resend should email the PDF when configured')
   assert(String(mocked.body.pdfBase64 || '').length > 100, 'lead API should return the PDF for download')
+  const sheet = calls.find((call) => call.url === 'https://example.test/sheet')
+  assert(sheet?.body?.name === 'Alex Rivera' && sheet.body.company === 'Northwind Studio', 'sheet row should include the entered name and business name')
+  assert(sheet.body.website === 'not provided', 'sheet row should say when the website was not provided')
+  const telegramNotice = calls.find((call) => String(call.url).includes('api.telegram.org'))
+  assert(telegramNotice?.body?.text?.includes('Business: Northwind Studio'), 'telegram should include the business name')
+  assert(telegramNotice.body.text.includes('Website: not provided'), 'telegram should say when the website was not provided')
+
+  resetRateLimitForTests()
+  const missingCompany = await processLeadRequest({
+    method: 'POST',
+    headers: { 'x-forwarded-for': '203.0.113.15' },
+    body: baseLead({
+      source: 'audit',
+      message: 'Business automation audit.',
+      answers: businessAnswers('dental'),
+    }),
+    env: {},
+    now: Date.now(),
+  })
+  assert(missingCompany.status === 400 && missingCompany.body.fields?.includes('company'), 'business audit should require the business name')
 
   resetRateLimitForTests()
   const deepCalls = []
@@ -288,6 +311,8 @@ async function run() {
   assert(live.issues.some((item) => /contact page/i.test(item.text) && /no form|no detectable form/i.test(item.text)), 'contact page without a form should be reported')
   assert(live.issues.some((item) => /404/.test(item.text)), 'broken booking link should be reported')
   const withSite = buildReport(businessAnswers('dental', { websiteSkip: false, website: 'https://northwind-dental.example/', siteCheck: live }))
+  assert(withSite.website === 'https://northwind-dental.example/', 'report should keep the entered website')
+  assert(summarizeReport(withSite).includes('https://northwind-dental.example/'), 'summary should include the entered website')
   assert(withSite.keyFindings.some((item) => live.topIssues.some((issue) => item === issue.text)), 'a top website issue should appear in the findings')
   assert(withSite.workflows.every((item) => item.howBuilt.includes('Make.com')), 'recommendations should name Make.com')
   assert(withSite.keyFindings.every((item) => !/scored\s+\d+\/100/i.test(item)), 'findings must stay specific')

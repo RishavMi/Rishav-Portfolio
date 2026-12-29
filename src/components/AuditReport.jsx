@@ -52,10 +52,38 @@ export default function AuditReport({
       <section className="card p-5 sm:p-7">
         <p className="eyebrow">Consultant report</p>
         <h2 className="section-title mt-3 text-3xl">{report.title}</h2>
-        <p className="mt-3 text-sm text-[var(--color-muted)]">
-          Prepared for {lead.name}
-          {lead.company ? ` · ${lead.company}` : ''}. Every number comes from your answers.
-        </p>
+        <div className="mt-4 rounded-2xl border border-[var(--color-line)] bg-white p-4">
+          <p className="text-sm font-semibold text-[var(--color-accent)]">Prepared for</p>
+          <dl className="mt-3 grid gap-2 text-sm">
+            <div>
+              <dt className="text-[var(--color-muted)]">Name</dt>
+              <dd className="font-semibold">{lead.name}</dd>
+            </div>
+            <div>
+              <dt className="text-[var(--color-muted)]">Business name</dt>
+              <dd className="font-semibold">{lead.company || report.company || 'not provided'}</dd>
+            </div>
+            <div>
+              <dt className="text-[var(--color-muted)]">Website</dt>
+              <dd className="font-semibold">
+                {report.website ? (
+                  <a className="underline" href={/^https?:\/\//i.test(report.website) ? report.website : `https://${report.website}`} target="_blank" rel="noopener noreferrer">
+                    {report.website}
+                  </a>
+                ) : (
+                  'not provided'
+                )}
+              </dd>
+            </div>
+            {report.industryTitle && (
+              <div>
+                <dt className="text-[var(--color-muted)]">Industry</dt>
+                <dd className="font-semibold">{report.industryTitle}</dd>
+              </div>
+            )}
+          </dl>
+          <p className="mt-3 text-sm text-[var(--color-muted)]">Every number comes from your answers.</p>
+        </div>
         <div className="mt-6 grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
           <ScoreGauge value={report.overall} label={report.scoreLabel} />
           <p className="text-[var(--color-muted)]">{report.overallMeaning}</p>
